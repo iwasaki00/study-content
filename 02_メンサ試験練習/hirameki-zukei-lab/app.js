@@ -19,6 +19,7 @@
   const reasoningUI=window.LabReasoningUI.create({app,model,questions,onMenu:showMenu,onRelated:id=>start('practice',[{questionId:id}],'似た考え方の問題'),notice,
     onStart(){timed.pause();practiceClock.pause();view='reasoning';model.data.resumeChallengeId=null;model.data.resumeAdaptiveId=null;model.leaveDaily();model.save();}});
   const generatorUI=window.LabGeneratorUI.create({app,storage,onMenu:showMenu,escapeHTML});
+  const integrationUI=window.LabIntegrationUI.create({app,storage,questions,model,onMenu:showMenu,onFixedReview:id=>start('review',[{questionId:id,originId:id}],'生成類題の代わりに固定問題で復習'),onStart(){timed.pause();practiceClock.pause();view='integrated';model.data.resumeChallengeId=null;model.data.resumeAdaptiveId=null;model.data.reasoning.resumeId=null;model.leaveDaily();model.save();}});
   window.LabDebug=Object.freeze({adaptive:()=>JSON.parse(JSON.stringify(model.data.adaptiveSets.at(-1)||null)),profile:()=>window.LabAdaptive.profile(questions,model.data),generated:generatorUI.debug});
   function focusHeading() {
     app.querySelector('h2')?.focus({ preventScroll: true });
@@ -97,6 +98,9 @@
       <button class="daily-button" data-action="daily"><span>毎日５問</span><small>${today.replaceAll('-',' / ')} · ${done===5?'今日の５問は完了 · 結果を見る':done?`${done} / 5 問 回答済み · 続きから`:'未回答を優先した、今日のセット'}</small></button>
       <button class="adaptive-button" data-action="adaptive"><strong>おまかせ練習</strong><span>８問 · 記録に合わせて、４分野から</span></button><div class="menu-options"><button data-action="generator"><strong>生成問題ラボ</strong><span>実験モード · seedから回転／個数の8問</span></button><button data-action="reasoning"><strong>解き方を学ぶ</strong><span>４レッスンとガイド付き８問</span></button><button data-action="practice"><strong>じっくり練習</strong><span>分野を選んで、時間制限なし</span></button><button data-action="challenge"><strong>時間制限チャレンジ</strong><span>${timed.active?'一時停止中のチャレンジがあります':'５問／５分・10問／10分'}</span></button><button data-action="review"><strong>苦手の復習</strong><span>${pending?`${pending}件の見るポイントを、別の問題で`:'いま復習する問題はありません'}</span></button><button data-action="records"><strong>学習記録</strong><span>通常練習・復習 ${Object.keys(model.data.records).length} / ${questions.length-1}問</span></button></div>
       <button class="text-button tutorial-link" data-action="tutorial">チュートリアルをもう一度</button><p class="app-note">オリジナル64問による非公式の練習用です。実試験の再現、合格見込み、IQ換算は行いません。記録はこの端末内に保存します。</p>`;
+    app.insertAdjacentHTML('beforeend','<button class="secondary restart" data-i="settings">生成問題の統合設定（試験運用）</button>');
+    const integratedDaily=integrationUI.service.data?.sets?.find(s=>s.mode==='daily'&&s.date===today);if(integratedDaily)app.querySelector('.daily-button small').textContent=`${today} · 統合セット ${Object.keys(integratedDaily.answers).length} / 5問`;
+    const generatedPending=Object.keys(integrationUI.service.data?.generatedReviewPending||{}).length;if(generatedPending)app.querySelector('[data-action="review"] span').textContent=`固定 ${pending}件・生成類題 ${generatedPending}件の復習待ち`;
     focusHeading();
   }
   function showPractice() {
@@ -112,6 +116,7 @@
     app.innerHTML=`${menuButton()}<h2 tabindex="-1">苦手の復習</h2>${notice()}${!plan.length?'<p class="empty-state">いま復習する問題はありません</p>':`<p class="menu-intro">同じ考え方の未回答の類題を優先します。<br>ヒントなしで正解すると、その項目は完了です。</p><div class="review-list">${plan.map(e=>`<article><span class="eyebrow">${e.originId} の復習</span><h3>${byId[e.originId].title}</h3><p>${e.questionId!==e.originId?`類題 ${e.questionId}「${byId[e.questionId].title}」`:'未回答の類題がないため、元の問題'}</p><span class="review-tag">${byId[e.originId].category}</span></article>`).join('')}</div><button class="primary restart" data-action="start-review">復習をはじめる（${plan.length}問）</button>`}`;
     const higher=model.higherPlan();
     app.insertAdjacentHTML('beforeend',`<section class="analysis-card mastery-list"><h3>習熟確認と次の挑戦</h3><p>ヒントなしで確認済み：${Object.keys(model.data.mastery).length}規則。高難度の誤答で確認済み記録は消えません。</p>${Object.entries(model.data.mastery).map(([family,m])=>`<p>${m.questionId||""} ${escapeHTML(byId[m.questionId]?.title||family)} · LEVEL ${m.level} 確認済み</p>`).join('')}${higher.map(e=>`<button class="history-button" data-action="higher" data-question="${e.questionId}" data-origin="${e.originId}">${e.questionId} · LEVEL ${byId[e.questionId].difficulty}の類題に挑戦</button>`).join('')}</section>`);
+    const generatedPanel=integrationUI.reviewPanel();app.insertAdjacentHTML('beforeend',generatedPanel);if(generatedPanel&&!plan.length)app.querySelector('.empty-state').textContent='固定問題の復習待ちはありません。生成類題の復習は下から再開できます。';
     focusHeading();
   }
   let insightDays=7,insightMode='practice';
@@ -119,6 +124,7 @@
     const y=window.scrollY;view='records';
     const firstLabel=a=>a.source==='practice'?learning.firstStatus(a):!a.source?`旧版：${learning.firstStatus(a)}`:`${a.source==='review'?'復習での初回':a.source==='practice-after-reasoning'?'レッスン後の練習':'チャレンジ後の練習'}：${learning.status(a.correct,a.hints)}`;
     app.innerHTML=`${menuButton()}<h2 tabindex="-1">学習ダッシュボード</h2><p class="menu-intro">初見・復習・チャレンジ・ガイドを分けて確認します。</p>${notice()}${Object.values(model.data.records).some(r=>!r.first.source)?'<p class="legacy-note">旧版初見の集計対象が不明な記録は、通常の初見正答率から除外しています。</p>':''}${window.LabInsightsUI.render(questions,model.data,insightDays,insightMode)}${reasoningUI.recordPanel()}<details class="all-question-records"><summary>問題別の初回記録（63問）</summary><div class="record-list">${questions.filter(q=>!q.practice).map(q=>{const r=model.data.records[q.id];return `<article><div><span class="eyebrow">${q.id} · ${q.category}</span><h3>${q.title}</h3></div><p>${r?firstLabel(r.first):'未回答'}</p></article>`;}).join('')}</div></details>`;
+    app.insertAdjacentHTML('beforeend',integrationUI.panel());
     if(preserve)window.scrollTo(0,y);else focusHeading();
   }
   function startAdaptive(id){
@@ -205,6 +211,7 @@
     if(!button||button.disabled)return;
     if(reasoningUI.handle(button))return;
     if(generatorUI.handle(button))return;
+    if(integrationUI.handle(button))return;
     if(button.dataset.choice&&view==='challenge'){
       const s=timed.active,id=s?.ids.find(id=>!s.answers[id]);
       if(id!==button.dataset.question||!timed.select(button.dataset.choice)){if(timed.last?.status==='finished')showChallengeResults(timed.last.id);return;}
@@ -224,15 +231,15 @@
       case 'tutorial': tutorial();break;
       case 'practice': showPractice();break;
       case 'category': {const category=learning.categories[Number(button.dataset.category)];start('practice',model.practice(category,practiceLevel).map(questionId=>({questionId})),category);break;}
-      case 'adaptive': startAdaptive();break;
-      case 'adaptive-new': model.adaptive(true);startAdaptive(model.data.resumeAdaptiveId);break;
+      case 'adaptive': if(!integrationUI.tryStart('adaptive')){startAdaptive();app.insertAdjacentHTML('afterbegin',integrationUI.fallbackNote());}break;
+      case 'adaptive-new': if(!integrationUI.tryStart('adaptive')){model.adaptive(true);startAdaptive(model.data.resumeAdaptiveId);app.insertAdjacentHTML('afterbegin',integrationUI.fallbackNote());}break;
       case 'higher': start('review',[{questionId:button.dataset.question,originId:button.dataset.origin}],'習熟後の挑戦');break;
       case 'guide': {
         if(Number(button.dataset.category)<0)startAdaptive();else{practiceLevel=Number(button.dataset.level);const category=learning.categories[Number(button.dataset.category)];start('practice',model.practice(category,practiceLevel).map(questionId=>({questionId})),category);}break;
       }
-      case 'daily': startDaily(learning.jstDate());break;
+      case 'daily': if(!integrationUI.tryStart('daily')){startDaily(learning.jstDate());app.insertAdjacentHTML('afterbegin',integrationUI.fallbackNote());}break;
       case 'review': showReview();break;
-      case 'start-review': start('review',model.reviewPlan(),'苦手の復習');break;
+      case 'start-review': if(!integrationUI.tryStart('review')){start('review',model.reviewPlan(),'苦手の復習');app.insertAdjacentHTML('afterbegin',integrationUI.fallbackNote());}break;
       case 'records': showRecords();break;
       case 'insight-range': insightDays=Number(button.dataset.days)===30?30:7;showRecords(true);app.querySelector('[data-action=insight-range][aria-pressed=true]').focus({preventScroll:true});break;
       case 'insight-recommend': {
@@ -307,7 +314,7 @@
   // 別タブが学習記録を更新したら、古いスナップショットで上書きしないよう即座に読み直す。
   // 実行中チャレンジは再読込時に既存の復元処理で「一時停止」へ移る。
   window.addEventListener('storage',event=>{
-    if(event.storageArea===window.localStorage&&[learning.KEY,window.LabGeneratorStorage.KEY].includes(event.key)&&event.newValue!==null){
+    if(event.storageArea===window.localStorage&&[learning.KEY,window.LabGeneratorStorage.KEY,window.LabIntegration.KEY,window.LabIntegration.APPROVAL_KEY,'hirameki-zukei-lab:review:v1'].includes(event.key)&&event.newValue!==null){
       refreshExternalStorage();
     }
   });
@@ -315,6 +322,7 @@
   window.addEventListener('lab-generator-storage-conflict',refreshExternalStorage);
   window.addEventListener('pageshow',event=>{unloading=false;if(event.persisted){suspend();if(storageRefreshPending)refreshExternalStorage();else if(view==='question'&&!graded&&!document.hidden)practiceClock.resume();}});
   const resumedChallenge=model.data.challenges.find(c=>c.id===model.data.resumeChallengeId);
+  if(model.data.onboarded&&integrationUI.resume())return;
   if(resumedChallenge){if(resumedChallenge.status==='finished')showChallengeResults(resumedChallenge.id);else renderChallenge();}
   else if(model.data.reasoning.resumeId)reasoningUI.resume();
   else if(!model.data.onboarded)tutorial();

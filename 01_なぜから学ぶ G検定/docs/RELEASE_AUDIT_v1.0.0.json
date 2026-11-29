@@ -1,0 +1,189 @@
+{
+  "checkedAt": "2026-11-30",
+  "files": 62,
+  "identical": true,
+  "mismatch": [],
+  "cacheAssets": 61,
+  "missing": [],
+  "external": [
+    {
+      "url": "https://ai.dartmouth.edu/founding-and-future-ai",
+      "status": 200,
+      "finalUrl": "https://ai.dartmouth.edu/founding-and-future-ai",
+      "result": "reachable"
+    },
+    {
+      "url": "https://arxiv.org/abs/1706.03762",
+      "status": 200,
+      "finalUrl": "https://arxiv.org/abs/1706.03762",
+      "result": "reachable"
+    },
+    {
+      "url": "https://developers.google.com/machine-learning/crash-course",
+      "status": 200,
+      "finalUrl": "https://developers.google.com/machine-learning/crash-course",
+      "result": "reachable"
+    },
+    {
+      "url": "https://developers.google.com/machine-learning/crash-course/fairness/",
+      "status": 200,
+      "finalUrl": "https://developers.google.com/machine-learning/crash-course/fairness/",
+      "result": "reachable"
+    },
+    {
+      "url": "https://developers.google.com/machine-learning/crash-course/fairness/evaluating-for-bias",
+      "status": 200,
+      "finalUrl": "https://developers.google.com/machine-learning/crash-course/fairness/evaluating-for-bias?hl=es-419",
+      "result": "reachable"
+    },
+    {
+      "url": "https://developers.google.com/machine-learning/crash-course/fairness/types-of-bias",
+      "status": 200,
+      "finalUrl": "https://developers.google.com/machine-learning/crash-course/fairness/types-of-bias?hl=tr",
+      "result": "reachable"
+    },
+    {
+      "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent",
+      "status": 200,
+      "finalUrl": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent?hl=zh-tw",
+      "result": "reachable"
+    },
+    {
+      "url": "https://developers.google.com/machine-learning/crash-course/llm",
+      "status": 200,
+      "finalUrl": "https://developers.google.com/machine-learning/crash-course/llm?hl=de",
+      "result": "reachable"
+    },
+    {
+      "url": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+      "status": 200,
+      "finalUrl": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+      "result": "reachable"
+    },
+    {
+      "url": "https://developers.google.com/machine-learning/crash-course/neural-networks",
+      "status": 200,
+      "finalUrl": "https://developers.google.com/machine-learning/crash-course/neural-networks",
+      "result": "reachable"
+    },
+    {
+      "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/activation-functions",
+      "status": 200,
+      "finalUrl": "https://developers.google.com/machine-learning/crash-course/neural-networks/activation-functions",
+      "result": "reachable"
+    },
+    {
+      "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/backpropagation",
+      "status": 200,
+      "finalUrl": "https://developers.google.com/machine-learning/crash-course/neural-networks/backpropagation",
+      "result": "reachable"
+    },
+    {
+      "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers",
+      "status": 200,
+      "finalUrl": "https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers",
+      "result": "reachable"
+    },
+    {
+      "url": "https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring",
+      "status": 200,
+      "finalUrl": "https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring?hl=fr",
+      "result": "reachable"
+    },
+    {
+      "url": "https://docs.cloud.google.com/docs/ai-ml/generative-ai/glossary",
+      "status": 200,
+      "finalUrl": "https://docs.cloud.google.com/docs/ai-ml/generative-ai/glossary",
+      "result": "reachable"
+    },
+    {
+      "url": "https://doi.org/10.1038/nature14539",
+      "status": 200,
+      "finalUrl": "https://idp.nature.com/transit?redirect_uri=https%3A%2F%2Fwww.nature.com%2Farticles%2Fnature14539&code=dbbc20e4-8c39-4a19-8cf7-54fa3b609b1c",
+      "result": "reachable"
+    },
+    {
+      "url": "https://jalammar.github.io/illustrated-transformer/",
+      "status": 200,
+      "finalUrl": "https://jalammar.github.io/illustrated-transformer/",
+      "result": "reachable"
+    },
+    {
+      "url": "https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c-Abstract.html",
+      "status": 200,
+      "finalUrl": "https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c-Abstract.html",
+      "result": "reachable"
+    },
+    {
+      "url": "https://www.bunka.go.jp/seisaku/chosakuken/aiandcopyright.html",
+      "status": 200,
+      "finalUrl": "https://www.bunka.go.jp/seisaku/chosakuken/aiandcopyright.html",
+      "result": "reachable"
+    },
+    {
+      "url": "https://www.cs.cmu.edu/~cdm/resources/McCullochPitts1943.pdf",
+      "result": "unverified",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://www.cs.toronto.edu/~hinton/absps/NatureDeepReview.pdf",
+      "status": 200,
+      "finalUrl": "https://www.cs.toronto.edu/~hinton/absps/NatureDeepReview.pdf",
+      "result": "reachable"
+    },
+    {
+      "url": "https://www.jdla.org/certificate/general/",
+      "status": 200,
+      "finalUrl": "https://www.jdla.org/certificate/general/",
+      "result": "reachable"
+    },
+    {
+      "url": "https://www.jdla.org/download/g%E6%A4%9C%E5%AE%9A%E3%81%AE%E8%A9%A6%E9%A8%93%E5%87%BA%E9%A1%8C%E7%AF%84%E5%9B%B2-%EF%BC%88%E3%82%B7%E3%83%A9%E3%83%90%E3%82%B9%EF%BC%89g20246%EF%BD%9Ev1-4/",
+      "status": 200,
+      "finalUrl": "https://www.jdla.org/download/g%E6%A4%9C%E5%AE%9A%E3%81%AE%E8%A9%A6%E9%A8%93%E5%87%BA%E9%A1%8C%E7%AF%84%E5%9B%B2-%EF%BC%88%E3%82%B7%E3%83%A9%E3%83%90%E3%82%B9%EF%BC%89g20246%EF%BD%9Ev1-4/",
+      "result": "reachable"
+    },
+    {
+      "url": "https://www.meti.go.jp/press/2024/02/20250218003/20250218003.html",
+      "status": 403,
+      "finalUrl": "https://www.meti.go.jp/press/2024/02/20250218003/20250218003.html",
+      "result": "unverified"
+    },
+    {
+      "url": "https://www.meti.go.jp/shingikai/mono_info_service/ai_shakai_jisso/20260331_report.html",
+      "status": 403,
+      "finalUrl": "https://www.meti.go.jp/shingikai/mono_info_service/ai_shakai_jisso/20260331_report.html",
+      "result": "unverified"
+    },
+    {
+      "url": "https://www.ppc.go.jp/news/careful_information/230602_AI_utilize_alert/",
+      "status": 200,
+      "finalUrl": "https://www.ppc.go.jp/news/careful_information/230602_AI_utilize_alert/",
+      "result": "reachable"
+    },
+    {
+      "url": "https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/",
+      "status": 200,
+      "finalUrl": "https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/",
+      "result": "reachable"
+    },
+    {
+      "url": "https://www.tensorflow.org/api_docs/python/tf/keras/layers/Conv2D",
+      "status": 200,
+      "finalUrl": "https://www.tensorflow.org/api_docs/python/tf/keras/layers/Conv2D",
+      "result": "reachable"
+    },
+    {
+      "url": "https://www.tensorflow.org/api_docs/python/tf/nn/conv2d",
+      "status": 200,
+      "finalUrl": "https://www.tensorflow.org/api_docs/python/tf/nn/conv2d",
+      "result": "reachable"
+    },
+    {
+      "url": "https://www.tensorflow.org/tutorials/images/cnn",
+      "status": 200,
+      "finalUrl": "https://www.tensorflow.org/tutorials/images/cnn?hl=ar",
+      "result": "reachable"
+    }
+  ]
+}

@@ -23,7 +23,7 @@ describe("G検定公式シラバス対応表", () => {
     }
   });
 
-  it("A・B判定には実在レッスンの根拠があり、集計は12/13/30/0", () => {
+  it("A・B判定には実在する根拠があり、集計は21/17/17/0", () => {
     for (const item of coverage.filter((entry) => ["A", "B"].includes(entry.status))) {
       expect(item.evidence.length).toBeGreaterThan(0);
       expect(item.lessonRefs.length).toBeGreaterThan(0);
@@ -34,7 +34,7 @@ describe("G検定公式シラバス対応表", () => {
       }
     }
     const counts = coverageCounts();
-    expect(counts).toEqual({ A: 12, B: 13, C: 30, D: 0 });
+    expect(counts).toEqual({ A: 21, B: 17, C: 17, D: 0 });
     expect(Object.values(counts).reduce((sum, count) => sum + count, 0)).toBe(55);
   });
 });

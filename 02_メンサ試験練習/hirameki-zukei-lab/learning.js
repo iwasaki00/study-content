@@ -91,6 +91,8 @@ window.LabLearning = (() => {
       }
     } catch { persistent = false; }
     data.history=window.LabHistory.restore(loadedRoot?.history,data,questions,loadedRoot||{});
+    data.integrationEvents={};
+    if(obj(loadedRoot?.integrationEvents))for(const [id,event] of Object.entries(loadedRoot.integrationEvents)){const q=byId[event?.questionId],a=q&&attempt(event.attempt,q);if(id.length<=500&&q&&a&&q.choices.some(c=>c.id===a.choiceId)&&a.correct===(a.choiceId===q.answerId))data.integrationEvents[id]={questionId:q.id,attempt:a};}
     function save() {
       try {
         const current=storage.getItem(KEY);
@@ -156,14 +158,16 @@ window.LabLearning = (() => {
     function record(questionId, choiceId, hints, context = {}) {
       const q = byId[questionId];
       if (!q || !q.choices.some(c => c.id === choiceId)) return null;
+      if(context.integrationEventId&&data.integrationEvents[context.integrationEventId]?.questionId===questionId&&data.records[questionId])return data.integrationEvents[context.integrationEventId].attempt;
+      const integrationRollback=context.integrationEventId?JSON.stringify(data):null;
       if (context.dailyDate && data.daily[context.dailyDate]?.answers[questionId]) return null;
       const adaptive=context.adaptiveId&&data.adaptiveSets.find(s=>s.id===context.adaptiveId);
       if(context.adaptiveId&&(!adaptive||!adaptive.ids.includes(questionId)||adaptive.answers[questionId]))return null;
       hints=Number.isInteger(hints)?Math.max(0,Math.min(hints,q.hints.length)):0;
       const correct = choiceId === q.answerId;
       const exposed=data.challenges.some(c=>c.seenIds.includes(questionId));
-      const source=context.originId?'review':data.reasoning.exposedIds.includes(questionId)?'practice-after-reasoning':exposed?'practice-after-challenge':'practice';
-      const attempt = { choiceId, correct, hints, status: status(correct, hints), at: now().getTime(), source };
+      const source=context.integrationEventId&&['practice','review','practice-after-challenge','practice-after-reasoning'].includes(context.integrationSource)?context.integrationSource:context.originId?'review':data.reasoning.exposedIds.includes(questionId)?'practice-after-reasoning':exposed?'practice-after-challenge':'practice';
+      const attempt = { choiceId, correct, hints, status: status(correct, hints), at: context.integrationEventId&&number(context.integrationAt)?context.integrationAt:now().getTime(), source };
       if(number(context.durationMs))attempt.durationMs=context.durationMs;
       if (!q.practice) {
         const previous = data.records[questionId];
@@ -187,7 +191,8 @@ window.LabLearning = (() => {
       }
       if (context.dailyDate && data.daily[context.dailyDate]?.ids.includes(questionId)) data.daily[context.dailyDate].answers[questionId] = attempt;
       if(adaptive)adaptive.answers[questionId]=attempt;
-      save(); return attempt;
+      if(context.integrationEventId)data.integrationEvents[context.integrationEventId]={questionId,attempt:{...attempt}};
+      if(!save()&&integrationRollback){data=JSON.parse(integrationRollback);return null;}return attempt;
     }
     function logAnswer(questionId,choiceId,details={}){
       return window.LabHistory.append(data.history,questions,{...details,questionId,choiceId,at:details.at??now().getTime()});

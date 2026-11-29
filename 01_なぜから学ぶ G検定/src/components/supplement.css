@@ -1,0 +1,26 @@
+.supplement { max-width: 860px; margin: 24px auto; min-width:0; overflow-wrap:anywhere; line-height:1.8; }
+.supplement h1 { font-size:clamp(1.7rem,5vw,2.4rem); }
+.supplement h2 { line-height:1.5; }
+.supplement details { margin:18px 0; border:1px solid #c8cebd; border-radius:10px; padding:14px; }
+.supplement summary { cursor:pointer; min-height:44px; font-weight:700; }
+.supplement button { min-height:44px; max-width:100%; white-space:normal; margin:4px; }
+.supplement ul { padding-left:20px; }
+.supplement li { margin-bottom:12px; }
+.supplement li button { text-align:left; }
+.supplement-example { border-left:5px solid #b29460; background:#faf2df; padding:14px; }
+.supplement-diagram { margin:24px 0; padding:16px; background:#eef2e5; border:2px solid #546a51; border-radius:10px; }
+.supplement-diagram figcaption { font-weight:700; margin-bottom:12px; }
+.supplement-diagram > div { display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px dashed #aab59e; }
+.supplement-diagram > div:last-child { border:0; }
+.supplement-diagram span { flex:0 0 28px; height:28px; text-align:center; color:#fff; background:#365444; }
+.supplement-diagram p { min-width:0; margin:0; white-space:pre-wrap; }
+.supplement-law-comparison dl { display:grid; grid-template-columns:1fr 1.5fr; gap:8px; }
+.supplement-law-comparison dt,.supplement-law-comparison dd { margin:0; padding:10px; border-bottom:1px solid #c8cebd; }
+.supplement-law-comparison dt { font-weight:700; }
+.supplement-entry { padding:10px 20px; }
+@media(max-width:500px) {
+ .supplement { margin:12px; padding:18px; }
+ .supplement-law-comparison dl { display:block; }
+ .supplement-law-comparison dd { padding-top:0; }
+ .supplement .quiz-nav { flex-wrap:wrap; }
+}

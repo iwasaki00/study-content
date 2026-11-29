@@ -1,4 +1,46 @@
-# ひらめき図形ラボ v0.7.1 — COMPOUND RULE GENERATOR
+# ひらめき図形ラボ v0.8.0 — CONTROLLED LEARNING INTEGRATION
+
+生成問題の段階的な学習統合を実装しました。総合判定は **CONDITIONAL**。設定は初期値OFFです。人による代表問題の確認・ルール群の明示承認・実機／公開前確認が完了するまで、ONにしても固定問題へ戻ります。承認件数や自動監査からHuman Review PASSを付与しません。
+
+毎日5問は固定3＋生成2（生成は最大2）、おまかせ8問は固定6＋生成2。既に確定した固定セットは変更しません。おまかせ統合は各分野の固定初見5問以上が必要です。復習は厳密に対応づけたruleFamilyの生成類題を使い、元問題と生成類題の完了状態を別に保存します。候補不足時は固定問題へ戻ります。固定64問・生成ルールgen-1/2/3の定義は変更していません。
+
+メニューの「生成問題の統合設定」で設定を確認できます。ルール群の承認は [統合レビュー](QUALITY-REVIEW-v0.7.2.html) 下部の「生成ルール群の承認管理」から行います。承認条件・対象範囲・停止・容量方針は [統合基準](INTEGRATION-CRITERIA-v0.8.0.md)、検証件数・保存互換性・変更ファイル・未確認事項は [v0.8.0検証記録](VALIDATION-v0.8.0.md) に記載しています。
+
+新設の保存領域は `hirameki-zukei-lab:integration:v1`（設定・確定セット・正式生成回答）と `hirameki-zukei-lab:approvals:v1`（ルール承認・監査履歴）。旧正式記録、実験ラボ、Human Reviewの保存領域は維持します。固定問題の記録には中断時の二重反映を防ぐIDを追加しました。生成結果は固定初見・固定復習・実験ラボの成績へ混入させません。再読み込みで計測を継続できない回答時間は不明値として平均から除外します。
+
+起動：このフォルダで `node serve.cjs`、`http://127.0.0.1:8043/`。iPhone確認時だけ `node serve.cjs --lan` を明示実行し、同じWi-FiのSafariから `http://PCのIPv4:8043/` にアクセスしてください。通常起動の待受範囲は変更していません。外部API・CDN・アプリの依存追加はありません。
+
+検証：`node verify-v080.cjs`、`node verify-v071.cjs`、`node verify-v073.cjs`、`node verify-v072.cjs`、`node verify-v072-final.cjs`。既存のPlaywright環境を `PLAYWRIGHT_PATH` に指定して `node verify-v080-browser.cjs`、`node verify-v072-screens.cjs`、`node verify-review-editor-browser.cjs` を実行します。承認済みデータはテスト専用メモリ／使い捨てブラウザコンテキストに限定し、実際の承認保存領域には作成しません。
+
+画面例：[混在セットの生成問題解説](screenshots/v0.8.0/fixture-daily-explanation-chromium.png)、[ルール承認管理](screenshots/v0.8.0/fixture-approval-manager-webkit.png)。画像の承認状態は自動テスト用の模擬データです。人の承認・iPhone実機画像ではありません。
+
+実装完了と正式有効化・公開承認は別判定です。Human Review対象106問、8群の承認、iPhone実機Safari・VoiceOver等の確認は未完了。**実装は完了、通常ユーザー向けの正式統合と公開は未承認**です。commit・push・公開は行っていません。
+
+## v0.7.3の記録
+
+v0.7.3は実装・自動検証完了。総合判定 **CONDITIONAL**。旧候補2,584件をA 2,549／B 10／C 3／D 22／E 0へ分類しました。Dは盤外予測を候補に含めた過剰検出です。B/Cの13件は新規生成時の品質ゲートで除外し、既存セット・旧gen-1/2/3の再現は維持します。A/DはREVIEWであり、人のPASSではありません。
+
+[8,000問のHTML分析レポート](TRIAGE-REPORT-v0.7.3.html)で、分類・候補規則・選択肢・seed再現を確認できます。統合レビュー106問にも自動分類と理由を表示します。[検証記録](VALIDATION-v0.7.3.md)と[将来の正式統合基準](INTEGRATION-CRITERIA-v0.8.0.md)を参照してください。生成問題は正式学習成績に含めていません。Human ReviewとiPhone実機・VoiceOverは未確認です。
+
+追加検証は `node verify-v073.cjs`。既存のPlaywright環境を `PLAYWRIGHT_PATH` で指定し、`node verify-v073-browser.cjs` で4幅のレポートと106問レビューを検証します。通常起動は `node serve.cjs`、`http://127.0.0.1:8043/`。外部依存・CDN・サーバーAPIは追加していません。
+
+新規16,198チェック、旧生成8,000問、固定64問、保存・下書き・競合、両ブラウザの4幅と既存全体回帰が成功しています。品質ゲートはACCEPT 5,416／REVIEW 2,571／REJECT 13。正式学習への採用は有効化していません。実機と人の確認を残すため、公開承認とは別の完了判定です。
+
+## v0.7.2の記録
+
+v0.7.2は実装完了。総合判定は **CONDITIONAL** です。Human ReviewとiPhone実機確認が残っており、公開承認は行っていません。統合レビューは [QUALITY-REVIEW-v0.7.2.html](QUALITY-REVIEW-v0.7.2.html) で開けます。106問の管理・優先順表示・候補規則の確認・差分インポート・FAIL隔離に対応しています。
+
+残件4項目（曖昧さ検査、優先順、実セット隔離、全画面回帰）を完了しました。既存8,000問の追加監査では、検査範囲内で一意5,416問／代替規則候補あり2,584問。候補は人の判定材料であり、自動FAILにはしません。生成器から独立した限定的検査であり、数学的な完全一意性は保証しません。
+
+固定64問・生成8,000問の回帰、旧レビュー移行・下書き・競合保護、Chromium／WebKitの320／375／390／430px検証を完了。数え上げたNode検証134,736アサーション、追加画面確認120画面が成功し、既存全体ブラウザ回帰も両ブラウザで成功しました。未解決Critical／Highは0件です。空のレビュー環境ではHuman Review PASS 0／FAIL 0／未確認106件です。
+
+検査範囲・結果・変更ファイル・未確認事項は [VALIDATION-v0.7.2.md](VALIDATION-v0.7.2.md)、実機手順は [IPHONE-CHECKLIST-v0.7.2.md](IPHONE-CHECKLIST-v0.7.2.md) を参照してください。
+
+追加検証：`node verify-v072.cjs`、`node verify-v072-final.cjs`。ブラウザ検証は既存のPlaywright環境を `PLAYWRIGHT_PATH` で指定し、`node verify-v072-screens.cjs`、`node verify-v072-browser.cjs`、`node verify-review-editor-browser.cjs`、`node verify-browser.cjs` を実行します。アプリ本体には外部依存を追加していません。
+
+通常起動は対象フォルダで `node serve.cjs`、`http://127.0.0.1:8043/`。iPhoneから確認するときだけ `node serve.cjs --lan` を使い、同じWi-Fiから `http://PCのIPv4:8043/` を開きます。
+
+## v0.7.1の記録
 
 固定64問と正式成績を変更せず、生成問題ラボに「回転＋個数」「移動＋反転」「回転＋重ね合わせ」の複合規則を追加しました。生成問題は毎日5問・おまかせ練習・チャレンジ・弱点分析・おすすめの対象外です。実試験の再現ではなく、IQ・能力順位・合格可能性は算出しません。
 

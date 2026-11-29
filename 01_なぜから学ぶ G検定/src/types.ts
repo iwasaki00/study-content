@@ -136,6 +136,14 @@ export interface FairnessProgress {
   completed: boolean;
 }
 export interface Backup {
+  supplement?: {
+    currentCard: string;
+    readIds: string[];
+    attempts: QuestionAttempt[];
+    reviews: ReviewState[];
+    sessionId: string;
+    updatedAt: string;
+  };
   generative?: GenerativeProgress;
   generativeAttempts?: QuestionAttempt[];
   language?: LanguageProgress;

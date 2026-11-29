@@ -1,4 +1,5 @@
 import type { GenerativeProgress } from "../types";
+import { validSupplement, mergeSupplement } from "./supplement";
 import { allGenerativeStages, generativeStages, generativeQuestions, generativeDives } from "../data/generative";
 import { candidatesFor, generatedText, generativeFinished, newGenerativeProgress, nextRandom, runStory, samplingDistribution } from "./generative";
 import type { LanguageProgress } from "../types";
@@ -696,6 +697,9 @@ export function validateBackup(input: unknown): Backup {
       seen.add(a.id);
     }
   }
+  try {
+    if (!validSupplement(input.supplement as Backup["supplement"])) return fail();
+  } catch { return fail(); }
   // Return a detached, validated snapshot; UI never mutates the imported object.
   return structuredClone(input) as unknown as Backup;
 }
@@ -750,6 +754,7 @@ export function mergeBackups(current: Backup, incoming: Backup): Backup {
     ...mergeCnn(a, b),
     ...mergeLanguage(a, b),
     ...mergeGenerative(a, b),
+    ...(a.supplement || b.supplement ? { supplement: mergeSupplement(a.supplement,b.supplement) } : {}),
     ...(a.generalization || b.generalization
       ? {
           generalization: !a.generalization

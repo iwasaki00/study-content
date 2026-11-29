@@ -1,0 +1,53 @@
+{
+  "checks": 1308,
+  "result": "PASS",
+  "novel": {
+    "total": 1000,
+    "classes": {
+      "NONE": 993,
+      "B": 4,
+      "C": 3
+    },
+    "rejected": [
+      {
+        "seed": "v080-novel-risk-166",
+        "category": "B",
+        "id": "G-gen-3-C-6dmnmz"
+      },
+      {
+        "seed": "v080-novel-risk-259",
+        "category": "B",
+        "id": "G-gen-3-C-d54gf3"
+      },
+      {
+        "seed": "v080-novel-risk-294",
+        "category": "B",
+        "id": "G-gen-3-C-9axj3o"
+      },
+      {
+        "seed": "v080-novel-risk-312",
+        "category": "B",
+        "id": "G-gen-3-C-5l9vjl"
+      },
+      {
+        "seed": "v080-novel-risk-340",
+        "category": "C",
+        "id": "G-gen-3-C-j56ec1"
+      },
+      {
+        "seed": "v080-novel-risk-688",
+        "category": "C",
+        "id": "G-gen-3-C-1dxlms5"
+      },
+      {
+        "seed": "v080-novel-risk-841",
+        "category": "C",
+        "id": "G-gen-3-C-1k41qf4"
+      }
+    ],
+    "seedPrefix": "v080-novel-risk-",
+    "fixtureOnly": true,
+    "durationMs": 374
+  },
+  "fixtureOnly": true
+}

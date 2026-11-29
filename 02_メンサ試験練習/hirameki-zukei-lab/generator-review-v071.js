@@ -1,4 +1,6 @@
 (()=>{
+  document.querySelector('main').innerHTML='<h2>レビュー管理を統合しました</h2><p>旧画面は保存データ保護のため読み取り専用です。旧判定・コメント・チェック・日時は統合画面で引き継ぎます。</p><a href="./QUALITY-REVIEW-v0.7.2.html">106問の統合レビューへ</a>';
+  return;
   const KEY='hirameki-zukei-lab:review:v1',checks=['natural','answer','alternative','choices','explanation','iphone'],{svg,label}=window.LabShapes,questions=[];
   for(const [group,prefix] of [['compound-a','a'],['compound-b','b'],['compound-c','c']])for(let i=1;i<=10;i++)questions.push(window.LabGenerator.generate(group,`v071-human-review-${prefix}-${i}`));
   const ids=new Set(questions.map(q=>q.generatedQuestionId)),blank=()=>({version:1,updatedAt:null,reviews:{}}),validStatus=value=>['unreviewed','pass','fail'].includes(value);

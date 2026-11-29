@@ -1,0 +1,28 @@
+{
+  "fixtureOnly": true,
+  "engines": [
+    {
+      "name": "chromium",
+      "screens": 60,
+      "widths": [
+        320,
+        375,
+        390,
+        430
+      ],
+      "result": "PASS"
+    },
+    {
+      "name": "webkit",
+      "screens": 60,
+      "widths": [
+        320,
+        375,
+        390,
+        430
+      ],
+      "result": "PASS"
+    }
+  ],
+  "result": "PASS"
+}

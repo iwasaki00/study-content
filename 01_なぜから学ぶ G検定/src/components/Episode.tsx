@@ -24,6 +24,7 @@ function Inspector({ children }: { children: React.ReactNode }) {
 export function EpisodeScene({
   progress,
   speed,
+  suspended = false,
   onChange,
   onFinish,
   onQuiz,
@@ -32,6 +33,7 @@ export function EpisodeScene({
 }: {
   progress: LearningProgress;
   speed: number;
+  suspended?: boolean;
   onChange: (value: EpisodeProgress) => void;
   onFinish: () => void;
   onQuiz: () => void;
@@ -122,6 +124,7 @@ export function EpisodeScene({
                 架空の搬送記録です。横軸は平均待ち時間（秒）、縦軸は停止回数（100箱あたり）。同じ0〜100の尺度で距離を比べています。まとまりは原因や正解を示しません。
               </p>
               <Unsupervised
+                suspended={suspended}
                 speed={speed}
                 points={transportRecords}
                 axes={["平均待ち時間（秒）", "停止回数／100箱"]}

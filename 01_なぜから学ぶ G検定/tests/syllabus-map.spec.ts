@@ -1,14 +1,32 @@
 import { expect, test } from "@playwright/test";
 
+test("学習マップは遅延読込されオフライン再読込でも55項目を表示", async ({ page, context }) => {
+  await page.goto("/");
+  await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+  await expect.poll(() => page.evaluate(async () => {
+    const keys = await caches.keys();
+    return keys.some((key) => key.startsWith("why-g-"));
+  })).toBe(true);
+  expect(await page.evaluate(() => performance.getEntriesByType("resource")
+    .some((entry) => /SyllabusCoverageMap.*\.js/.test(entry.name)))).toBe(false);
+  await page.getByRole("button", { name: "知識マップ", exact: true }).click();
+  await expect(page.locator(".syllabus-topic")).toHaveCount(55);
+  await context.setOffline(true);
+  await page.reload();
+  await page.getByRole("button", { name: "知識マップ", exact: true }).click();
+  await expect(page.locator(".syllabus-topic")).toHaveCount(55);
+  await context.setOffline(false);
+});
+
 test("10分野・55項目、根拠、絞り込み、レッスン導線を表示", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "知識マップ", exact: true }).click();
   await expect(page.getByRole("heading", { name: "G検定 学習マップ" })).toBeVisible();
   await expect(page.getByText("55項目", { exact: false }).first()).toBeVisible();
   await expect(page.locator(".syllabus-domain")).toHaveCount(10);
-  await expect(page.locator(".coverage-stat.status-a")).toContainText("12");
-  await expect(page.locator(".coverage-stat.status-b")).toContainText("13");
-  await expect(page.locator(".coverage-stat.status-c")).toContainText("30");
+  await expect(page.locator(".coverage-stat.status-a")).toContainText("21");
+  await expect(page.locator(".coverage-stat.status-b")).toContainText("17");
+  await expect(page.locator(".coverage-stat.status-c")).toContainText("17");
 
   const first = page.locator(".syllabus-topic").first();
   await first.locator("summary").click();
@@ -16,9 +34,12 @@ test("10分野・55項目、根拠、絞り込み、レッスン導線を表示"
   await expect(first).toContainText("不足している内容");
 
   await page.getByLabel("表示", { exact: true }).selectOption("gaps");
-  await expect(page.locator(".syllabus-topic")).toHaveCount(30);
-  await expect(page.locator(".syllabus-domain")).toHaveCount(8);
+  await expect(page.locator(".syllabus-topic")).toHaveCount(17);
+  await expect(page.locator(".syllabus-domain")).toHaveCount(4);
   await page.getByLabel("表示", { exact: true }).selectOption("all");
+  await page.getByLabel("並び順", { exact: true }).selectOption("gaps-first");
+  await expect(page.locator(".syllabus-domain").first()).toContainText("ディープラーニングの応用例");
+  await page.getByLabel("並び順", { exact: true }).selectOption("official");
 
   const fairnessDomain = page.locator(".syllabus-domain").filter({ hasText: "AI倫理・AIガバナンス" });
   await fairnessDomain.locator("summary").first().click();
@@ -57,10 +78,12 @@ test("390px・320px・文字150%で横スクロールせず表示", async ({ pag
   await shot("02-topic-detail-390");
 
   await page.setViewportSize({ width: 320, height: 740 });
-  await page.addStyleTag({ content: "html{font-size:150%}" });
+  const originalSize = await page.locator(".syllabus-map").evaluate((node) => parseFloat(getComputedStyle(node).fontSize));
+  await page.addStyleTag({ content: `.syllabus-map{font-size:${originalSize * 1.5}px}.syllabus-map :is(p,span,strong,small,label,select,button,summary,li,a){font-size:inherit!important}` });
+  expect(await page.locator(".syllabus-map p").first().evaluate((node) => parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThanOrEqual(originalSize * 1.5);
   await expect.poll(noHorizontalScroll).toBe(true);
   await page.getByLabel("表示", { exact: true }).selectOption("gaps");
-  await expect(page.locator(".syllabus-topic")).toHaveCount(30);
+  await expect(page.locator(".syllabus-topic")).toHaveCount(17);
   await expect.poll(noHorizontalScroll).toBe(true);
   await shot("03-gaps-320-large");
 });

@@ -1,10 +1,8 @@
 import { useMemo, useState } from "react";
 import { KnowledgeMap } from "./Learning";
 import {
-  coverage,
   coverageCounts,
   coverageFor,
-  lessonCatalog,
   statusMeta,
   syllabus,
   type CoverageStatus,
@@ -15,9 +13,11 @@ export type LessonLearningStatus = "未記録" | "未学習" | "学習中" | "�
 export function SyllabusCoverageMap({
   lessonStatuses,
   onLesson,
+  onCard,
 }: {
   lessonStatuses: Record<LessonRefId, LessonLearningStatus>;
   onLesson: (id: LessonRefId) => void;
+  onCard?: (id: string) => void;
 }) {
   const [filter, setFilter] = useState<"all" | "gaps">("all");
   const [sort, setSort] = useState<"official" | "gaps-first" | "covered-first">("official");
@@ -36,7 +36,13 @@ export function SyllabusCoverageMap({
       const domainCounts = coverageCounts(domain.topics.map((topic) => coverageFor(topic.topicId)));
       return { ...domain, topics, domainCounts };
     });
-    return rows.filter((domain) => domain.topics.length > 0);
+    return rows.filter((domain) => domain.topics.length > 0).sort((a, b) => {
+      if (sort === "official") return a.domainId.localeCompare(b.domainId);
+      const delta = sort === "gaps-first"
+        ? (b.domainCounts.C + b.domainCounts.D) - (a.domainCounts.C + a.domainCounts.D)
+        : b.domainCounts.A - a.domainCounts.A;
+      return delta || a.domainId.localeCompare(b.domainId);
+    });
   }, [filter, sort]);
 
   return (
@@ -126,9 +132,11 @@ export function SyllabusCoverageMap({
                         個別項目の学習状況は未記録です。
                         {item.lessonRefs.length > 0 && <> 関連レッスンの状態：{item.lessonRefs.map((id) => `${id} ${lessonStatuses[id]}`).join("／")}</>}
                       </p>
+                      {onCard && item.evidence.filter((proof)=>proof.lessonId==="SUP").map((proof)=>
+                        <button key={proof.locationId} onClick={()=>onCard(proof.locationId)}>{proof.locationId}の補完カードを開く</button>)}
                       {item.lessonRefs.length > 0 && (
                         <div className="topic-actions">
-                          {item.lessonRefs.map((id) => (
+                          {item.lessonRefs.filter((id)=>id!=="SUP").map((id) => (
                             <button key={id} onClick={() => onLesson(id)}>
                               {id === "CH0" ? "第0章を開く" : `${id}で学ぶ`}
                             </button>

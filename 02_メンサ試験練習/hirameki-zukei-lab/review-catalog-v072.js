@@ -27,6 +27,6 @@ window.LabReviewCatalog=(()=>{
   const ids=items.map(q=>q.reviewId),duplicates=ids.filter((id,index)=>ids.indexOf(id)!==index);
   if(items.length!==106||duplicates.length)throw new Error(`Review catalog invalid: ${items.length} items, duplicate=${duplicates.join(',')}`);
   const byId=new Map(items.map(q=>[q.reviewId,q]));
-  const fingerprint=q=>[q.reviewId,q.generatorVersion,q.seed==null?'':q.seed,q.ruleId].join('|');
+  const fingerprint=q=>JSON.stringify([q.reviewId,q.generatorVersion,q.seed==null?'':q.seed,q.ruleId]);
   return Object.freeze({FIXED_IDS:Object.freeze([...FIXED_IDS]),items:Object.freeze(items),byId,get:id=>byId.get(id)||null,fingerprint,clone});
 })();

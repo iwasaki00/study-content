@@ -211,10 +211,12 @@ export function Supervised({
 }
 export function Unsupervised({
   speed,
+  suspended = false,
   points = clusterPoints,
   axes,
 }: {
   speed: number;
+  suspended?: boolean;
   points?: Point[];
   axes?: [string, string];
 }) {
@@ -227,13 +229,14 @@ export function Unsupervised({
     setState(initializeK(nextK, nextSeed, points));
   }
   useEffect(() => {
-    if (!playing || state.converged) return;
+    if (!playing || suspended || state.converged) return;
     const timer = setTimeout(
       () => setState((s) => kStep(points, s)),
       1000 / speed,
     );
     return () => clearTimeout(timer);
-  }, [playing, state, speed]);
+  }, [playing, state, speed, suspended]);
+  useEffect(() => { if (suspended) setPlaying(false); }, [suspended]);
   return (
     <>
       <p>
@@ -329,7 +332,7 @@ export function Unsupervised({
     </>
   );
 }
-export function Reinforcement({ speed }: { speed: number }) {
+export function Reinforcement({ speed, suspended = false }: { speed: number; suspended?: boolean }) {
   const [rewards, setRewards] = useState({ step: -1, goal: 20, wall: -5 }),
     [route, setRoute] = useState(0),
     [frame, setFrame] = useState(0),
@@ -337,10 +340,11 @@ export function Reinforcement({ speed }: { speed: number }) {
   const frames = evaluateRoute(routes[route], rewards),
     now = frames[Math.min(frame, frames.length - 1)];
   useEffect(() => {
-    if (!playing || frame >= frames.length - 1) return;
+    if (!playing || suspended || frame >= frames.length - 1) return;
     const timer = setTimeout(() => setFrame((f) => f + 1), 700 / speed);
     return () => clearTimeout(timer);
-  }, [playing, frame, frames.length, speed]);
+  }, [playing, frame, frames.length, speed, suspended]);
+  useEffect(() => { if (suspended) setPlaying(false); }, [suspended]);
   function reset() {
     setPlaying(false);
     setFrame(0);

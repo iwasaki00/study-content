@@ -63,6 +63,8 @@ import { evaluationQuestions } from "./data/evaluation";
 import { BeginnerGuide } from "./components/BeginnerGuide";
 import { fairnessQuestions } from "./data/fairness";
 import type { LessonRefId } from "./data/syllabusCoverage";
+import { supplementQuestions } from "./data/supplementQuestions";
+import { LearningBoundary } from "./components/LearningBoundary";
 
 const LanguageEpisode = lazy(() => import("./components/LanguageEpisode").then((m) => ({ default: m.LanguageEpisode })));
 const GenerativeEpisode = lazy(() => import("./components/GenerativeEpisode").then((m) => ({ default: m.GenerativeEpisode })));
@@ -73,6 +75,7 @@ const EvaluationEpisode = lazy(() => import("./components/EvaluationEpisode").th
 const GeneralizationEpisode = lazy(() => import("./components/GeneralizationEpisode").then((m) => ({ default: m.GeneralizationEpisode })));
 const FairnessEpisode = lazy(() => import("./components/FairnessEpisode").then((m) => ({ default: m.FairnessEpisode })));
 const SyllabusCoverageMap = lazy(() => import("./components/SyllabusCoverageMap").then((m) => ({ default: m.SyllabusCoverageMap })));
+const Supplement = lazy(() => import("./components/Supplement").then((m) => ({ default: m.Supplement })));
 const nav = [
   ["⌂", "ホーム"],
   ["▤", "コース"],
@@ -81,6 +84,35 @@ const nav = [
   ["◷", "記録"],
 ];
 export default function App() {
+  const [supplementOpen,setSupplementOpen] = useState(false);
+  const [supplementCard,setSupplementCard] = useState<string>();
+  const [supplementExercise,setSupplementExercise] = useState(false);
+  const supplementReturn = useRef({scroll:0, element:null as HTMLElement|null});
+  function openSupplement(card?:string, exercise=false) {
+    supplementReturn.current = {scroll:window.scrollY, element:document.activeElement as HTMLElement};
+    const current=ref.current;
+    if (!current.supplement) commit({...current,supplement:{
+      currentCard:card??"CARD-H01",readIds:[],attempts:[],reviews:[],sessionId:crypto.randomUUID(),updatedAt:new Date().toISOString(),
+    }});
+    setSupplementCard(card);setSupplementExercise(exercise);setSupplementOpen(true);
+    window.scrollTo({top:0,behavior:"instant"});
+  }
+  function closeSupplement() {
+    setSupplementOpen(false);
+    requestAnimationFrame(() => {
+      window.scrollTo({top:supplementReturn.current.scroll,behavior:"instant"});
+      supplementReturn.current.element?.focus({preventScroll:true});
+    });
+  }
+  function updateSupplement(change:Partial<NonNullable<Backup["supplement"]>>) {
+    const current=ref.current;
+    if (current.supplement) commit({...current,supplement:{...current.supplement,...change,updatedAt:new Date().toISOString()}});
+  }
+  function answerSupplement(index:number, choice:number) {
+    const s=ref.current.supplement!;
+    const attempt=grade(supplementQuestions[index].id,choice,s.sessionId,supplementQuestions);
+    updateSupplement({attempts:[...s.attempts,attempt],reviews:[...s.reviews.filter((r)=>r.questionId!==attempt.questionId),reviewFor(attempt)]});
+  }
   const [snapshot, setSnapshot] = useState<Backup>(() => emptyBackup()),
     [ready, setReady] = useState(false),
     [status, setStatus] = useState("記録を読み込み中"),
@@ -139,7 +171,8 @@ export default function App() {
     else enterEvaluation();
   }
   function openCoverageLesson(id: LessonRefId) {
-    if (id === "CH0") openGuide();
+    if (id === "SUP") openSupplement();
+    else if (id === "CH0") openGuide();
     else if (id === "L003") enter();
     else if (id === "L004") enterEvaluation();
     else if (id === "L005") enterGeneralization();
@@ -200,11 +233,13 @@ export default function App() {
     (snapshot.trainingAttempts?.length ?? 0) +
     (snapshot.cnnAttempts?.length ?? 0) +
     (snapshot.languageAttempts?.length ?? 0) +
-    (snapshot.generativeAttempts?.length ?? 0);
+    (snapshot.generativeAttempts?.length ?? 0) +
+    (snapshot.supplement?.attempts.length ?? 0);
   const p = snapshot.progress;
   const statusOf = (progress?: { completed: boolean }) =>
     !progress ? "未学習" as const : progress.completed ? "学習済み" as const : "学習中" as const;
   const coverageLessonStatuses = {
+    SUP: "未記録" as const,
     CH0: "未記録" as const,
     L003: !hasLearningRecord(snapshot) ? "未学習" as const : p.completed ? "学習済み" as const : "学習中" as const,
     L004: statusOf(snapshot.evaluation),
@@ -302,7 +337,7 @@ export default function App() {
     }
   }, [inLesson, activeLesson, p.scene, p.introStage, p.episode?.stage]);
   useEffect(() => {
-    if (guideOpen || !inLesson || activeLesson !== "L003" || !isPrologue)
+    if (supplementOpen || guideOpen || !inLesson || activeLesson !== "L003" || !isPrologue)
       return;
     let timer: ReturnType<typeof setTimeout>;
     const savePosition = () => {
@@ -318,7 +353,7 @@ export default function App() {
       clearTimeout(timer);
       window.removeEventListener("scroll", savePosition);
     };
-  }, [inLesson, activeLesson, isPrologue, guideOpen]);
+  }, [inLesson, activeLesson, isPrologue, guideOpen, supplementOpen]);
   function commit(next: Backup) {
     if (!ready) return;
     ref.current = next;
@@ -1076,6 +1111,7 @@ export default function App() {
             <EpisodeScene
               progress={p}
               speed={snapshot.settings.speed}
+              suspended={guideOpen || supplementOpen}
               onChange={(episode) => updateProgress({ episode })}
               onFinish={() => {
                 if (!ref.current.progress.completed)
@@ -1126,9 +1162,9 @@ export default function App() {
       case 1:
         return <Supervised withShippingSample={!!p.storySampleAdded} />;
       case 2:
-        return <Unsupervised speed={snapshot.settings.speed} />;
+        return <Unsupervised speed={snapshot.settings.speed} suspended={guideOpen || supplementOpen} />;
       case 3:
-        return <Reinforcement speed={snapshot.settings.speed} />;
+        return <Reinforcement speed={snapshot.settings.speed} suspended={guideOpen || supplementOpen} />;
       case 4:
         return (
           <>
@@ -1269,8 +1305,8 @@ export default function App() {
     }
   };
   return (
-    <div className={inLesson || guideOpen ? "app learning" : "app"}>
-      {!inLesson && !guideOpen && (
+    <div className={inLesson || guideOpen || supplementOpen ? "app learning" : "app"}>
+      {!inLesson && !guideOpen && !supplementOpen && (
         <aside className="sidebar">
           <a
             className="brand"
@@ -1308,13 +1344,16 @@ export default function App() {
               <br />
               理解のはじまり。
             </p>
-            <small>v0.3.1 · この端末に保存</small>
+            <small>v1.0.0 · この端末に保存</small>
           </div>
         </aside>
       )}
       <main>
+        <LearningBoundary>
         <header className="topbar">
-          {guideOpen ? (
+          {supplementOpen ? (
+            <button onClick={closeSupplement}>← 補完カードを閉じて戻る</button>
+          ) : guideOpen ? (
             <button onClick={closeGuide}>← 第0章を閉じて戻る</button>
           ) : inLesson ? (
             <button
@@ -1346,6 +1385,20 @@ export default function App() {
               : "オフライン教材：初回取得中（本番ビルド時）"}
           </span>
         </div>
+        {ready && (guideOpen || inLesson || tab === 3 || tab === 2) && !supplementOpen && (
+          <div className="supplement-entry"><button onClick={() => openSupplement()}>補完カード：知識の道具箱</button></div>
+        )}
+        {supplementOpen && snapshot.supplement && (
+          <Suspense fallback={<p role="status">補完カードを読み込み中…</p>}>
+            <Supplement state={snapshot.supplement} initialCard={supplementCard} exercise={supplementExercise}
+              busy={saving} onChange={updateSupplement} onAnswer={answerSupplement} onClose={closeSupplement}
+              onLesson={(id) => {
+                if (id === "CH0" && guideOpen || inLesson && id === activeLesson) {closeSupplement();return;}
+                setSupplementOpen(false);openCoverageLesson(id);
+              }} />
+          </Suspense>
+        )}
+        <div hidden={supplementOpen}>
         {guideOpen && (
           <BeginnerGuide onLesson={guideLesson} initialSection={guideSection} />
         )}
@@ -1372,7 +1425,7 @@ export default function App() {
               onFinish={finishGenerative}
               onGuide={(e) => openGuide(e, "guide-dl")}
               busy={saving}
-              suspended={guideOpen}
+              suspended={guideOpen || supplementOpen}
             />
           ) : inLesson && activeLesson === "L010" && snapshot.language ? (
             <LanguageEpisode
@@ -1397,7 +1450,7 @@ export default function App() {
               onFinish={finishCnn}
               onGuide={(e) => openGuide(e, "guide-dl")}
               busy={saving}
-              suspended={guideOpen}
+              suspended={guideOpen || supplementOpen}
             />
           ) : inLesson && activeLesson === "L008" && snapshot.training ? (
             <TrainingEpisode
@@ -1424,7 +1477,7 @@ export default function App() {
               onFinish={finishDeepLearning}
               onGuide={(e) => openGuide(e, "guide-dl")}
               busy={saving}
-              suspended={guideOpen}
+              suspended={guideOpen || supplementOpen}
             />
           ) : inLesson && activeLesson === "L006" && snapshot.fairness ? (
             <FairnessEpisode
@@ -2051,6 +2104,13 @@ export default function App() {
                 </>
               )}
               {tab === 2 && (
+                <section className="card supplement-exercise-entry"><h2>補完カードの任意演習</h2>
+                  <p>AIの考え方2問・評価1問・倫理とガバナンス2問。回答履歴と復習候補を保存します。</p>
+                  <button onClick={()=>openSupplement(undefined,true)}>補完カードの5問を開く</button>
+                  <p>回答履歴 {snapshot.supplement?.attempts.length??0}件・復習候補 {snapshot.supplement?.reviews.length??0}問</p>
+                </section>
+              )}
+              {tab === 2 && (
                 <>
                   <section className="card">
                     <span className="tag">L003 / オリジナル12問</span>
@@ -2138,11 +2198,20 @@ export default function App() {
                   </button>
                 </section>
               )}
+              {tab === 4 && snapshot.supplement && (
+                <section className="card"><h2>補完カードの記録</h2>
+                  <p>読んだ記録 {snapshot.supplement.readIds.length}/28枚・復習候補 {snapshot.supplement.reviews.length}問</p>
+                  <button onClick={()=>openSupplement()}>続きのカードを読む</button>
+                  <button onClick={()=>openSupplement(undefined,true)}>補完演習・復習候補を開く</button>
+                  <ul>{snapshot.supplement.attempts.map(a=><li key={a.id}>{a.questionId} · {"ABCD"[a.selected]} · {a.correct?"正解":"不正解"} · {new Date(a.answeredAt).toLocaleString("ja-JP")}</li>)}</ul>
+                </section>
+              )}
               {tab === 3 && (
                 <section className="card">
                   <SyllabusCoverageMap
                     lessonStatuses={coverageLessonStatuses}
                     onLesson={openCoverageLesson}
+                    onCard={(id) => openSupplement(id)}
                   />
                 </section>
               )}
@@ -2424,7 +2493,7 @@ export default function App() {
                 </>
               )}
               <footer className="page-footer">
-                <span>WHY LEARN G · v0.3.1</span>
+                <span>WHY LEARN G · v1.0.0</span>
                 <details>
                   <summary>教材の参照情報</summary>
                   <p>
@@ -2441,6 +2510,8 @@ export default function App() {
           )}
           </Suspense>
         </div>
+        </div>
+        </LearningBoundary>
       </main>
     </div>
   );
