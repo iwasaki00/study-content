@@ -5,7 +5,7 @@
       "engine": "chromium",
       "width": 320,
       "steps": 182,
-      "captions": 990,
+      "captions": 1176,
       "issues": [],
       "trackContrast": 5.517358195534903,
       "animationSamplesMs": [
@@ -19,7 +19,7 @@
       "engine": "chromium",
       "width": 375,
       "steps": 182,
-      "captions": 990,
+      "captions": 1176,
       "issues": [],
       "trackContrast": 5.517358195534903,
       "animationSamplesMs": [
@@ -33,7 +33,7 @@
       "engine": "chromium",
       "width": 390,
       "steps": 182,
-      "captions": 990,
+      "captions": 1176,
       "issues": [],
       "trackContrast": 5.517358195534903,
       "animationSamplesMs": [
@@ -47,7 +47,7 @@
       "engine": "chromium",
       "width": 430,
       "steps": 182,
-      "captions": 990,
+      "captions": 1176,
       "issues": [],
       "trackContrast": 5.517358195534903,
       "animationSamplesMs": [
@@ -61,7 +61,7 @@
       "engine": "webkit",
       "width": 320,
       "steps": 182,
-      "captions": 990,
+      "captions": 1176,
       "issues": [],
       "trackContrast": 5.517358195534903,
       "animationSamplesMs": [
@@ -75,7 +75,7 @@
       "engine": "webkit",
       "width": 375,
       "steps": 182,
-      "captions": 990,
+      "captions": 1176,
       "issues": [],
       "trackContrast": 5.517358195534903,
       "animationSamplesMs": [
@@ -89,7 +89,7 @@
       "engine": "webkit",
       "width": 390,
       "steps": 182,
-      "captions": 990,
+      "captions": 1176,
       "issues": [],
       "trackContrast": 5.517358195534903,
       "animationSamplesMs": [
@@ -103,7 +103,7 @@
       "engine": "webkit",
       "width": 430,
       "steps": 182,
-      "captions": 990,
+      "captions": 1176,
       "issues": [],
       "trackContrast": 5.517358195534903,
       "animationSamplesMs": [

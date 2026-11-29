@@ -1,0 +1,118 @@
+{
+  "version": "1.0.2",
+  "from": "browser screenshots, not original asset montages",
+  "frames": [
+    {
+      "title": "いつもの出荷",
+      "engine": "chromium",
+      "file": "docs/screenshots/v1.0.2/tiles/01-390-chromium.png",
+      "width": 322,
+      "height": 216
+    },
+    {
+      "title": "午前、包装機が止まる",
+      "engine": "chromium",
+      "file": "docs/screenshots/v1.0.2/tiles/02-390-chromium.png",
+      "width": 322,
+      "height": 216
+    },
+    {
+      "title": "15時、箱が一気に届く",
+      "engine": "chromium",
+      "file": "docs/screenshots/v1.0.2/tiles/03-390-chromium.png",
+      "width": 322,
+      "height": 215
+    },
+    {
+      "title": "AIで、仕分けを手伝えるかな",
+      "engine": "chromium",
+      "file": "docs/screenshots/v1.0.2/tiles/04-390-chromium.png",
+      "width": 324,
+      "height": 217
+    },
+    {
+      "title": "良品が、不良品レーンへ",
+      "engine": "chromium",
+      "file": "docs/screenshots/v1.0.2/tiles/05-390-chromium.png",
+      "width": 324,
+      "height": 217
+    },
+    {
+      "title": "仕分けた箱が、なかなか届かない",
+      "engine": "chromium",
+      "file": "docs/screenshots/v1.0.2/tiles/06-390-chromium.png",
+      "width": 324,
+      "height": 217
+    },
+    {
+      "title": "速い近道と、箱が揺れにくい遠回り",
+      "engine": "chromium",
+      "file": "docs/screenshots/v1.0.2/tiles/07-390-chromium.png",
+      "width": 324,
+      "height": 217
+    },
+    {
+      "title": "トラックが来た",
+      "engine": "chromium",
+      "file": "docs/screenshots/v1.0.2/tiles/08-390-chromium.png",
+      "width": 324,
+      "height": 217
+    },
+    {
+      "title": "いつもの出荷",
+      "engine": "webkit-mobile",
+      "file": "docs/screenshots/v1.0.2/tiles/01-390-webkit-mobile.png",
+      "width": 644,
+      "height": 432
+    },
+    {
+      "title": "午前、包装機が止まる",
+      "engine": "webkit-mobile",
+      "file": "docs/screenshots/v1.0.2/tiles/02-390-webkit-mobile.png",
+      "width": 644,
+      "height": 432
+    },
+    {
+      "title": "15時、箱が一気に届く",
+      "engine": "webkit-mobile",
+      "file": "docs/screenshots/v1.0.2/tiles/03-390-webkit-mobile.png",
+      "width": 644,
+      "height": 430
+    },
+    {
+      "title": "AIで、仕分けを手伝えるかな",
+      "engine": "webkit-mobile",
+      "file": "docs/screenshots/v1.0.2/tiles/04-390-webkit-mobile.png",
+      "width": 648,
+      "height": 434
+    },
+    {
+      "title": "良品が、不良品レーンへ",
+      "engine": "webkit-mobile",
+      "file": "docs/screenshots/v1.0.2/tiles/05-390-webkit-mobile.png",
+      "width": 648,
+      "height": 434
+    },
+    {
+      "title": "仕分けた箱が、なかなか届かない",
+      "engine": "webkit-mobile",
+      "file": "docs/screenshots/v1.0.2/tiles/06-390-webkit-mobile.png",
+      "width": 648,
+      "height": 434
+    },
+    {
+      "title": "速い近道と、箱が揺れにくい遠回り",
+      "engine": "webkit-mobile",
+      "file": "docs/screenshots/v1.0.2/tiles/07-390-webkit-mobile.png",
+      "width": 648,
+      "height": 434
+    },
+    {
+      "title": "トラックが来た",
+      "engine": "webkit-mobile",
+      "file": "docs/screenshots/v1.0.2/tiles/08-390-webkit-mobile.png",
+      "width": 648,
+      "height": 434
+    }
+  ]
+}

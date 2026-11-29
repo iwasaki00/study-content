@@ -1,0 +1,90 @@
+{
+  "phase": "after",
+  "checkedAt": "2026-11-30",
+  "evidence": [
+    {
+      "prefix": "normal",
+      "url": "http://127.0.0.1:59259/normal/",
+      "mode": "records",
+      "heading": "仕分けた箱が、なかなか届かない。",
+      "tag": "IMG",
+      "imageUrl": "http://127.0.0.1:59259/normal/illustrations/l003/transport-records-v102.png",
+      "status": 200,
+      "sha256": "5a2240ab4a6eefb68ffb9a59546eb68e3c383f665b131a9836b20aa56cf1da47",
+      "matchesPublic": true,
+      "canvases": 0,
+      "rasterReferences": 1,
+      "bodySVGPaths": 0
+    },
+    {
+      "prefix": "normal",
+      "url": "http://127.0.0.1:59259/normal/",
+      "mode": "routes",
+      "heading": "速い近道と、箱が揺れにくい遠回り。",
+      "tag": "IMG",
+      "imageUrl": "http://127.0.0.1:59259/normal/illustrations/l003/transport-routes-v102.png",
+      "status": 200,
+      "sha256": "1a8318fadf4f49bc1765b0080cd88eed42248797b49d18c8fa9f8dcba6b0cb30",
+      "matchesPublic": true,
+      "canvases": 0,
+      "rasterReferences": 1,
+      "bodySVGPaths": 0
+    },
+    {
+      "prefix": "normal",
+      "url": "http://127.0.0.1:59259/normal/",
+      "mode": "ending",
+      "heading": "トラックが来た。",
+      "tag": "IMG",
+      "imageUrl": "http://127.0.0.1:59259/normal/illustrations/l003/shipping-complete-v102.png",
+      "status": 200,
+      "sha256": "531df1edaab3dae8d19e59edcd17e67cdc8b76eb4eea9852adb7d7a53c4f6ccb",
+      "matchesPublic": true,
+      "canvases": 0,
+      "rasterReferences": 1,
+      "bodySVGPaths": 0
+    },
+    {
+      "prefix": "menu",
+      "url": "http://127.0.0.1:59259/menu/",
+      "mode": "records",
+      "heading": "仕分けた箱が、なかなか届かない。",
+      "tag": "IMG",
+      "imageUrl": "http://127.0.0.1:59259/menu/illustrations/l003/transport-records-v102.png",
+      "status": 200,
+      "sha256": "5a2240ab4a6eefb68ffb9a59546eb68e3c383f665b131a9836b20aa56cf1da47",
+      "matchesPublic": true,
+      "canvases": 0,
+      "rasterReferences": 1,
+      "bodySVGPaths": 0
+    },
+    {
+      "prefix": "menu",
+      "url": "http://127.0.0.1:59259/menu/",
+      "mode": "routes",
+      "heading": "速い近道と、箱が揺れにくい遠回り。",
+      "tag": "IMG",
+      "imageUrl": "http://127.0.0.1:59259/menu/illustrations/l003/transport-routes-v102.png",
+      "status": 200,
+      "sha256": "1a8318fadf4f49bc1765b0080cd88eed42248797b49d18c8fa9f8dcba6b0cb30",
+      "matchesPublic": true,
+      "canvases": 0,
+      "rasterReferences": 1,
+      "bodySVGPaths": 0
+    },
+    {
+      "prefix": "menu",
+      "url": "http://127.0.0.1:59259/menu/",
+      "mode": "ending",
+      "heading": "トラックが来た。",
+      "tag": "IMG",
+      "imageUrl": "http://127.0.0.1:59259/menu/illustrations/l003/shipping-complete-v102.png",
+      "status": 200,
+      "sha256": "531df1edaab3dae8d19e59edcd17e67cdc8b76eb4eea9852adb7d7a53c4f6ccb",
+      "matchesPublic": true,
+      "canvases": 0,
+      "rasterReferences": 1,
+      "bodySVGPaths": 0
+    }
+  ]
+}

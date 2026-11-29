@@ -1488,6 +1488,13 @@ select {
 }
 .factory-artwork { margin: 0 0 1rem; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: #f6f1df; }
 .factory-artwork .factory-picture { border-radius: 0; image-rendering: pixelated; }
+.factory-picture-frame { position: relative; }
+.factory-box-label, .factory-door-sign, .factory-pickup-time { position: absolute; background: #fff8e8; color: #304934; border: 1px solid #536449; border-radius: 3px; font-weight: 700; line-height: 1.4; }
+.factory-box-label { top: 70%; transform: translate(-50%, -50%); padding: 1px 5px; font-size: clamp(12px, 3vw, 18px); }
+.factory-box-q { left: 52%; }
+.factory-box-a { left: 80%; }
+.factory-door-sign { right: 4%; top: 16%; padding: 2px 5px; font-size: clamp(12px, 3vw, 18px); }
+.factory-pickup-time { right: 3%; top: 3%; padding: 3px 8px; font-size: clamp(13px, 3.5vw, 22px); }
 .factory-artwork figcaption { padding: .65rem .85rem; color: #344c3d; font-size: .9rem; line-height: 1.65; }
 .factory-artwork figcaption span { display: block; }
 .factory-route-diagram, .factory-evaluation-diagram { display: block; width: 100%; height: auto; }

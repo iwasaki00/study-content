@@ -74,19 +74,19 @@ try {
       for(const label of ["仕分け台へ行く","最初の箱を流す","検査済みの箱を見本に加える","搬送の様子を見る"])
         await page.getByRole("button",{name:label,exact:true}).click();
       const checkFactory=async(image)=>{
-        const current=page.locator('.factory-picture image');
+        const current=page.locator('img.factory-picture');
         await current.waitFor();
-        if(!(await current.getAttribute('href')).endsWith(`/l003/${image}.png`))throw Error('Unexpected factory artwork');
-        await current.evaluate(n=>new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(true);image.onerror=()=>reject(Error('Menu artwork failed'));image.src=n.getAttribute('href');}));
+        if(!(await current.getAttribute('src')).endsWith(`/l003/${image}.png`))throw Error('Unexpected factory artwork');
+        await current.evaluate(n=>n.decode());
       };
-      await checkFactory('transport-records');
-      await page.screenshot({path:`docs/screenshots/v1.0.1/menu-transport-${name}.png`,fullPage:true});
+      await checkFactory('transport-records-v102');
+      await page.screenshot({path:`docs/screenshots/v1.0.2/menu-transport-${name}.png`,fullPage:true});
       for(const label of ["似た搬送記録をまとめる","別の搬送経路を試す"])
         await page.getByRole("button",{name:label,exact:true}).click();
-      await checkFactory('transport-routes');
+      await checkFactory('transport-routes-v102');
       for(const label of ["2つの運び方を比べる","出荷を見届ける"])
         await page.getByRole("button",{name:label,exact:true}).click();
-      await checkFactory('shipping-complete');
+      await checkFactory('shipping-complete-v102');
       await page.getByRole("button",{name:"第2話を開く",exact:true}).click();
       await checkFactory('evaluation-trial');
       console.log(

@@ -4,9 +4,9 @@ import { useId } from "react";
 
 const asset=(name:string)=>`${import.meta.env.BASE_URL}illustrations/l003/${name}.png`;
 const scenes={
-  records:{image:"transport-records",alt:"同じ緑の帽子の検査員が搬送記録を確認する。仕分けた箱がベルトの途中で待ち、奥の出荷口にはまだ届いていない。"},
-  routes:{image:"transport-routes",alt:"同じ工場の検査員が、箱を運ぶ台車と出荷口への道を示す。短い道には段差があり、遠回りはそれを避ける。"},
-  ending:{image:"shipping-complete",alt:"16時の集荷。検査を終えた箱を同じ工場のコンベアからトラックに積み込み、検査員が見届ける。"},
+  records:{image:"transport-records-v102",alt:"冒頭と同じ緑の帽子の検査員が記録板を持って搬送を調べる。立体的な箱Qと箱Aがコンベアの途中で待ち、奥の出荷口にはまだ届いていない。"},
+  routes:{image:"transport-routes-v102",alt:"冒頭と同じ検査員と工場のコンベア。段差のある短い内側の経路では箱が傾き、長い外側の経路は滑らかに同じ出荷口へ続く。"},
+  ending:{image:"shipping-complete-v102",alt:"16時の集荷。冒頭と同じ検査員が見届ける中、立体的なトラックの荷台へ検査済みの箱を積み込む。工場の出荷口、車体、タイヤ、コンベアが見える。"},
   evaluation:{image:"evaluation-trial",alt:"翌朝の同じ工場。検査員が記録を持ち、カメラとコンベアで別の箱の試運転を見守る。判定結果は絵の下に示す。"},
 };
 
@@ -18,13 +18,14 @@ export function ShippingIllustration({mode="records",evaluationState="intro",eva
   const title=useId(),scene=scenes[mode];
   const inspected=evaluationRecords.find(row=>row.actual==="不良");
   const extras=evaluationRecords.filter(row=>row.actual==="良品"&&row.predicted==="不良");
-  return <figure className={`factory-artwork factory-artwork-${mode}`}>
-    <svg className="shipping-illustration factory-picture" viewBox="0 0 1536 1024" role="img" aria-labelledby={title}>
-      <title id={title}>{scene.alt}</title>
-      <image href={asset(scene.image)} width="1536" height="1024"/>
-      {mode==="ending"&&<g><rect x="1030" y="35" width="465" height="115" rx="12" fill="#fff8e8" stroke="#536449" strokeWidth="5"/>
-        <text x="1262" y="113" textAnchor="middle" fontSize="64" fontWeight="700" fill="#304934">集荷 16:00</text></g>}
-    </svg>
+  return <figure className={`factory-artwork factory-artwork-${mode}`} data-artwork={scene.image} data-artwork-revision="1.0.2">
+    <div className="factory-picture-frame">
+      <img className="shipping-illustration factory-picture" src={asset(scene.image)} width="1536" height="1024" alt={scene.alt} aria-describedby={title}/>
+      {mode==="records"&&<><span className="factory-box-label factory-box-q" data-box-label="Q">Q</span><span className="factory-box-label factory-box-a" data-box-label="A">A</span></>}
+      {mode==="routes"&&<span className="factory-door-sign">出荷口</span>}
+      {mode==="ending"&&<span className="factory-pickup-time">集荷 16:00</span>}
+    </div>
+    <span id={title} className="sr-only">{scene.alt}</span>
     {mode==="records"&&<figcaption>搬送記録：待ち時間・停止回数<br/>遅れた理由の記入はない</figcaption>}
     {mode==="routes"&&<>
       <figcaption><span>A：近道（段差あり）</span><span>B：揺れを避ける遠回り</span></figcaption>

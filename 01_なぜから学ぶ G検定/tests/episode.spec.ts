@@ -91,7 +91,7 @@ test("390px：専門知識・クイズ・詳細設定なしで3方式を体験�
   await shot(page, "episode-rewards-care");
   await page.getByRole("button", { name: "出荷を見届ける" }).click();
   await heading(page, "トラックが来た。");
-  await expect(page.locator(".episode-ending svg")).toContainText("集荷 16:00");
+  await expect(page.locator(".episode-ending .factory-pickup-time")).toHaveText("集荷 16:00");
   await expect(page.locator(".episode-recap section")).toHaveCount(3);
   for (const clue of [
     "答え付きの見本",

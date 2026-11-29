@@ -1,0 +1,16 @@
+import{readFileSync,readdirSync,writeFileSync}from'node:fs';
+import{createHash}from'node:crypto';
+import path from'node:path';
+const walk=d=>readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)]);
+const hash=b=>createHash('sha256').update(b).digest('hex');
+const manifest=d=>new Map(walk(d).map(f=>[path.relative(d,f).replaceAll('\\','/'),hash(readFileSync(f))]));
+const a=manifest('dist'),b=manifest('app'),sw=readFileSync('dist/sw.js','utf8');
+const assets=JSON.parse(sw.match(/ASSETS=(\[[^;]+\]);/)[1]);
+const mismatch=[...new Set([...a.keys(),...b.keys()])].filter(k=>a.get(k)!==b.get(k)),missing=assets.filter(s=>!a.has(s.replace(/^\.\//,'')));
+const js=walk('dist/assets').filter(f=>f.endsWith('.js')).map(f=>readFileSync(f,'utf8')).join('\n');
+const names=['transport-records-v102','transport-routes-v102','shipping-complete-v102'];
+const images=names.map(name=>{const file=`public/illustrations/l003/${name}.png`,bytes=readFileSync(file);return{file,width:bytes.readUInt32BE(16),height:bytes.readUInt32BE(20),bytes:bytes.length,sha256:hash(bytes),referencedInJavaScript:js.includes(name),cached:assets.includes(`./illustrations/l003/${name}.png`)}});
+const oldNames=['transport-records','transport-routes','shipping-complete'];
+const result={version:'1.0.2',checkedAt:'2026-11-30',files:a.size,identical:!mismatch.length,mismatch,cacheName:sw.match(/const CACHE="([^"]+)"/)[1],cacheAssets:assets.length,missing,images,oldRasterNamesReferenced:oldNames.filter(n=>js.includes(`"${n}"`)),legacyFactoryVectorPath:js.includes('M35 147h205l145-70h170M240 147l145 87h170')};
+writeFileSync('docs/FACTORY_BUILD_AUDIT_v1.0.2.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));
+if(mismatch.length||missing.length||images.some(i=>!i.cached||!i.referencedInJavaScript)||result.oldRasterNamesReferenced.length||result.legacyFactoryVectorPath)process.exitCode=1;

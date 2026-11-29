@@ -1344,7 +1344,7 @@ export default function App() {
               <br />
               理解のはじまり。
             </p>
-            <small>v1.0.1 · この端末に保存</small>
+            <small>v1.0.2 · この端末に保存</small>
           </div>
         </aside>
       )}
@@ -2493,7 +2493,7 @@ export default function App() {
                 </>
               )}
               <footer className="page-footer">
-                <span>WHY LEARN G · v1.0.1</span>
+                <span>WHY LEARN G · v1.0.2</span>
                 <details>
                   <summary>教材の参照情報</summary>
                   <p>

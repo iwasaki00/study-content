@@ -4,7 +4,11 @@ window.LabExplanations = (() => {
   const answer = q => q.choices.find(c => c.id === q.answerId).shape;
   const value = (q, index) => index === 'answer' ? answer(q) : q.board[index];
   const tile = (s, caption = '') => `<div class="demo-tile">${svg(s)}${caption ? `<span>${caption}</span>` : ''}</div>`;
-  const turnTile=(s,t,direction)=>`<div class="demo transform-demo transform-${direction}"><div class="transform-stage">${svg(t,'target')}${svg(s,'motion-source whole-rotation')}</div>${tile(t,'回転後の静止画')}</div>`;
+  const rotationDegrees={cw:90,ccw:-90,half:180,ccw45:-45,cw135:135};
+  function turnTile(s,t,degrees,whole=true){
+    const caption=`${degrees<0?'反時計回り':'時計回り'}${Math.abs(degrees)}°`;
+    return `<div class="demo rotation-trace" data-degrees="${degrees}" style="--rotation-turn:${degrees}deg;--rotation-pivot-y:${s.kind==='arrow'?43:50}px"><div class="rotation-direction"><b aria-hidden="true">${degrees<0?'↺':'↻'}</b><strong>${caption}</strong></div><div class="rotation-frame rotation-before"><div class="rotation-stage">${svg(s)}</div><span>回転前</span></div><div class="rotation-frame rotation-motion"><div class="rotation-stage" aria-label="${caption}の回転の動き">${svg(s,`rotation-sample ${whole?'rotation-whole':'rotation-part'}`)}</div><span>回転の動き</span></div><div class="rotation-frame rotation-after"><div class="rotation-stage">${svg(t)}</div><span>回転後</span></div></div>`;
+  }
   function shiftTile(before,after){
     let source=svg(before).replace(/class="single-mark" data-cell="(\d+)"/g,(_,raw)=>`class="single-mark ${Number(raw)%3===2?'insight-wrap-old':'insight-shift-mark'}" data-cell="${raw}"`);
     const wrapped=before.cells.filter(i=>i%3===2).map(i=>{const y=22.5+Math.floor(i/3)*27.5;return before.mark==='square'?`<rect class="insight-wrap-new" x="15.5" y="${y-7}" width="14" height="14" rx="1" fill="currentColor"/>`:`<circle class="insight-wrap-new" cx="22.5" cy="${y}" r="7" fill="currentColor"/>`;}).join('');
@@ -30,8 +34,8 @@ window.LabExplanations = (() => {
       let rotated=r.rotation?rotateMarks(merged,r.rotation):merged;
       let result=r.shift?{...rotated,cells:rotated.cells.map(i=>Math.floor(i/3)*3+(i%3+1)%3).sort((a,b)=>a-b)}:rotated;
       if(r.keep)result={...result,cells:result.cells.filter(i=>i>=3&&i<=5)};
-      if(explanation.animate&&explanation.stage==='pre')return turnTile(inputs[1],prepared[1],'cw');
-      if(explanation.animate&&explanation.stage==='rotate')return turnTile(merged,rotated,'cw');
+      if(explanation.animate&&explanation.stage==='pre')return turnTile(inputs[1],prepared[1],r.preRotate);
+      if(explanation.animate&&explanation.stage==='rotate')return turnTile(merged,rotated,r.rotation);
       if(explanation.animate&&explanation.stage==='shift')return shiftTile(rotated,result);
       if(explanation.animate&&r.keep&&explanation.stage==='post'){
         const source=svg(rotated).replace(/class="single-mark" data-cell="(\d+)"/g,(_,raw)=>`class="single-mark ${Number(raw)>=3&&Number(raw)<=5?'insight-retain':'insight-discard'}" data-cell="${raw}"`).replace('</svg>','<rect x="9" y="36.3" width="82" height="27.4" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 2"/></svg>');
@@ -51,6 +55,7 @@ window.LabExplanations = (() => {
     if (explanation.demo === 'combine') return `<div class="demo combine-demo">${tile({...correct,count:0},q.id==='Q03'?'左の切り欠き':'下向き')}<b>＋</b><div class="only-inner">${svg(correct)}<span>${q.id==='Q03'?'穴１つ':'点３つ'}</span></div><b>＝</b>${tile(correct,'右下の図形')}</div>`;
     if (explanation.demo === 'transform') {
       const s = value(q,explanation.from), t = value(q,explanation.to);
+      if(Object.hasOwn(rotationDegrees,explanation.transform))return turnTile(s,t,rotationDegrees[explanation.transform],false);
       return `<div class="demo transform-demo transform-${explanation.transform} ${s.kind==='arrow'?'pivot-arrow':''}"><div class="transform-stage">${svg(t,'target')}${svg(s,'motion-source')}</div>${tile(t,'変化したあとの静止画')}</div>`;
     }
     if(explanation.demo==='component-mirror'){
@@ -68,7 +73,7 @@ window.LabExplanations = (() => {
     if (explanation.demo === 'set-rotation') {
       const merged = setResult(q.board[6],q.board[7],q.operation||'union');
       const degrees=q.rotation||90;
-      return `<div class="demo transform-demo transform-${degrees<0?'ccw':'cw'}"><div class="transform-stage">${svg(merged,'motion-source whole-rotation')}</div>${tile(rotateMarks(merged,degrees),`${degrees<0?'反時計回り':'時計回り'}90°の静止画`)}</div>`;
+      return turnTile(merged,rotateMarks(merged,degrees),degrees);
     }
     return `<div class="demo answer-demo">${tile(correct,'規則を合わせた図形')}</div>`;
   }
