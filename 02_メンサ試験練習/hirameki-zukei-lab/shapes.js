@@ -83,7 +83,7 @@ window.LabShapes = (() => {
       }
     } else if (s.kind === 'track') {
       const x = i => 12 + i * 76 / (s.slots - 1);
-      content = `<g class="grid" stroke="#8d9f91" fill="none" stroke-width="1.5"><path d="M12 45H88"/>${Array.from({length:s.slots},(_,i) => `<circle cx="${x(i)}" cy="45" r="3"/>`).join('')}</g><g class="outer"><path d="M${x(s.position)} 33l9 12-9 12-9-12z" fill="currentColor"/></g><g class="inner" fill="currentColor">${Array.from({length:s.count},(_,i) => `<circle cx="${50+(i-(s.count-1)/2)*13}" cy="82" r="4"/>`).join('')}</g>`;
+      content = `<g class="grid"><path d="M12 45H88" stroke="#8d9f91" stroke-width="1.5"/>${Array.from({length:s.slots},(_,i) => `<circle cx="${x(i)}" cy="45" r="4" fill="#fffef9" stroke="#526e63" stroke-width="2"/>`).join('')}</g><g class="outer"><path d="M${x(s.position)} 33l9 12-9 12-9-12z" fill="currentColor"/></g><g class="inner" fill="currentColor">${Array.from({length:s.count},(_,i) => `<circle cx="${50+(i-(s.count-1)/2)*13}" cy="82" r="4"/>`).join('')}</g>`;
     } else if (s.kind === 'beads') {
       const point=i=>s.layout==='line'?{x:14+i*72/Math.max(1,s.count-1),y:50}:s.layout==='arc'?{x:50+30*Math.cos(Math.PI+(i+1)*Math.PI/(s.count+1)),y:58+25*Math.sin(Math.PI+(i+1)*Math.PI/(s.count+1))}:{x:23+i%4*18,y:32+Math.floor(i/4)*25};
       content = `<g class="inner" fill="currentColor">${Array.from({length:s.count},(_,i) => {const {x,y}=point(i);return s.mark==='square'?`<rect x="${x-5.3}" y="${y-5.3}" width="10.6" height="10.6" rx="1"/>`:s.mark==='triangle'?`<path d="M${x} ${y-6}l6 11h-12Z"/>`:`<circle cx="${x}" cy="${y}" r="5.2"/>`;}).join('')}</g>`;
@@ -94,7 +94,9 @@ window.LabShapes = (() => {
         return s.mark === 'square' ? `<rect ${attr} x="${x-7}" y="${y-7}" width="14" height="14" rx="1"/>` : `<circle ${attr} cx="${x}" cy="${y}" r="7"/>`;
       }).join('')}</g>`;
     }
-    return `<svg class="shape kind-${s.kind} ${extra}" viewBox="0 0 100 100" role="img" aria-label="${label(s)}">${content}</svg>`;
+    // Four rows of beads extend below y=100. Reserve their real bounds so captions never cover them.
+    const viewHeight=s.kind==='beads'&&!['line','arc'].includes(s.layout)?Math.max(100,Math.ceil((32+Math.floor((s.count-1)/4)*25+12)/10)*10):100;
+    return `<svg class="shape kind-${s.kind} ${extra}" viewBox="0 0 100 ${viewHeight}" role="img" aria-label="${label(s)}">${content}</svg>`;
   }
   return { svg, label, setResult, rotateMarks };
 })();

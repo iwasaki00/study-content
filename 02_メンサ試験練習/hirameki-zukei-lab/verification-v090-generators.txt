@@ -1,0 +1,492 @@
+V07 GENERATOR PASS: 81385 assertions; 5,000 patterns; 360 sets / 2,880 set questions; 8 injected invalid cases rejected
+{
+  "generatorVersion": "gen-2",
+  "groups": {
+    "rotation": {
+      "generated": 1000,
+      "failed": 0,
+      "successRate": 1,
+      "discardedCandidates": 0,
+      "visualSignatures": 986,
+      "reasoningSignatures": 6,
+      "ruleIds": [
+        "ROT-180",
+        "ROT-CCW-90",
+        "ROT-CW-90"
+      ],
+      "answerPositions": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "durationMs": 61.19
+    },
+    "count": {
+      "generated": 1000,
+      "failed": 0,
+      "successRate": 1,
+      "discardedCandidates": 0,
+      "visualSignatures": 992,
+      "reasoningSignatures": 8,
+      "ruleIds": [
+        "COUNT-MINUS-1",
+        "COUNT-MINUS-2",
+        "COUNT-PLUS-1",
+        "COUNT-PLUS-2"
+      ],
+      "answerPositions": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "durationMs": 52.93
+    },
+    "movement": {
+      "generated": 1000,
+      "failed": 0,
+      "successRate": 1,
+      "discardedCandidates": 0,
+      "visualSignatures": 983,
+      "reasoningSignatures": 64,
+      "ruleIds": [
+        "MOVE-DOWN",
+        "MOVE-LEFT",
+        "MOVE-RIGHT",
+        "MOVE-TWO",
+        "MOVE-UP",
+        "MOVE-WRAP"
+      ],
+      "answerPositions": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "durationMs": 46.49
+    },
+    "reflection": {
+      "generated": 1000,
+      "failed": 0,
+      "successRate": 1,
+      "discardedCandidates": 0,
+      "visualSignatures": 781,
+      "reasoningSignatures": 8,
+      "ruleIds": [
+        "MIRROR-ALTERNATE",
+        "MIRROR-X",
+        "MIRROR-Y"
+      ],
+      "answerPositions": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "durationMs": 44.79
+    },
+    "overlay": {
+      "generated": 1000,
+      "failed": 0,
+      "successRate": 1,
+      "discardedCandidates": 0,
+      "visualSignatures": 1000,
+      "reasoningSignatures": 3,
+      "ruleIds": [
+        "OVERLAY-AND",
+        "OVERLAY-OR",
+        "OVERLAY-XOR"
+      ],
+      "answerPositions": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "durationMs": 98.07
+    }
+  },
+  "normalRejectedCandidates": {},
+  "injectedInvalid": [
+    {
+      "name": "選択肢の重複",
+      "detected": true,
+      "reasons": [
+        "選択肢が重複している"
+      ]
+    },
+    {
+      "name": "対称図形の反転曖昧さ",
+      "detected": true,
+      "reasons": [
+        "対称図形で反転を判別できない"
+      ]
+    },
+    {
+      "name": "回転と反転の曖昧さ",
+      "detected": true,
+      "reasons": [
+        "回転だけでも同じ結果になる"
+      ]
+    },
+    {
+      "name": "範囲外への移動",
+      "detected": true,
+      "reasons": [
+        "範囲外への移動",
+        "盤面1が移動規則と不一致",
+        "盤面4が移動規則と不一致",
+        "盤面7が移動規則と不一致"
+      ]
+    },
+    {
+      "name": "解説と正解の不一致",
+      "detected": true,
+      "reasons": [
+        "解説と正解が不一致"
+      ]
+    },
+    {
+      "name": "上2行で演算を区別不能",
+      "detected": true,
+      "reasons": [
+        "上2行から演算規則を区別できない",
+        "盤面1行が重ね合わせ規則と不一致"
+      ]
+    },
+    {
+      "name": "別規則の結果を正解化",
+      "detected": true,
+      "reasons": [
+        "正解が規則計算と不一致",
+        "解説と正解が不一致"
+      ]
+    },
+    {
+      "name": "保存データ内の不正な生成パラメータ",
+      "detected": true,
+      "reasons": [
+        "不正セットを破棄して空の安全な状態へ復旧"
+      ]
+    }
+  ],
+  "sets": {
+    "rotation": {
+      "sets": 60,
+      "questions": 480,
+      "durationMs": 26.69
+    },
+    "count": {
+      "sets": 60,
+      "questions": 480,
+      "durationMs": 17.7
+    },
+    "movement": {
+      "sets": 60,
+      "questions": 480,
+      "durationMs": 24.36
+    },
+    "reflection": {
+      "sets": 60,
+      "questions": 480,
+      "durationMs": 22.76
+    },
+    "overlay": {
+      "sets": 60,
+      "questions": 480,
+      "durationMs": 49.83
+    },
+    "mixed": {
+      "sets": 60,
+      "questions": 480,
+      "durationMs": 25.75
+    }
+  },
+  "storage": {
+    "key": "hirameki-zukei-lab:generated:v1",
+    "schema": 1,
+    "maxSets": 6,
+    "legacyGen1Restored": true,
+    "gen2Restored": true,
+    "invalidParametersRejected": true
+  }
+}
+V071 COMPOUND PASS: 44536 assertions; 3,000 compound + 5,000 existing patterns; 300 compound sets; 8 injected invalid cases rejected
+{
+  "generatorVersion": "gen-3",
+  "existingRegression": {
+    "rotation": {
+      "generated": 1000,
+      "failed": 0,
+      "successRate": 1,
+      "discardedCandidates": 0,
+      "visualSignatures": 986,
+      "reasoningSignatures": 6,
+      "ruleIds": [
+        "ROT-180",
+        "ROT-CCW-90",
+        "ROT-CW-90"
+      ],
+      "answerPositions": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "durationMs": 61.19
+    },
+    "count": {
+      "generated": 1000,
+      "failed": 0,
+      "successRate": 1,
+      "discardedCandidates": 0,
+      "visualSignatures": 992,
+      "reasoningSignatures": 8,
+      "ruleIds": [
+        "COUNT-MINUS-1",
+        "COUNT-MINUS-2",
+        "COUNT-PLUS-1",
+        "COUNT-PLUS-2"
+      ],
+      "answerPositions": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "durationMs": 52.93
+    },
+    "movement": {
+      "generated": 1000,
+      "failed": 0,
+      "successRate": 1,
+      "discardedCandidates": 0,
+      "visualSignatures": 983,
+      "reasoningSignatures": 64,
+      "ruleIds": [
+        "MOVE-DOWN",
+        "MOVE-LEFT",
+        "MOVE-RIGHT",
+        "MOVE-TWO",
+        "MOVE-UP",
+        "MOVE-WRAP"
+      ],
+      "answerPositions": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "durationMs": 46.49
+    },
+    "reflection": {
+      "generated": 1000,
+      "failed": 0,
+      "successRate": 1,
+      "discardedCandidates": 0,
+      "visualSignatures": 781,
+      "reasoningSignatures": 8,
+      "ruleIds": [
+        "MIRROR-ALTERNATE",
+        "MIRROR-X",
+        "MIRROR-Y"
+      ],
+      "answerPositions": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "durationMs": 44.79
+    },
+    "overlay": {
+      "generated": 1000,
+      "failed": 0,
+      "successRate": 1,
+      "discardedCandidates": 0,
+      "visualSignatures": 1000,
+      "reasoningSignatures": 3,
+      "ruleIds": [
+        "OVERLAY-AND",
+        "OVERLAY-OR",
+        "OVERLAY-XOR"
+      ],
+      "answerPositions": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "durationMs": 98.07
+    }
+  },
+  "groups": {
+    "compound-a": {
+      "generated": 1000,
+      "failed": 0,
+      "discardedCandidates": 0,
+      "visualSignatures": 999,
+      "reasoningSignatures": 10,
+      "ruleIds": [
+        "CMP-A-CCW-PLUS1",
+        "CMP-A-CW-MINUS1",
+        "CMP-A-CW-PLUS1",
+        "CMP-A-HALF-MINUS2",
+        "CMP-A-HALF-PLUS2"
+      ],
+      "answerPositions": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "durationMs": 54.9,
+      "status": "PASS"
+    },
+    "compound-b": {
+      "generated": 1000,
+      "failed": 0,
+      "discardedCandidates": 0,
+      "visualSignatures": 981,
+      "reasoningSignatures": 8,
+      "ruleIds": [
+        "CMP-B-ALTERNATE-X",
+        "CMP-B-CYCLE-X",
+        "CMP-B-HORIZONTAL-X",
+        "CMP-B-VERTICAL-Y"
+      ],
+      "answerPositions": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "durationMs": 76.17,
+      "status": "PASS"
+    },
+    "compound-c": {
+      "generated": 1000,
+      "failed": 0,
+      "discardedCandidates": 1065,
+      "visualSignatures": 1000,
+      "reasoningSignatures": 9,
+      "ruleIds": [
+        "CMP-C-CCW-AND",
+        "CMP-C-CCW-OR",
+        "CMP-C-CCW-XOR",
+        "CMP-C-CW-AND",
+        "CMP-C-CW-OR",
+        "CMP-C-CW-XOR",
+        "CMP-C-HALF-AND",
+        "CMP-C-HALF-OR",
+        "CMP-C-HALF-XOR"
+      ],
+      "answerPositions": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "durationMs": 171.5,
+      "status": "EXPERIMENTAL-PASS"
+    }
+  },
+  "rejections": {
+    "一意性または視認性の条件未達": 1065
+  },
+  "injected": [
+    {
+      "name": "複合Aの選択肢重複",
+      "reasons": [
+        "誤答3種類を視覚的に区別できない",
+        "正解が合成計算と不一致",
+        "組み合わせても正解が一意でない",
+        "規則AまたはBだけで正解できる",
+        "解説と正解が不一致"
+      ]
+    },
+    {
+      "name": "規則Aだけの誤答を正解化",
+      "reasons": [
+        "正解が合成計算と不一致",
+        "解説と正解が不一致"
+      ]
+    },
+    {
+      "name": "移動と反転の順序不明",
+      "reasons": [
+        "適用順序が不明"
+      ]
+    },
+    {
+      "name": "複合Bの範囲外移動",
+      "reasons": [
+        "移動先が範囲外",
+        "盤面1が合成規則と不一致",
+        "盤面2が合成規則と不一致",
+        "盤面3が合成規則と不一致"
+      ]
+    },
+    {
+      "name": "複合Cの代替規則",
+      "reasons": [
+        "上2行から複合規則を一意に判別できない",
+        "独立オラクルで1行が不一致",
+        "盤面1行が不一致"
+      ]
+    },
+    {
+      "name": "回転と重ね合わせの順序逆転",
+      "reasons": [
+        "回転と重ね合わせの順序が不正"
+      ]
+    },
+    {
+      "name": "独立オラクル不一致",
+      "reasons": [
+        "上2行から複合規則を一意に判別できない",
+        "独立オラクルで2行が不一致"
+      ]
+    },
+    {
+      "name": "複合解説と正解の不一致",
+      "reasons": [
+        "解説と正解が不一致"
+      ]
+    }
+  ],
+  "sets": {
+    "compound": {
+      "sets": 75,
+      "questions": 600,
+      "durationMs": 73.87
+    },
+    "compound-a": {
+      "sets": 75,
+      "questions": 600,
+      "durationMs": 49.73
+    },
+    "compound-b": {
+      "sets": 75,
+      "questions": 600,
+      "durationMs": 45.87
+    },
+    "compound-c": {
+      "sets": 75,
+      "questions": 600,
+      "durationMs": 117.86
+    }
+  },
+  "storage": {
+    "key": "hirameki-zukei-lab:generated:v1",
+    "schema": 1,
+    "versions": [
+      "gen-1",
+      "gen-2",
+      "gen-3"
+    ],
+    "maxSets": 6,
+    "resume": true
+  }
+}

@@ -1,0 +1,675 @@
+{
+  "version": "0.7.3",
+  "total": 8000,
+  "baselineCandidates": 2584,
+  "classes": {
+    "A": 2549,
+    "B": 10,
+    "C": 3,
+    "D": 22,
+    "E": 0,
+    "NONE": 5416
+  },
+  "gates": {
+    "ACCEPT": 5416,
+    "REVIEW": 2571,
+    "REJECT": 13
+  },
+  "groups": {
+    "rotation": {
+      "NONE": 687,
+      "A": 313
+    },
+    "count": {
+      "NONE": 863,
+      "A": 137
+    },
+    "movement": {
+      "A": 944,
+      "NONE": 43,
+      "D": 13
+    },
+    "reflection": {
+      "A": 314,
+      "NONE": 686
+    },
+    "overlay": {
+      "NONE": 1000
+    },
+    "compound-a": {
+      "NONE": 974,
+      "A": 26
+    },
+    "compound-b": {
+      "A": 815,
+      "NONE": 176,
+      "D": 9
+    },
+    "compound-c": {
+      "NONE": 987,
+      "B": 10,
+      "C": 3
+    }
+  },
+  "ruleIds": {
+    "ROT-180": {
+      "NONE": 227,
+      "A": 120
+    },
+    "ROT-CW-90": {
+      "A": 98,
+      "NONE": 223
+    },
+    "ROT-CCW-90": {
+      "NONE": 237,
+      "A": 95
+    },
+    "COUNT-MINUS-1": {
+      "NONE": 220,
+      "A": 26
+    },
+    "COUNT-PLUS-2": {
+      "NONE": 215,
+      "A": 31
+    },
+    "COUNT-PLUS-1": {
+      "NONE": 209,
+      "A": 34
+    },
+    "COUNT-MINUS-2": {
+      "NONE": 219,
+      "A": 46
+    },
+    "MOVE-LEFT": {
+      "A": 169
+    },
+    "MOVE-DOWN": {
+      "A": 159
+    },
+    "MOVE-RIGHT": {
+      "A": 162
+    },
+    "MOVE-WRAP": {
+      "A": 117,
+      "NONE": 43,
+      "D": 10
+    },
+    "MOVE-TWO": {
+      "A": 172,
+      "D": 3
+    },
+    "MOVE-UP": {
+      "A": 165
+    },
+    "MIRROR-Y": {
+      "A": 95,
+      "NONE": 207
+    },
+    "MIRROR-ALTERNATE": {
+      "NONE": 252,
+      "A": 115
+    },
+    "MIRROR-X": {
+      "NONE": 227,
+      "A": 104
+    },
+    "OVERLAY-AND": {
+      "NONE": 326
+    },
+    "OVERLAY-OR": {
+      "NONE": 324
+    },
+    "OVERLAY-XOR": {
+      "NONE": 350
+    },
+    "CMP-A-CW-PLUS1": {
+      "NONE": 210,
+      "A": 4
+    },
+    "CMP-A-CW-MINUS1": {
+      "NONE": 206,
+      "A": 4
+    },
+    "CMP-A-HALF-MINUS2": {
+      "NONE": 188,
+      "A": 9
+    },
+    "CMP-A-HALF-PLUS2": {
+      "NONE": 197,
+      "A": 5
+    },
+    "CMP-A-CCW-PLUS1": {
+      "NONE": 173,
+      "A": 4
+    },
+    "CMP-B-CYCLE-X": {
+      "A": 133,
+      "NONE": 110,
+      "D": 9
+    },
+    "CMP-B-VERTICAL-Y": {
+      "A": 257
+    },
+    "CMP-B-ALTERNATE-X": {
+      "NONE": 66,
+      "A": 169
+    },
+    "CMP-B-HORIZONTAL-X": {
+      "A": 256
+    },
+    "CMP-C-HALF-AND": {
+      "NONE": 55,
+      "B": 5
+    },
+    "CMP-C-CW-OR": {
+      "NONE": 148
+    },
+    "CMP-C-HALF-XOR": {
+      "NONE": 133,
+      "C": 1
+    },
+    "CMP-C-HALF-OR": {
+      "NONE": 118,
+      "C": 2,
+      "B": 2
+    },
+    "CMP-C-CCW-AND": {
+      "NONE": 49,
+      "B": 1
+    },
+    "CMP-C-CCW-XOR": {
+      "NONE": 142
+    },
+    "CMP-C-CCW-OR": {
+      "NONE": 131
+    },
+    "CMP-C-CW-XOR": {
+      "NONE": 151
+    },
+    "CMP-C-CW-AND": {
+      "NONE": 60,
+      "B": 2
+    }
+  },
+  "reasoningSignatures": {
+    "R2:1p462jw": {
+      "NONE": 100,
+      "A": 64
+    },
+    "R2:1118rnf": {
+      "A": 49,
+      "NONE": 103
+    },
+    "R2:7ihv4u": {
+      "A": 56,
+      "NONE": 127
+    },
+    "R2:skpi9h": {
+      "NONE": 120,
+      "A": 48
+    },
+    "R2:mth58h": {
+      "NONE": 120,
+      "A": 49
+    },
+    "R2:tfbs3v": {
+      "NONE": 117,
+      "A": 47
+    },
+    "R2:17idva5": {
+      "NONE": 105,
+      "A": 12
+    },
+    "R2:3v2b4s": {
+      "NONE": 106,
+      "A": 14
+    },
+    "R2:bgod46": {
+      "NONE": 98,
+      "A": 16
+    },
+    "R2:1ogi6ba": {
+      "NONE": 109,
+      "A": 17
+    },
+    "R2:gieaxw": {
+      "NONE": 111,
+      "A": 18
+    },
+    "R2:1kl1ebv": {
+      "NONE": 115,
+      "A": 14
+    },
+    "R2:19lcdzp": {
+      "NONE": 102,
+      "A": 23
+    },
+    "R2:10ocg1b": {
+      "NONE": 117,
+      "A": 23
+    },
+    "R2:1sxsxus": {
+      "A": 45
+    },
+    "R2:1939e6v": {
+      "A": 38
+    },
+    "R2:193xoag": {
+      "A": 47
+    },
+    "R2:1pe4nt1": {
+      "A": 37
+    },
+    "R2:10vbg82": {
+      "A": 35
+    },
+    "R2:1v6lygi": {
+      "A": 7
+    },
+    "R2:1hlp2i7": {
+      "A": 12
+    },
+    "R2:7rmxp": {
+      "A": 43
+    },
+    "R2:10vtfbp": {
+      "A": 39
+    },
+    "R2:6vlfbn": {
+      "A": 32
+    },
+    "R2:1r0qzep": {
+      "A": 43
+    },
+    "R2:1hmdcls": {
+      "A": 7
+    },
+    "R2:xla6x4": {
+      "A": 10,
+      "D": 1
+    },
+    "R2:1nhgmd9": {
+      "A": 14
+    },
+    "R2:6vi9to": {
+      "A": 53
+    },
+    "R2:vq8ivj": {
+      "A": 30
+    },
+    "R2:1sxyayj": {
+      "A": 43
+    },
+    "R2:79nu2": {
+      "A": 38
+    },
+    "R2:1pdowb6": {
+      "A": 49
+    },
+    "R2:vqwsz4": {
+      "A": 46
+    },
+    "R2:1pecxa6": {
+      "NONE": 8,
+      "D": 1,
+      "A": 1
+    },
+    "R2:16ns8ox": {
+      "A": 5,
+      "D": 1
+    },
+    "R2:jtc9u8": {
+      "A": 11
+    },
+    "R2:13z1p7p": {
+      "A": 10
+    },
+    "R2:16o3wsm": {
+      "NONE": 5
+    },
+    "R2:1k54o4x": {
+      "A": 9
+    },
+    "R2:tpgmcz": {
+      "NONE": 5,
+      "D": 1
+    },
+    "R2:13yjq42": {
+      "A": 12
+    },
+    "R2:xklwtj": {
+      "A": 16
+    },
+    "R2:en4lvj": {
+      "A": 7
+    },
+    "R2:1r10fwm": {
+      "A": 37
+    },
+    "R2:1yt97ka": {
+      "A": 14
+    },
+    "R2:4sg0ov": {
+      "A": 4
+    },
+    "R2:weawtr": {
+      "D": 2,
+      "A": 7
+    },
+    "R2:64pb0q": {
+      "A": 6
+    },
+    "R2:tpdgv0": {
+      "A": 9
+    },
+    "R2:1dje7nu": {
+      "A": 5
+    },
+    "R2:ensvz4": {
+      "A": 8
+    },
+    "R2:pruxfs": {
+      "NONE": 5,
+      "D": 1,
+      "A": 1
+    },
+    "R2:1ytr6nx": {
+      "A": 12
+    },
+    "R2:1nx7nd4": {
+      "NONE": 5,
+      "D": 1
+    },
+    "R2:axn2q8": {
+      "A": 5
+    },
+    "R2:vduu6g": {
+      "A": 7
+    },
+    "R2:pr6nc7": {
+      "A": 8
+    },
+    "R2:11f3bz9": {
+      "NONE": 6
+    },
+    "R2:1ngyn9m": {
+      "A": 16,
+      "D": 2
+    },
+    "R2:11elcvm": {
+      "A": 5
+    },
+    "R2:115oljr": {
+      "NONE": 5,
+      "A": 1
+    },
+    "R2:awysmn": {
+      "D": 1,
+      "A": 5
+    },
+    "R2:4t4asg": {
+      "A": 5
+    },
+    "R2:sfrx5x": {
+      "A": 3
+    },
+    "R2:1k5gc8m": {
+      "A": 9
+    },
+    "R2:4wcpme": {
+      "A": 3
+    },
+    "R2:jsnzqn": {
+      "A": 5
+    },
+    "R2:1nwjd9j": {
+      "A": 4,
+      "D": 1
+    },
+    "R2:sf9y2a": {
+      "A": 3
+    },
+    "R2:4w394h": {
+      "A": 3,
+      "D": 1
+    },
+    "R2:116cvnc": {
+      "A": 3
+    },
+    "R2:1djw6rh": {
+      "A": 6
+    },
+    "R2:vd6k2v": {
+      "A": 3
+    },
+    "R2:1pe196h": {
+      "A": 3
+    },
+    "R2:657a4d": {
+      "A": 3
+    },
+    "R2:wez6xc": {
+      "A": 2
+    },
+    "R2:1v73xk5": {
+      "NONE": 4
+    },
+    "R2:kn0447": {
+      "A": 36,
+      "NONE": 99
+    },
+    "R2:1r4iyxs": {
+      "NONE": 67,
+      "A": 32
+    },
+    "R2:1md6q29": {
+      "A": 59,
+      "NONE": 108
+    },
+    "R2:1cg9zb6": {
+      "A": 28,
+      "NONE": 57
+    },
+    "R2:im4r2k": {
+      "NONE": 121,
+      "A": 41
+    },
+    "R2:i2ob8p": {
+      "NONE": 61,
+      "A": 28
+    },
+    "R2:x2jfnz": {
+      "NONE": 67,
+      "A": 27
+    },
+    "R2:ccxydu": {
+      "A": 63,
+      "NONE": 106
+    },
+    "R2:1kt284u": {
+      "NONE": 326
+    },
+    "R2:uv3f1m": {
+      "NONE": 324
+    },
+    "R2:i7wm0y": {
+      "NONE": 350
+    },
+    "R3:1c2zrza": {
+      "NONE": 116,
+      "A": 2
+    },
+    "R3:1h0snm9": {
+      "NONE": 102,
+      "A": 3
+    },
+    "R3:1eqafds": {
+      "NONE": 94,
+      "A": 2
+    },
+    "R3:jowehf": {
+      "NONE": 104,
+      "A": 1
+    },
+    "R3:mdbi52": {
+      "NONE": 89,
+      "A": 5
+    },
+    "R3:10r2j2j": {
+      "NONE": 98,
+      "A": 4
+    },
+    "R3:194hlba": {
+      "NONE": 80,
+      "A": 2
+    },
+    "R3:1s0qnfg": {
+      "NONE": 99,
+      "A": 4
+    },
+    "R3:slshsp": {
+      "NONE": 99,
+      "A": 1
+    },
+    "R3:1iu1ams": {
+      "NONE": 93,
+      "A": 2
+    },
+    "R3:nblu04": {
+      "A": 71,
+      "NONE": 59,
+      "D": 4
+    },
+    "R3:1v4xpf1": {
+      "A": 124
+    },
+    "R3:19990cy": {
+      "NONE": 41,
+      "A": 95
+    },
+    "R3:1vpjhzn": {
+      "A": 133
+    },
+    "R3:e8xwrw": {
+      "A": 74,
+      "NONE": 25
+    },
+    "R3:d80nxu": {
+      "A": 62,
+      "D": 5,
+      "NONE": 51
+    },
+    "R3:1jrtiwt": {
+      "A": 124
+    },
+    "R3:13rfn3j": {
+      "A": 132
+    },
+    "R3:9awhy1": {
+      "NONE": 55,
+      "B": 5
+    },
+    "R3:ogdy3o": {
+      "NONE": 148
+    },
+    "R3:1hh930p": {
+      "NONE": 133,
+      "C": 1
+    },
+    "R3:beko3r": {
+      "NONE": 118,
+      "C": 2,
+      "B": 2
+    },
+    "R3:dcthdc": {
+      "NONE": 49,
+      "B": 1
+    },
+    "R3:1ee6ne4": {
+      "NONE": 142
+    },
+    "R3:pwsleo": {
+      "NONE": 131
+    },
+    "R3:kq7qra": {
+      "NONE": 151
+    },
+    "R3:1katjxi": {
+      "NONE": 60,
+      "B": 2
+    }
+  },
+  "examples": [
+    {
+      "id": "G-gen-1-R-w9g8qt",
+      "category": "A",
+      "seed": "v07-quality-rotation-1"
+    },
+    {
+      "id": "G-gen-1-C-18xlun6",
+      "category": "A",
+      "seed": "v07-quality-count-10"
+    },
+    {
+      "id": "G-gen-2-M-x72gcp",
+      "category": "A",
+      "seed": "v07-quality-movement-0"
+    },
+    {
+      "id": "G-gen-2-M-1xy55z0",
+      "category": "D",
+      "seed": "v07-quality-movement-78"
+    },
+    {
+      "id": "G-gen-2-F-1c9s5vp",
+      "category": "A",
+      "seed": "v07-quality-reflection-0"
+    },
+    {
+      "id": "G-gen-3-A-17u5d83",
+      "category": "A",
+      "seed": "v071-quality-compound-a-10"
+    },
+    {
+      "id": "G-gen-3-B-tsaxjv",
+      "category": "A",
+      "seed": "v071-quality-compound-b-0"
+    },
+    {
+      "id": "G-gen-3-B-iolcoz",
+      "category": "D",
+      "seed": "v071-quality-compound-b-8"
+    },
+    {
+      "id": "G-gen-3-C-lcciu8",
+      "category": "B",
+      "seed": "v071-quality-compound-c-84"
+    },
+    {
+      "id": "G-gen-3-C-d13qs0",
+      "category": "C",
+      "seed": "v071-quality-compound-c-255"
+    }
+  ],
+  "generatorVersions": {
+    "gen-1": {
+      "NONE": 1550,
+      "A": 450
+    },
+    "gen-2": {
+      "A": 1258,
+      "NONE": 1729,
+      "D": 13
+    },
+    "gen-3": {
+      "NONE": 2137,
+      "A": 841,
+      "D": 9,
+      "B": 10,
+      "C": 3
+    }
+  },
+  "checks": 16198,
+  "durationMs": 2162
+}
+V073 PASS: 16198 checks

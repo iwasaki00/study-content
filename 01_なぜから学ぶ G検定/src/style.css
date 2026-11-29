@@ -1486,6 +1486,16 @@ select {
   height: auto;
   border-radius: 16px;
 }
+.factory-artwork { margin: 0 0 1rem; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: #f6f1df; }
+.factory-artwork .factory-picture { border-radius: 0; image-rendering: pixelated; }
+.factory-artwork figcaption { padding: .65rem .85rem; color: #344c3d; font-size: .9rem; line-height: 1.65; }
+.factory-artwork figcaption span { display: block; }
+.factory-route-diagram, .factory-evaluation-diagram { display: block; width: 100%; height: auto; }
+.factory-route-diagram { max-width: 420px; margin: 0 auto .75rem; }
+.factory-evaluation-labels { display: grid; gap: .4rem; padding: .25rem .85rem .75rem; font-size: .9rem; overflow-wrap: anywhere; }
+.factory-recheck { margin: 0; padding: .65rem .85rem; font-size: .9rem; overflow-wrap: anywhere; }
+/* Narrative art shares a frame; numerical diagrams retain their own scales. */
+:is(.guide-illustration,.pixel-prologue,.generalization-picture,.fairness-picture,.deep-picture,.training-picture,.cnn-picture,.language-picture,.generative-picture) img { image-rendering: pixelated; }
 .inspector-line {
   margin: 18px 0 22px;
   display: flex;
@@ -2063,6 +2073,9 @@ select {
   white-space: normal;
 }
 @media (max-width: 420px) {
+  .evaluation-batches {
+    grid-template-columns: 1fr;
+  }
   .evaluation-batch {
     padding: 9px;
   }
@@ -2070,7 +2083,7 @@ select {
     gap: 2px;
   }
   .evaluation-box-grid span {
-    font-size: 8px;
+    font-size: 10px;
   }
   .evaluation-comparison,
   .evaluation-matrix {

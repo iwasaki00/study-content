@@ -1,0 +1,28 @@
+{
+  "result": "PASS",
+  "testFixturesOnly": true,
+  "results": [
+    {
+      "name": "chromium",
+      "screens": 58,
+      "widths": [
+        320,
+        375,
+        390,
+        430
+      ],
+      "result": "PASS"
+    },
+    {
+      "name": "webkit",
+      "screens": 58,
+      "widths": [
+        320,
+        375,
+        390,
+        430
+      ],
+      "result": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+V072 FINAL PASS 8015 checks
+{
+  "groups": {
+    "rotation": {
+      "patterns": 1000,
+      "counts": {
+        "検査範囲内で一意": 687,
+        "代替規則候補あり": 313
+      },
+      "milliseconds": 87
+    },
+    "count": {
+      "patterns": 1000,
+      "counts": {
+        "検査範囲内で一意": 863,
+        "代替規則候補あり": 137
+      },
+      "milliseconds": 47
+    },
+    "movement": {
+      "patterns": 1000,
+      "counts": {
+        "代替規則候補あり": 957,
+        "検査範囲内で一意": 43
+      },
+      "milliseconds": 76
+    },
+    "reflection": {
+      "patterns": 1000,
+      "counts": {
+        "代替規則候補あり": 314,
+        "検査範囲内で一意": 686
+      },
+      "milliseconds": 78
+    },
+    "overlay": {
+      "patterns": 1000,
+      "counts": {
+        "検査範囲内で一意": 1000
+      },
+      "milliseconds": 118
+    },
+    "compound-a": {
+      "patterns": 1000,
+      "counts": {
+        "検査範囲内で一意": 974,
+        "代替規則候補あり": 26
+      },
+      "milliseconds": 95
+    },
+    "compound-b": {
+      "patterns": 1000,
+      "counts": {
+        "代替規則候補あり": 824,
+        "検査範囲内で一意": 176
+      },
+      "milliseconds": 387
+    },
+    "compound-c": {
+      "patterns": 1000,
+      "counts": {
+        "検査範囲内で一意": 987,
+        "代替規則候補あり": 13
+      },
+      "milliseconds": 204
+    }
+  },
+  "negative": [
+    {
+      "status": "no-risk-detected",
+      "classification": "代替規則候補あり",
+      "flags": [
+        {
+          "code": "alternative-description",
+          "level": "review",
+          "text": "同じ答えを導く規則の表現が複数あります。人による自然さの確認が必要です。"
+        }
+      ],
+      "candidates": [
+        {
+          "angle": 0,
+          "operation": "or",
+          "predicted": [
+            0
+          ],
+          "choiceIds": [
+            "a"
+          ]
+        },
+        {
+          "angle": 0,
+          "operation": "and",
+          "predicted": [
+            0
+          ],
+          "choiceIds": [
+            "a"
+          ]
+        }
+      ],
+      "scope": [
+        "OR",
+        "AND",
+        "XOR"
+      ],
+      "limitations": "任意の周期・非線形規則、未知図形の画素同値性は検査不能です。非対称図形の向きはラベル付き基底2点のD4モデルで比較。独立特徴の操作順は交換可能です。",
+      "disclaimer": "検査範囲内の事前評価です。正解の一意性を数学的に保証しません。"
+    }
+  ],
+  "isolation": [
+    "品質ゲートまたはHuman Reviewの除外条件により8問セットを生成できませんでした。"
+  ],
+  "tests": 8015
+}

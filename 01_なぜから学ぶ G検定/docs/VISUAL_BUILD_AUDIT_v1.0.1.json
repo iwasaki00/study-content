@@ -1,0 +1,16 @@
+{
+  "version": "1.0.1",
+  "checkedAt": "2026-11-30",
+  "files": 66,
+  "identical": true,
+  "mismatch": [],
+  "cacheName": "why-g-ef40609d34ba",
+  "cacheAssets": 65,
+  "missing": [],
+  "newImages": [
+    "./illustrations/l003/evaluation-trial.png",
+    "./illustrations/l003/shipping-complete.png",
+    "./illustrations/l003/transport-records.png",
+    "./illustrations/l003/transport-routes.png"
+  ]
+}

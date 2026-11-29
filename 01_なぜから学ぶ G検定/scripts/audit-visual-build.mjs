@@ -1,0 +1,13 @@
+import{readFileSync,readdirSync,writeFileSync}from'node:fs';
+import{createHash}from'node:crypto';
+import path from'node:path';
+const walk=d=>readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)]);
+const manifest=d=>new Map(walk(d).map(f=>[path.relative(d,f).replaceAll('\\','/'),createHash('sha256').update(readFileSync(f)).digest('hex')]));
+const a=manifest('dist'),b=manifest('app'),sw=readFileSync('dist/sw.js','utf8');
+const assets=JSON.parse(sw.match(/ASSETS=(\[[^;]+\]);/)[1]);
+const mismatch=[...new Set([...a.keys(),...b.keys()])].filter(k=>a.get(k)!==b.get(k));
+const missing=assets.filter(s=>!a.has(s.replace(/^\.\//,'')));
+const result={version:'1.0.1',checkedAt:'2026-11-30',files:a.size,identical:!mismatch.length,mismatch,cacheName:sw.match(/const CACHE="([^"]+)"/)[1],cacheAssets:assets.length,missing,newImages:assets.filter(s=>/transport-records|transport-routes|shipping-complete|evaluation-trial/.test(s))};
+writeFileSync('docs/VISUAL_BUILD_AUDIT_v1.0.1.json',JSON.stringify(result,null,2)+'\n');
+console.log(JSON.stringify(result,null,2));
+if(mismatch.length||missing.length||result.newImages.length!==4)process.exitCode=1;

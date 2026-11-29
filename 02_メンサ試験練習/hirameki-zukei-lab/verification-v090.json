@@ -1,0 +1,10 @@
+{
+  "version": "0.9.0",
+  "checks": 276,
+  "result": "PASS",
+  "knownIssues": 20,
+  "aliasRejections": 20,
+  "normalControls": 40,
+  "humanReviewPerformed": false,
+  "devicePerformed": false
+}

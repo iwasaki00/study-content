@@ -6,7 +6,7 @@
         "検査範囲内で一意": 687,
         "代替規則候補あり": 313
       },
-      "milliseconds": 35
+      "milliseconds": 87
     },
     "count": {
       "patterns": 1000,
@@ -14,7 +14,7 @@
         "検査範囲内で一意": 863,
         "代替規則候補あり": 137
       },
-      "milliseconds": 17
+      "milliseconds": 47
     },
     "movement": {
       "patterns": 1000,
@@ -22,7 +22,7 @@
         "代替規則候補あり": 957,
         "検査範囲内で一意": 43
       },
-      "milliseconds": 33
+      "milliseconds": 76
     },
     "reflection": {
       "patterns": 1000,
@@ -30,14 +30,14 @@
         "代替規則候補あり": 314,
         "検査範囲内で一意": 686
       },
-      "milliseconds": 22
+      "milliseconds": 78
     },
     "overlay": {
       "patterns": 1000,
       "counts": {
         "検査範囲内で一意": 1000
       },
-      "milliseconds": 46
+      "milliseconds": 118
     },
     "compound-a": {
       "patterns": 1000,
@@ -45,7 +45,7 @@
         "検査範囲内で一意": 974,
         "代替規則候補あり": 26
       },
-      "milliseconds": 64
+      "milliseconds": 95
     },
     "compound-b": {
       "patterns": 1000,
@@ -53,7 +53,7 @@
         "代替規則候補あり": 824,
         "検査範囲内で一意": 176
       },
-      "milliseconds": 195
+      "milliseconds": 387
     },
     "compound-c": {
       "patterns": 1000,
@@ -61,7 +61,7 @@
         "検査範囲内で一意": 987,
         "代替規則候補あり": 13
       },
-      "milliseconds": 170
+      "milliseconds": 204
     }
   },
   "negative": [

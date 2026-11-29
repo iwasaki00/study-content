@@ -1,0 +1,941 @@
+{
+  "status": "PASS",
+  "checks": 8960,
+  "questions": 26,
+  "fixed": 16,
+  "typeC": 10,
+  "questionImages": 26,
+  "explanationImages": 122,
+  "batchImages": 6,
+  "totalPngs": 154,
+  "linksValidated": true,
+  "allPngCrcAndInflateValidated": true,
+  "humanReviewPerformed": false,
+  "sourceDefinitionHashesValidated": true,
+  "images": [
+    {
+      "file": "questions/01-Q08.png",
+      "width": 1120,
+      "height": 1310,
+      "sha256": "c70ec2c1ea37c2c960843b7b18bbf41b60eaa8591dd9a3997c775edeea0ac6bf"
+    },
+    {
+      "file": "explanations/01-Q08-step-01.png",
+      "width": 1120,
+      "height": 902,
+      "sha256": "899d7b7d44ccaed54b095d587ea3aaa47f64312f0aed590b9294fc560eb7002b"
+    },
+    {
+      "file": "explanations/01-Q08-step-02.png",
+      "width": 1120,
+      "height": 902,
+      "sha256": "c37dacd4828890acf2b76db238df02e4d5aa274bddb9adf0be5e1fc452ad9035"
+    },
+    {
+      "file": "explanations/01-Q08-step-03.png",
+      "width": 1120,
+      "height": 1198,
+      "sha256": "99f79735790091855170016461f4363cdca42e841f4a273c0329c4b4c7c428b9"
+    },
+    {
+      "file": "questions/02-Q14.png",
+      "width": 1120,
+      "height": 1152,
+      "sha256": "6d92f2426265ad072ca353e69236ecab3fff4201627e9727e7bb62a6bfbd918c"
+    },
+    {
+      "file": "explanations/02-Q14-step-01.png",
+      "width": 1120,
+      "height": 888,
+      "sha256": "ea135373e446daf50163211e05c8bbf24981e2860a2a941a8d20fe4044e1a935"
+    },
+    {
+      "file": "explanations/02-Q14-step-02.png",
+      "width": 1120,
+      "height": 1136,
+      "sha256": "6f7568022e20ad55bea546c9318d156dcb8eec725c79111231b102f480b16254"
+    },
+    {
+      "file": "questions/03-Q28.png",
+      "width": 1120,
+      "height": 1310,
+      "sha256": "3b7bd2be0b3bcd304ed6866fa7587bd3d64bd3a7a1f6cfcbc0508c6d447d87c5"
+    },
+    {
+      "file": "explanations/03-Q28-step-01.png",
+      "width": 1120,
+      "height": 902,
+      "sha256": "3b7e83beed633bd118c05d240341144955a7c1f3c69791f601040232da9e9e4e"
+    },
+    {
+      "file": "explanations/03-Q28-step-02.png",
+      "width": 1120,
+      "height": 902,
+      "sha256": "7b4561226e124839187c1bf2083252a43face2da713bfa8be51e1e5c6e7c27a6"
+    },
+    {
+      "file": "explanations/03-Q28-step-03.png",
+      "width": 1120,
+      "height": 1150,
+      "sha256": "228114381b697c70700e29b83dcb03c4b9d44eb07c6326db7a8284a5dfdd9fe6"
+    },
+    {
+      "file": "questions/04-Q30.png",
+      "width": 1120,
+      "height": 1310,
+      "sha256": "7c813a91f0bd421f651b4062a2546864d1bbe6ad3eaaa2e14089202d7fe5162a"
+    },
+    {
+      "file": "explanations/04-Q30-step-01.png",
+      "width": 1120,
+      "height": 888,
+      "sha256": "39f1ea599f6f88bef3387718d7562b0cafd0af86245ce3730734b9c378037851"
+    },
+    {
+      "file": "explanations/04-Q30-step-02.png",
+      "width": 1120,
+      "height": 1136,
+      "sha256": "2bf76e1fe0aad8ca4e4492efffcc3304cd4b8dca53b540ed501cef527d338ed4"
+    },
+    {
+      "file": "questions/05-Q31.png",
+      "width": 1120,
+      "height": 1310,
+      "sha256": "bd3edadc2184e850ea119feb38454f01cf40e03eea30812e19f0deadec6c2a10"
+    },
+    {
+      "file": "explanations/05-Q31-step-01.png",
+      "width": 1120,
+      "height": 888,
+      "sha256": "ebc52986a459b2829c3fe8f48cbead515d48731c2d3f549fdf00e95114f5c265"
+    },
+    {
+      "file": "explanations/05-Q31-step-02.png",
+      "width": 1120,
+      "height": 1136,
+      "sha256": "5bbf3f91c47e86d6e4e15de6b34feedec96bcbc95cac5e99d090dc268bbf248d"
+    },
+    {
+      "file": "questions/06-Q32.png",
+      "width": 1120,
+      "height": 1310,
+      "sha256": "e74337056775bb33359418dfde8659eda96da7ed16bcd010293ddc76ae15e2e1"
+    },
+    {
+      "file": "explanations/06-Q32-step-01.png",
+      "width": 1120,
+      "height": 888,
+      "sha256": "5c99ff90e2dcbe3143fd1be15e0ade06c46bb6b14e7d22997f398830c6debad0"
+    },
+    {
+      "file": "explanations/06-Q32-step-02.png",
+      "width": 1120,
+      "height": 1136,
+      "sha256": "80a5c8670eab75109972f6ccdf2f4b81fe005657753258ed552184c1f4f481da"
+    },
+    {
+      "file": "questions/07-Q41.png",
+      "width": 1120,
+      "height": 1310,
+      "sha256": "772e0d26a237d63b100f7d7b7a3d28e8752f6f225617ec5e406bd12221ca6afd"
+    },
+    {
+      "file": "explanations/07-Q41-step-01.png",
+      "width": 1120,
+      "height": 902,
+      "sha256": "d195b1c0b86ff8cc119fc857c53ed8a85bb7b721e57981849e0e440fe4990444"
+    },
+    {
+      "file": "explanations/07-Q41-step-02.png",
+      "width": 1120,
+      "height": 902,
+      "sha256": "10ca794d641a77bf2879cfddff7e153b1c82f073a3e212b4a4e931eb014c9c94"
+    },
+    {
+      "file": "explanations/07-Q41-step-03.png",
+      "width": 1120,
+      "height": 1150,
+      "sha256": "a92f0b5ac19559261a6e7d65fe2eaf65b8852fd72c1838243e11abc019800415"
+    },
+    {
+      "file": "questions/08-Q42.png",
+      "width": 1120,
+      "height": 1310,
+      "sha256": "2d8d1cfde02635fabd4c4f7e7462e99262e1aad17d825491e9fb0122fe31650b"
+    },
+    {
+      "file": "explanations/08-Q42-step-01.png",
+      "width": 1120,
+      "height": 902,
+      "sha256": "7b3215f625d4a9f2f9beae9aa005084f0634af1bfaed98c15fe9474738acc321"
+    },
+    {
+      "file": "explanations/08-Q42-step-02.png",
+      "width": 1120,
+      "height": 902,
+      "sha256": "3406fe3292803227b7303c0d1a52201565683fe5e9523a910a3d8f2baa8ed472"
+    },
+    {
+      "file": "explanations/08-Q42-step-03.png",
+      "width": 1120,
+      "height": 1150,
+      "sha256": "4862f2f1bb7f70818584a6daaeece16660093632f4f47e43139cca83f55ea155"
+    },
+    {
+      "file": "questions/09-Q43.png",
+      "width": 1120,
+      "height": 1310,
+      "sha256": "0d20b68b4728605de46e6419ade506f1f85236f4eae573e3e284521ee3607d82"
+    },
+    {
+      "file": "explanations/09-Q43-step-01.png",
+      "width": 1120,
+      "height": 888,
+      "sha256": "5985e3c3156e5b20a4369583d44a487071ff9838be6d362f7920eca998cbcc7e"
+    },
+    {
+      "file": "explanations/09-Q43-step-02.png",
+      "width": 1120,
+      "height": 1136,
+      "sha256": "bbc018deec8e1153a9743a36c15a5412db3b652ab4e338c4593e44c4e58da613"
+    },
+    {
+      "file": "questions/10-Q46.png",
+      "width": 1120,
+      "height": 1310,
+      "sha256": "cdde9f44c4b5d56487fceae2b34db38d5d78b7761ddf7b2e555475a738aeac5d"
+    },
+    {
+      "file": "explanations/10-Q46-step-01.png",
+      "width": 1120,
+      "height": 852,
+      "sha256": "bf32f0204dace6349e217e4766b2b070ca864132cdb6cb00ce364fd43bd5adfc"
+    },
+    {
+      "file": "explanations/10-Q46-step-02.png",
+      "width": 1120,
+      "height": 852,
+      "sha256": "09c0df72907600cbb8f987628cd6270203eb30a5364167339360f9a23d2c8426"
+    },
+    {
+      "file": "explanations/10-Q46-step-03.png",
+      "width": 1120,
+      "height": 1136,
+      "sha256": "af93484798ab7ac5bcd0abf5e85bc2294607decc113a8b63bfde00b32ab6b2e8"
+    },
+    {
+      "file": "questions/11-Q47.png",
+      "width": 1120,
+      "height": 1314,
+      "sha256": "cf53460a308872ada024fbbc7015527003abbc1a994c2e7f2ffad169544fbcbd"
+    },
+    {
+      "file": "explanations/11-Q47-step-01.png",
+      "width": 1120,
+      "height": 852,
+      "sha256": "cfdc2202ce60db0a200981d1ea520033b13e2488e9a961ba8db0818b49ad2715"
+    },
+    {
+      "file": "explanations/11-Q47-step-02.png",
+      "width": 1120,
+      "height": 852,
+      "sha256": "2d4d5a93c6c8b3b3e6cf75b4a6371adac6717a56350070214aa21548e7a27ae7"
+    },
+    {
+      "file": "explanations/11-Q47-step-03.png",
+      "width": 1120,
+      "height": 1136,
+      "sha256": "cc4701d66c2f4efe349dfeacf0e2b2e981af87fa6f645e147df1a8261e29f16a"
+    },
+    {
+      "file": "questions/12-Q50.png",
+      "width": 1120,
+      "height": 1152,
+      "sha256": "3da0033c460c92954410d9bbbff1eea4a41168d65c65cd02c8ad4394ae2cccbb"
+    },
+    {
+      "file": "explanations/12-Q50-step-01.png",
+      "width": 1120,
+      "height": 852,
+      "sha256": "5a1f42b92fe0b815301200635b106469e569dc872943beb1d9e10bad379a1141"
+    },
+    {
+      "file": "explanations/12-Q50-step-02.png",
+      "width": 1120,
+      "height": 1136,
+      "sha256": "ec28752d80cf6ffaebc3cd95a20c0d4687423cf752e959fb0f34370aadc2ba93"
+    },
+    {
+      "file": "questions/13-Q57.png",
+      "width": 1120,
+      "height": 1314,
+      "sha256": "6bf63555fc069dd2bb290ee6e9136b4864b1f1d5a90bf20ac2ffd510b9236a2d"
+    },
+    {
+      "file": "explanations/13-Q57-step-01.png",
+      "width": 1120,
+      "height": 942,
+      "sha256": "a203d073c02859827633d17f10aaea776064b058be47fbb160be775f3c501776"
+    },
+    {
+      "file": "explanations/13-Q57-step-02.png",
+      "width": 1120,
+      "height": 906,
+      "sha256": "095bc62ea67083465b728c9c9327e2e5d6d111d64920209d7f6b71f10a9272b9"
+    },
+    {
+      "file": "explanations/13-Q57-step-03.png",
+      "width": 1120,
+      "height": 990,
+      "sha256": "b78e02facca878b47fd0f1470d3cdcc03bd36f2e8dee36a6c0aa7d6bfaf038ad"
+    },
+    {
+      "file": "explanations/13-Q57-step-04.png",
+      "width": 1120,
+      "height": 906,
+      "sha256": "7b944612506d816ee208b8b019b36d2e0bb195699260ed19192aa1c4b2b9cb80"
+    },
+    {
+      "file": "explanations/13-Q57-step-05.png",
+      "width": 1120,
+      "height": 1186,
+      "sha256": "e68621035ad452f37f3712816bdce5645f9a6e7c0383627233716d804f97416a"
+    },
+    {
+      "file": "questions/14-Q58.png",
+      "width": 1120,
+      "height": 1314,
+      "sha256": "79509e7f83a3556c7286ee3d3170caa42117af3c07bc8e93694146367ab64022"
+    },
+    {
+      "file": "explanations/14-Q58-step-01.png",
+      "width": 1120,
+      "height": 906,
+      "sha256": "b5f1bdf870fbb42fae2c124d26eef0bdef0f7429f9f7fbf105834f58ad363bb6"
+    },
+    {
+      "file": "explanations/14-Q58-step-02.png",
+      "width": 1120,
+      "height": 942,
+      "sha256": "845192a454aeb72dddd10268a82de07f1e22824b23d9d16b88edace3e1832d88"
+    },
+    {
+      "file": "explanations/14-Q58-step-03.png",
+      "width": 1120,
+      "height": 906,
+      "sha256": "16b56fdd3da2216acf9b90c7f0f7932e237f6a7234aa47737e3da077e7d52ec3"
+    },
+    {
+      "file": "explanations/14-Q58-step-04.png",
+      "width": 1120,
+      "height": 942,
+      "sha256": "1d51f2767459c44727b9990878e81287c47c8a5418550af1b0840bdd86333be8"
+    },
+    {
+      "file": "explanations/14-Q58-step-05.png",
+      "width": 1120,
+      "height": 1186,
+      "sha256": "79af8e4d33029888989e905b2f29afaee1516215883363f0c896915a11763cc8"
+    },
+    {
+      "file": "questions/15-Q62.png",
+      "width": 1120,
+      "height": 1314,
+      "sha256": "8872f87840ea16d4245726e9b797f64f37154cf002c6ce0b6d97e76134ffd58b"
+    },
+    {
+      "file": "explanations/15-Q62-step-01.png",
+      "width": 1120,
+      "height": 906,
+      "sha256": "ee6a05873b94d81beedef2504676f00c5784d29a5f35c7ebfa9913015ee9b0d9"
+    },
+    {
+      "file": "explanations/15-Q62-step-02.png",
+      "width": 1120,
+      "height": 942,
+      "sha256": "992988a1eaf5473d8b6dbf0c7687355b182e0ae7e805fc3c2417244144351f98"
+    },
+    {
+      "file": "explanations/15-Q62-step-03.png",
+      "width": 1120,
+      "height": 906,
+      "sha256": "cbed5fa05608d40f697188580dc53e8eba9435a7a2d4516b58e6c3525e27a3dd"
+    },
+    {
+      "file": "explanations/15-Q62-step-04.png",
+      "width": 1120,
+      "height": 990,
+      "sha256": "43222facb13ce0e51b6f8022022e1ea8d61e797abcbebcd9514f4411e349e3f6"
+    },
+    {
+      "file": "explanations/15-Q62-step-05.png",
+      "width": 1120,
+      "height": 1186,
+      "sha256": "a358cbe532898c70c88549a224bb1110c6a963e4362504b011f5c6c38c719cc2"
+    },
+    {
+      "file": "questions/16-Q64.png",
+      "width": 1120,
+      "height": 1314,
+      "sha256": "6ebddf6c0ac2e719cee407f97fb92c83daad5659fc3a067b2ffaa6b022c1770e"
+    },
+    {
+      "file": "explanations/16-Q64-step-01.png",
+      "width": 1120,
+      "height": 906,
+      "sha256": "03055bbc9fdb604e9256dc21478590353debfe6b0287b2a03c01ed448f62e3a8"
+    },
+    {
+      "file": "explanations/16-Q64-step-02.png",
+      "width": 1120,
+      "height": 942,
+      "sha256": "bb27e7e5f192159eede457f18f3f1d26bb0c5012e67ad0a2c8ff656a028bdd59"
+    },
+    {
+      "file": "explanations/16-Q64-step-03.png",
+      "width": 1120,
+      "height": 942,
+      "sha256": "89b22a17cdcbe484bb5521f10d47056aa584824320cff64403c10e9671df65bb"
+    },
+    {
+      "file": "explanations/16-Q64-step-04.png",
+      "width": 1120,
+      "height": 906,
+      "sha256": "ab2c1a067e0c07d3ffa6584fbd7477ee7487899ae46552dee964676878453783"
+    },
+    {
+      "file": "explanations/16-Q64-step-05.png",
+      "width": 1120,
+      "height": 942,
+      "sha256": "d82c3d73d7dfa2ae7667cf3e7d83808fa1ca3ab0639a82678974eb13ca492ca8"
+    },
+    {
+      "file": "explanations/16-Q64-step-06.png",
+      "width": 1120,
+      "height": 990,
+      "sha256": "20ff296da0019fbb82c280031a75d28c5d00440e839c298845bf69280ed583bd"
+    },
+    {
+      "file": "explanations/16-Q64-step-07.png",
+      "width": 1120,
+      "height": 1186,
+      "sha256": "a80bd1f1f727054a1ae7786eeef218401ef5acc3f49ecfaea14749080a0ca93f"
+    },
+    {
+      "file": "questions/17-G-gen-3-C-ku8udp.png",
+      "width": 1120,
+      "height": 1314,
+      "sha256": "654eb9828bef823c2acb281caa21b753262087183b80369c9867c0d08e548a54"
+    },
+    {
+      "file": "explanations/17-G-gen-3-C-ku8udp-step-01.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "0e04023e4bbddfbbad6bbd69a40f20765f12fe6769b53e2067c41b61a4a9d02e"
+    },
+    {
+      "file": "explanations/17-G-gen-3-C-ku8udp-step-02.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "bfcf9c3daec917c271ca2b22640fcac82d322bc2f4e96a158295998216ce7164"
+    },
+    {
+      "file": "explanations/17-G-gen-3-C-ku8udp-step-03.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "72455f57daa3fd33f78a5bd6c216d896f2e64c94994892342b35d1bf4c617d53"
+    },
+    {
+      "file": "explanations/17-G-gen-3-C-ku8udp-step-04.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "10106bd70a12f98568051892931a5e27b9ae2f56c7e5c224f7a0a56b276366c3"
+    },
+    {
+      "file": "explanations/17-G-gen-3-C-ku8udp-step-05.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "4d8098584bf45c679adce9cf5021fb22d1165a929970976727db5c26ac73b082"
+    },
+    {
+      "file": "explanations/17-G-gen-3-C-ku8udp-step-06.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "6310d87956d88c5750fef2b12ba7f5c82f2f538a583157f19db546408b236456"
+    },
+    {
+      "file": "explanations/17-G-gen-3-C-ku8udp-step-07.png",
+      "width": 1120,
+      "height": 1278,
+      "sha256": "e4651d804f77781fab3d16b8cc46cd1400f3428e633a33bfc94e6eef95b7e4a9"
+    },
+    {
+      "file": "questions/18-G-gen-3-C-11g5tzf.png",
+      "width": 1120,
+      "height": 1314,
+      "sha256": "97f477d789a8c9624f289d6cbb9e68ebe06d0e1a1070a6eb7f434395ac622b4b"
+    },
+    {
+      "file": "explanations/18-G-gen-3-C-11g5tzf-step-01.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "267dfaa96747da21dcf4669b14088eeb2e8d3bd15022eb76ab44a3bd688c076a"
+    },
+    {
+      "file": "explanations/18-G-gen-3-C-11g5tzf-step-02.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "0bdf92df60880e634ccff1c7495347d37d4d281f34d1074e5ed40f61e81de0f9"
+    },
+    {
+      "file": "explanations/18-G-gen-3-C-11g5tzf-step-03.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "6ba5737f54bffa5ecc7467675b0fb4af142b7eaf37ade822c932f51025c2d154"
+    },
+    {
+      "file": "explanations/18-G-gen-3-C-11g5tzf-step-04.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "f65266a369a1c11e4ae922c795d069207ced6ce2575a09eebfeb709c20f00d7d"
+    },
+    {
+      "file": "explanations/18-G-gen-3-C-11g5tzf-step-05.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "d88cc465ec1dcf1f804241b8329acb166229947385c7ff4f161a8f82cde10784"
+    },
+    {
+      "file": "explanations/18-G-gen-3-C-11g5tzf-step-06.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "d164ca5cd506a298bede0e868aa016306e262cabe465dc90ea1966517139ecfb"
+    },
+    {
+      "file": "explanations/18-G-gen-3-C-11g5tzf-step-07.png",
+      "width": 1120,
+      "height": 1278,
+      "sha256": "d13617666ad930c9ba21e50242d61e643b8bec2312fd521e4d8f75ef12fa61d7"
+    },
+    {
+      "file": "questions/19-G-gen-3-C-14d9xgf.png",
+      "width": 1120,
+      "height": 1314,
+      "sha256": "339241920a2bc57b34c5bc8a9867eb84bb29af7dd029187f75a30afd1f7d73e2"
+    },
+    {
+      "file": "explanations/19-G-gen-3-C-14d9xgf-step-01.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "efe9c5a4e205c23b232dc110a2f9cca271eb4c59db131ba2bc54a02bcffcdc45"
+    },
+    {
+      "file": "explanations/19-G-gen-3-C-14d9xgf-step-02.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "5ce6bbbc14ce1bce56354ee4c09be2c51b901e83fb853520e6181ff5aba21414"
+    },
+    {
+      "file": "explanations/19-G-gen-3-C-14d9xgf-step-03.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "bb3e8a3e432d4d00398dd6313b75c9e57e23eade9b362efea29da9901beb3639"
+    },
+    {
+      "file": "explanations/19-G-gen-3-C-14d9xgf-step-04.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "5f1fc059ed7aaa2267c4143226913d8d3951f03a706437b8b01442b731a4dc22"
+    },
+    {
+      "file": "explanations/19-G-gen-3-C-14d9xgf-step-05.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "f02395657a833acd6f1e68b2afd151375b7caa3cbcf906f671b1e81b30b7496d"
+    },
+    {
+      "file": "explanations/19-G-gen-3-C-14d9xgf-step-06.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "36e031f97b16c8efa574977ed64c141a6706582ce01a7eb45e32c6eb23de1fef"
+    },
+    {
+      "file": "explanations/19-G-gen-3-C-14d9xgf-step-07.png",
+      "width": 1120,
+      "height": 1278,
+      "sha256": "9e61ee838c296dfea03d786ff5b98045ff6f1bdeda4e276a4ec8eaec8dd93c5b"
+    },
+    {
+      "file": "questions/20-G-gen-3-C-1t8h162.png",
+      "width": 1120,
+      "height": 1314,
+      "sha256": "f8d71e42b74dd112095894f501960823b4bc71f1b58302b80eec1067d0868675"
+    },
+    {
+      "file": "explanations/20-G-gen-3-C-1t8h162-step-01.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "374cdf73dc64ab592df40ae476583d37cda60f4913d151e6cf33411422ab8f6f"
+    },
+    {
+      "file": "explanations/20-G-gen-3-C-1t8h162-step-02.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "979a967a11489738b000d85e685459dcc52f78f67e062a688c34358a257e4a30"
+    },
+    {
+      "file": "explanations/20-G-gen-3-C-1t8h162-step-03.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "ab81cbbf3e93422f17bd977a151785aeb9ac82b489622233b5f6d6aeef40a3c9"
+    },
+    {
+      "file": "explanations/20-G-gen-3-C-1t8h162-step-04.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "bd774ca0afd7e56471ef25a1a24b4cb96952b938bce87543e1a1d258924cb685"
+    },
+    {
+      "file": "explanations/20-G-gen-3-C-1t8h162-step-05.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "795ebedf042b3cbc87609ddb4298076b4b599e2dab3c40521e5b9db0596c0402"
+    },
+    {
+      "file": "explanations/20-G-gen-3-C-1t8h162-step-06.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "46380386106251041d2083f99bf371d19019af80932fadc7f389f7b6a71ca702"
+    },
+    {
+      "file": "explanations/20-G-gen-3-C-1t8h162-step-07.png",
+      "width": 1120,
+      "height": 1278,
+      "sha256": "988dd0ebbfb9f879d82d153b03e8cdb535a486784b19c28412e8cb5299f04247"
+    },
+    {
+      "file": "questions/21-G-gen-3-C-1rp01xy.png",
+      "width": 1120,
+      "height": 1314,
+      "sha256": "4210352bdfbac0a9f874e1fa089e66d3b1c9f01c41fd43981ddd7574a9437ff9"
+    },
+    {
+      "file": "explanations/21-G-gen-3-C-1rp01xy-step-01.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "99fbc4bd1b315b3e2c2cd3db762b69f69ee19714736661accc2748ef36a9e97a"
+    },
+    {
+      "file": "explanations/21-G-gen-3-C-1rp01xy-step-02.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "8aff1f55e9fa973dea363621582eaf8203a8e039860c4ff27e03a8dde9a67a01"
+    },
+    {
+      "file": "explanations/21-G-gen-3-C-1rp01xy-step-03.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "91c9f254b6617f9b9ef3a488d6c7d3d80d905553f028e9fe59795ccb43bfcfdb"
+    },
+    {
+      "file": "explanations/21-G-gen-3-C-1rp01xy-step-04.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "503331b86c93f6db833845d284d4d15445d8e55542d01e763c72ae6d9f9cebdd"
+    },
+    {
+      "file": "explanations/21-G-gen-3-C-1rp01xy-step-05.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "dadf96331b397f5d621e320f3f12f16fee94fd45869ba6ce10bb093cd23287fd"
+    },
+    {
+      "file": "explanations/21-G-gen-3-C-1rp01xy-step-06.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "e8a691d97b0f9997b21a1d786b8196edf0604cdca35601c870a5172e8700d52e"
+    },
+    {
+      "file": "explanations/21-G-gen-3-C-1rp01xy-step-07.png",
+      "width": 1120,
+      "height": 1278,
+      "sha256": "0fabb28abd522da9d690cc9f25ebf471e3ee93ae0db2e0af9cf3ff33cdbb671b"
+    },
+    {
+      "file": "questions/22-G-gen-3-C-i5g9ro.png",
+      "width": 1120,
+      "height": 1314,
+      "sha256": "660aebdbb1c3b660ec3a0ef8d4c68f324581eaa59be289acd3b49a3a89c39381"
+    },
+    {
+      "file": "explanations/22-G-gen-3-C-i5g9ro-step-01.png",
+      "width": 1120,
+      "height": 958,
+      "sha256": "dfa2dc996a855ee5a12e6da9c69c036ecbad0c59a430c282e8158405488049af"
+    },
+    {
+      "file": "explanations/22-G-gen-3-C-i5g9ro-step-02.png",
+      "width": 1120,
+      "height": 958,
+      "sha256": "67cea47b075eed53eae9ab498c44490193c9afd291fb8f3ea456ba822db136e5"
+    },
+    {
+      "file": "explanations/22-G-gen-3-C-i5g9ro-step-03.png",
+      "width": 1120,
+      "height": 958,
+      "sha256": "51265cfdd27b786f3ed73ba0586e12bb3242db16ded724028c6935bf4ed7f3b5"
+    },
+    {
+      "file": "explanations/22-G-gen-3-C-i5g9ro-step-04.png",
+      "width": 1120,
+      "height": 958,
+      "sha256": "5b925e86a0ed28ba2d731dafafd1c7230bd175d1417e8b68df75226193d85b21"
+    },
+    {
+      "file": "explanations/22-G-gen-3-C-i5g9ro-step-05.png",
+      "width": 1120,
+      "height": 958,
+      "sha256": "ea19f5e6c58e1a10441c3f514c0d2fa4f25baf6754d5b1971a0748018089eb94"
+    },
+    {
+      "file": "explanations/22-G-gen-3-C-i5g9ro-step-06.png",
+      "width": 1120,
+      "height": 958,
+      "sha256": "23322e4047ac655947b251de6be31386309421ccccc2b7a4833bcb4076c442c4"
+    },
+    {
+      "file": "explanations/22-G-gen-3-C-i5g9ro-step-07.png",
+      "width": 1120,
+      "height": 1206,
+      "sha256": "07db8c439e1251b5c092b48f49fcaf94c9d83b3ce4d1cf57bedc9abccdff0ec5"
+    },
+    {
+      "file": "questions/23-G-gen-3-C-1kjkf88.png",
+      "width": 1120,
+      "height": 1314,
+      "sha256": "a0846a49884900927d2db82964505357d87833877487c7a251107cfd17d16084"
+    },
+    {
+      "file": "explanations/23-G-gen-3-C-1kjkf88-step-01.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "8f6b3019afe240516be72ce9df2436719ea8de26699ccaf9ca5daa010723820b"
+    },
+    {
+      "file": "explanations/23-G-gen-3-C-1kjkf88-step-02.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "5a6a1cb390ca07e4f65c7d4023d0ab61d2381094cf3b2dadeda38c2290539dfe"
+    },
+    {
+      "file": "explanations/23-G-gen-3-C-1kjkf88-step-03.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "86dd12be1be60b4f666dce3442be76c88ed629095319577f2ca50fc596d9b645"
+    },
+    {
+      "file": "explanations/23-G-gen-3-C-1kjkf88-step-04.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "5c63b3ee058c44eb0a023382f4ecf404c9ea13cf2b394cd9a6d42a4b13a7dd51"
+    },
+    {
+      "file": "explanations/23-G-gen-3-C-1kjkf88-step-05.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "2c72cd23338c1cfe47259cc215141d10ac9e1c21f52b5f8231ed15f5a9a06a79"
+    },
+    {
+      "file": "explanations/23-G-gen-3-C-1kjkf88-step-06.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "27be0aa021093b09f68c6dac6e9ab5b14346e530ad307c14774fe18871904670"
+    },
+    {
+      "file": "explanations/23-G-gen-3-C-1kjkf88-step-07.png",
+      "width": 1120,
+      "height": 1278,
+      "sha256": "1ec3ebaf769b681e99cd5ef2ca587803c344144b7b6f4cf588a544ec2e095a5d"
+    },
+    {
+      "file": "questions/24-G-gen-3-C-24dcuu.png",
+      "width": 1120,
+      "height": 1314,
+      "sha256": "9abefac28c79325b3b850c4a82c69718c220b0b608121785fbda616eb92512c3"
+    },
+    {
+      "file": "explanations/24-G-gen-3-C-24dcuu-step-01.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "1b4e985e6dd20075498640e4919105f99520b99b6db65229d1d75953a6fcd8c9"
+    },
+    {
+      "file": "explanations/24-G-gen-3-C-24dcuu-step-02.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "1476c21c549ecc97b84b62efe7c6929f6aaa5e3ec84c86334849d313f776e52c"
+    },
+    {
+      "file": "explanations/24-G-gen-3-C-24dcuu-step-03.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "8d165b25f32082a302bd18d1f81165a46e0732bef05c1a791dd335cb4cceee2c"
+    },
+    {
+      "file": "explanations/24-G-gen-3-C-24dcuu-step-04.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "5231c9305a2bf76c1bf2371b5615ce53d75ee7e4f456b6f66a2bfdb5fc106db2"
+    },
+    {
+      "file": "explanations/24-G-gen-3-C-24dcuu-step-05.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "dbbee5187172b7401c7af7c4fa06e82305a57b94defae9ee8679fd756814fce6"
+    },
+    {
+      "file": "explanations/24-G-gen-3-C-24dcuu-step-06.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "3ff9678282eed602ffc7b7177ba2a6c7b99aafbd2260f92d3b99b95c902c41dc"
+    },
+    {
+      "file": "explanations/24-G-gen-3-C-24dcuu-step-07.png",
+      "width": 1120,
+      "height": 1278,
+      "sha256": "9414fad651ff9bcae52060241285b4131df55b38ba384b869551383188700d41"
+    },
+    {
+      "file": "questions/25-G-gen-3-C-9463fm.png",
+      "width": 1120,
+      "height": 1314,
+      "sha256": "5f154cdbdf2faa7073ee208566490cd0451cac1a168efa7f9b695c0435088ac4"
+    },
+    {
+      "file": "explanations/25-G-gen-3-C-9463fm-step-01.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "de3a0678af79665edd8293f0a9b5cabd7647605cfdcb2c9c2b75fdcdfc89f25c"
+    },
+    {
+      "file": "explanations/25-G-gen-3-C-9463fm-step-02.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "45be05f70fce45c0c4a5432400ea021fd4a5576135a6cc8eade6558c271e0226"
+    },
+    {
+      "file": "explanations/25-G-gen-3-C-9463fm-step-03.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "96b785345bbec77af5cd67426148138121acb40ccf89d8a31828bb30a2423048"
+    },
+    {
+      "file": "explanations/25-G-gen-3-C-9463fm-step-04.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "135ca1133e70027550ff560394cb4209079ddf649b3082944c9922ba9eb09bb5"
+    },
+    {
+      "file": "explanations/25-G-gen-3-C-9463fm-step-05.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "14836967d33da1a15ad845ffc89461f76d515a89e707a0e45b1ecdc3adb45ef4"
+    },
+    {
+      "file": "explanations/25-G-gen-3-C-9463fm-step-06.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "bc59f689461c2389e5191afa098dd46f895a270e1263f3c94dafe7357ebc1b0f"
+    },
+    {
+      "file": "explanations/25-G-gen-3-C-9463fm-step-07.png",
+      "width": 1120,
+      "height": 1278,
+      "sha256": "e033d477069c30731ec8bc0b65d79f82071248ad1a8fc3b53c474a4f939a9dfb"
+    },
+    {
+      "file": "questions/26-G-gen-3-C-1xl7ruy.png",
+      "width": 1120,
+      "height": 1314,
+      "sha256": "cce1a64dd84ae2bbb8f0e824edc9755618384d31f7fccb591fc8d085273b1f7d"
+    },
+    {
+      "file": "explanations/26-G-gen-3-C-1xl7ruy-step-01.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "243a30dbf3c8da99fba1fe3ed069c636e27bcf8b01eb9268f87c407409c062c3"
+    },
+    {
+      "file": "explanations/26-G-gen-3-C-1xl7ruy-step-02.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "2e33ef3ebe517adc9ce6a2f4251c329d3bd3edb056c1be53ed9e9e4e3a4bed80"
+    },
+    {
+      "file": "explanations/26-G-gen-3-C-1xl7ruy-step-03.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "8c932a3bf4000df8d724bb96327fcb1f7df32f7abde458370d3cb27a05a88b2a"
+    },
+    {
+      "file": "explanations/26-G-gen-3-C-1xl7ruy-step-04.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "17ad5f2aa435721ead93d50a97028ddf463e9a8fa64d48621d64a151754f5162"
+    },
+    {
+      "file": "explanations/26-G-gen-3-C-1xl7ruy-step-05.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "8e39f0c4c0bde4d4500debf26845f54f83d9f5be683f13c8028420a07c07729f"
+    },
+    {
+      "file": "explanations/26-G-gen-3-C-1xl7ruy-step-06.png",
+      "width": 1120,
+      "height": 1030,
+      "sha256": "6e45576a4de81cc997955f6bcdfd2b5b4e68f46589e7f7e8a2ac71fa78860b16"
+    },
+    {
+      "file": "explanations/26-G-gen-3-C-1xl7ruy-step-07.png",
+      "width": 1120,
+      "height": 1278,
+      "sha256": "222b0df8f09f7123be9c5874a14248afa32d6b85dadad7f3cacf765f50c58900"
+    },
+    {
+      "file": "batches/batch-01-questions.png",
+      "width": 2464,
+      "height": 3996,
+      "sha256": "a27cea736e575e07e4b986595ded9ac66621a44d5f7e53178256a14517d480d3"
+    },
+    {
+      "file": "batches/batch-02-questions.png",
+      "width": 2464,
+      "height": 3996,
+      "sha256": "31c9813aae756e047b6c256fc4351ab25afe85133de8d3fffea55b053fe01e79"
+    },
+    {
+      "file": "batches/batch-03-questions.png",
+      "width": 2464,
+      "height": 4008,
+      "sha256": "313c5a86e3ef504abaa936e081a12f0a2bb4abc3de1389b31ccd9ec3f9a3ee83"
+    },
+    {
+      "file": "batches/batch-04-questions.png",
+      "width": 2464,
+      "height": 4008,
+      "sha256": "f5aae3669f0ffe11469f61335270ddf539d3886a9b538c0d76f26111e03e7dcb"
+    },
+    {
+      "file": "batches/batch-05-questions.png",
+      "width": 2464,
+      "height": 4008,
+      "sha256": "e13062fe137a69f1552fa1ef5c83d3db6ad4e4c7d772c50b5b10de7d14d23ecc"
+    },
+    {
+      "file": "batches/batch-06-questions.png",
+      "width": 2464,
+      "height": 1316,
+      "sha256": "5eefd6095ada3c519a102975f2c298d7b32d142335f073e43e74b6ceee6cb7c2"
+    }
+  ]
+}
