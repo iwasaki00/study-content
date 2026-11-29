@@ -1,10 +1,111 @@
-# ひらめき図形ラボ v0.5.0 — LEARNING INSIGHTS
+# ひらめき図形ラボ v0.7.1 — COMPOUND RULE GENERATOR
 
-学習ダッシュボード、７日／30日の推移、根拠を限定した誤答分析、おすすめ練習を追加しました。全64問（通常63問＋操作練習Q01）を維持し、12問の解説を改善しています。オリジナルの非公式練習アプリです。IQ・実際の能力順位・合格可能性は算出しません。
+固定64問と正式成績を変更せず、生成問題ラボに「回転＋個数」「移動＋反転」「回転＋重ね合わせ」の複合規則を追加しました。生成問題は毎日5問・おまかせ練習・チャレンジ・弱点分析・おすすめの対象外です。実試験の再現ではなく、IQ・能力順位・合格可能性は算出しません。
+
+総合判定は **CONDITIONAL**。新規3,000問と既存5,000問、複合8問セット300組、不正データ、Chromium／WebKitの4幅を自動検証しています。複合生成30問、従来の生成60問、固定16問のHuman Review、iPhone実機Safari、実バックグラウンド復帰、実タッチ、VoiceOverは未確認です。詳細は [VALIDATION-v0.7.1.md](VALIDATION-v0.7.1.md)、レビュー管理は [GENERATOR-REVIEW-v0.7.1.html](GENERATOR-REVIEW-v0.7.1.html) を参照してください。
+
+## v0.7.1の複合ルール
+
+| タイプ | ruleId | 合成と適用順 |
+|---|---|---|
+| TYPE A 回転＋個数 | `CMP-A-*` 5種 | 図形を90°／180°回転し、図形と独立した点を1／2個増減 |
+| TYPE B 移動＋反転 | `CMP-B-*` 4種 | 枠内を移動してから、非対称図形を左右／上下反転 |
+| TYPE C 回転＋重ね合わせ | `CMP-C-*` 9種 | 左入力を90°／180°回転してから、中央とOR／AND／XOR |
+
+gen-1／gen-2は変更せず、複合問題だけを `generatorVersion=gen-3` としました。各問題は `transformOrder` に適用順を保存します。TYPE A/Bは向き・個数、位置・反転を別状態として追跡します。TYPE Cは実験表示付きで、上2行を使って回転3種×集合演算3種の9組を総当たりし、意図した1組だけが成立する候補に限定します。
+
+生成器とは別の座標変換・集合演算オラクルで再計算します。規則Aだけ、規則Bだけ、適用順逆、別の回転・演算、対称性、4択重複、解説最終図を検証し、不合格候補は理由付きで破棄します。数学的な完全一意性は保証せずHuman Reviewを残します。
+
+## 複合解説とHuman Review
+
+複合問題は6段階以上で、規則A、規則B、合成、誤答比較、正解の順に表示します。解説中は4つの切替ボタンで注目する規則を変更できます。reduced-motionでは同じ中間状態を静止画で表示します。
+
+複合30問のレビュー画面は、判定・6観点チェック・コメントを専用キー `hirameki-zukei-lab:review:v1` に保存します。seedからの再現確認、JSONエクスポート／インポートに対応します。明示的にPASSを選ばない限りHuman Review PASSは増えず、自動検証PASSと別集計です。
+
+固定seed結果はTYPE Aがvisual 999／reasoning 10、TYPE Bが981／8、TYPE Cが1,000／9。最終生成失敗は0です。TYPE Cは品質未達候補1,065件を破棄しており、採用率を隠していません。新規検証44,536アサーションと既存回帰81,385アサーションを実行しました。
+
+## v0.7.1の検証
+
+```powershell
+# 新規3,000問＋既存5,000問、独立オラクル、300セット、保存互換
+node verify-v071.cjs
+
+# 生成ラボ・複合解説・レビュー管理のChromium／WebKit検証
+$env:PLAYWRIGHT_PATH='C:/_wk/codexWk/ForVSCode/Suika/node_modules/playwright-core'
+node verify-v071-browser.cjs
+
+# 固定64問と全既存機能を含む最終回帰
+node verify.cjs
+```
+
+画面例：[回転＋個数](screenshots/v0.7.1/sample-compound-a-320-chromium.png)、[移動＋反転](screenshots/v0.7.1/sample-compound-b-320-webkit.png)、[回転＋重ね合わせの解説](screenshots/v0.7.1/explanation-compound-c-320-chromium.png)、[Human Review管理](screenshots/v0.7.1/human-review-390-chromium.png)。いずれもモバイル表示の自動検証画像で、iPhone実機画像ではありません。
+
+---
+
+## v0.7.0で追加した単一生成ルール
+
+| ルール群 | ruleId | 変化 |
+|---|---|---|
+| 回転 | `ROT-CW-90` | 90°時計回り |
+| 回転 | `ROT-CCW-90` | 90°反時計回り |
+| 回転 | `ROT-180` | 180°回転 |
+| 個数 | `COUNT-PLUS-1` / `COUNT-MINUS-1` | 1個ずつ増減 |
+| 個数 | `COUNT-PLUS-2` / `COUNT-MINUS-2` | 2個ずつ増減 |
+| 移動 | `MOVE-RIGHT` / `MOVE-LEFT` / `MOVE-UP` / `MOVE-DOWN` | 1マス移動 |
+| 移動 | `MOVE-TWO` / `MOVE-WRAP` | 2マス移動／循環移動 |
+| 反転 | `MIRROR-X` / `MIRROR-Y` / `MIRROR-ALTERNATE` | 左右／上下／元図形との交互変化 |
+| 重ね合わせ | `OVERLAY-OR` / `OVERLAY-AND` / `OVERLAY-XOR` | 和集合／共通部分／排他的差分 |
+
+移動は3×3／4×4内の位置を純粋関数で変換し、見切れ・範囲外・選択肢位置重複を拒否します。反転は非対称図形と目印を使い、反転軸を解説で示します。重ね合わせはセル集合のOR／AND／XORを計算し、共通セルと片方だけのセルがあり、3演算が区別できる入力だけを採用します。全ルールで右下だけを空欄にします。
+
+`generator.js` のgen-1を凍結し、`generator-v07.js` のgen-2が新規3ルールを追加します。ルール定義から盤面値を先に計算し、同じ値を正解、誤答、ヒント、5段階解説、描画へ渡します。生成後に説明を合わせる方式ではありません。位置変換・反転・集合演算は副作用のない関数として公開し、将来の複合ルールで再利用できます。
+
+## seed・再現性・保存
+
+乱数は外部APIや `Math.random()` を使わない32bit決定的方式です。同じ `generatorVersion`、`ruleId`、`seed`、`parameters` は `LabGenerator.reproduce()` で再現します。`visualSignature` は盤面・図形・選択肢の見た目、`reasoningSignature` は規則・方向・変化量・推理構造を識別します。同じ推理で図形だけ違う問題を、推理の多様性として水増ししません。URLへ `?debug=1` を付けると再現情報を確認できます。ruleIdと正解番号は出題前には表示せず、採点後の解説またはデバッグ表示だけに出します。
+
+正式記録は従来の `hirameki-zukei-lab:v1`／schema 5を維持します。生成専用キー `hirameki-zukei-lab:generated:v1`／schema 1も変更せず、gen-1／gen-2のスナップショットを直近6セットまで保存します。旧gen-1セットは旧生成器で再現でき、保存済み盤面はアルゴリズム変更後も再計算しません。不正な生成パラメータを含むセットだけを破棄して安全に復旧し、正式記録は触りません。複数タブの古い書き込みも拒否します。
+
+## 生成品質テスト
+
+`node verify-v07.cjs` は5ルール群を各1,000、計5,000パターン検査します。生成失敗0、通常候補の拒否0、選択肢重複0。見た目署名は回転986・個数992・移動983・反転781・重ね合わせ1,000、推理署名は順に6・8・64・8・3でした。6モードを各60セット、計360セット／2,880問生成し、おまかせは5種類を各1〜2問、全セットで重複なしでした。意図的不正8種は通常の拒否数と分けて全件検出しました。数学的な完全一意性を保証するものではないためHuman Reviewは未完了です。
+
+画面例：[移動・320px Chromium](screenshots/v0.7.0/sample-movement-320-chromium.png)、[反転・320px WebKit](screenshots/v0.7.0/sample-reflection-320-webkit.png)、[重ね合わせ・320px Chromium](screenshots/v0.7.0/sample-overlay-320-chromium.png)、[重ね合わせの動く解説](screenshots/v0.7.0/explanation-overlay-320-chromium.png)、[新規30問レビュー](screenshots/v0.7.0/review-30-chromium.png)。ブラウザのモバイル表示であり、iPhone実機画像ではありません。
+
+v0.5.1では、複数タブの片方が古い状態を保存して新しい回答を上書きする可能性をHighとして修正しました。同じオリジンの別タブで保存を検知すると、安全な最新状態へ読み直します。実行中のチャレンジは既存の再読込仕様に従い一時停止します。既存データの削除・再構成は行いません。
 
 ## 起動
 
-このフォルダで `node serve.cjs` を実行し、`http://127.0.0.1:8043/` を開きます。ビルド・外部ライブラリ・外部APIは不要。GitHub Pages用アセットも相対パスです。iPhoneから同一LANで確認する場合は `node serve.cjs --lan` を使用します。
+このフォルダで `node serve.cjs` を実行し、`http://127.0.0.1:8043/` を開きます。通常起動は127.0.0.1だけで待ち受け、LANには公開しません。ビルド・外部ライブラリ・外部APIは不要。GitHub Pages用アセットも相対パスです。
+
+iPhone実機確認を行う間だけ、PCとiPhoneを信頼できる同じLANへ接続し、`node serve.cjs --lan` を明示的に実行します。PCで `ipconfig` を実行して利用中アダプターのIPv4アドレスを確認し、iPhone Safariで `http://<PCのIPv4アドレス>:8043/` を開きます。Windowsファイアウォールの確認が出た場合は必要なプライベートネットワークだけを許可し、確認後は `Ctrl+C` で停止してください。公衆ネットワークでは使用しません。
+
+## v0.7.0の検証
+
+```powershell
+# 生成5,000パターン、360セット、不正投入、再現性、独立保存
+node verify-v07.cjs
+
+# 生成ラボだけのChromium／WebKit検証
+$env:PLAYWRIGHT_PATH='C:/_wk/codexWk/ForVSCode/Suika/node_modules/playwright-core'
+node verify-v07-browser.cjs
+
+# 64問、保存schema 1〜5、集計境界の品質監査
+node verify-v051.cjs
+
+# Chromium／WebKitの追加品質監査
+$env:PLAYWRIGHT_PATH='C:/_wk/codexWk/ForVSCode/Suika/node_modules/playwright-core'
+node verify-quality.cjs
+
+# v0.1.0からの全回帰を含む最終ブラウザ検証
+node verify.cjs
+```
+
+自動検証は320px・375px・390px・430px、ボタン名と状態、タップ対象の高さ、タイマー、グラフの数値代替、横スクロール、複数タブの同期を含みます。長押し・ダブルタップ・ピンチはCSS／viewportの静的検査に加え、実機チェックリストで確認します。自動検証を実機確認済みとは扱いません。
+
+---
+
+## v0.5.1 QUALITY GATEから維持する内容
 
 ## v0.5.0のダッシュボード
 

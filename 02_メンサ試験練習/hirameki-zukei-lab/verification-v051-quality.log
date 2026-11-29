@@ -1,0 +1,2 @@
+chromium QUALITY UI PASS: 531 assertions; widths 320/375/390/430, 64-question 375/430 layout, controls/a11y/timer/graph, two-tab sync; max scroll 6824px (320 dashboard)
+webkit QUALITY UI PASS: 531 assertions; widths 320/375/390/430, 64-question 375/430 layout, controls/a11y/timer/graph, two-tab sync; max scroll 6861px (320 dashboard)

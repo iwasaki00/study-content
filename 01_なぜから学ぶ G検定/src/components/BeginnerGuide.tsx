@@ -95,7 +95,7 @@ export function BeginnerGuide({
   onLesson,
   initialSection,
 }: {
-  onLesson: (lesson: "L003" | "L004" | "L007" | "L008" | "L009") => void;
+  onLesson: (lesson: "L003" | "L004" | "L007" | "L008" | "L009" | "L010" | "L011") => void;
   initialSection?: string;
 }) {
   const heading = useRef<HTMLHeadingElement>(null);
@@ -150,7 +150,7 @@ export function BeginnerGuide({
             </li>
           </ul>
           <p>
-            本アプリで現在体験できるのは、第0章の道案内、第1話（L003）の機械学習の3方式、第2話（L004）のモデル評価です。G検定の全範囲を網羅する教材ではありません。
+            本アプリでは、第0章の道案内に加え、機械学習・評価・公平性・ディープラーニング・画像・言語の入口を第1〜8話で体験できます。G検定の全範囲を網羅する教材ではありません。
           </p>
           <p>
             出典：
@@ -240,6 +240,12 @@ export function BeginnerGuide({
         </button>
         <button onClick={() => onLesson("L008")}>
           第6話で、間違いから学ぶ仕組みを試す
+        </button>
+        <button onClick={() => onLesson("L010")}>
+          第8話で、言葉とAttentionを動かす
+        </button>
+        <button onClick={() => onLesson("L011")}>
+          第9話で、次の言葉から文章を作る
         </button>
         <DeepDive title="なぜ、何層も重ねるの？">
           <p>

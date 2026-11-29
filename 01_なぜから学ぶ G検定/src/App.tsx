@@ -1,17 +1,19 @@
+import type { GenerativeProgress, LanguageProgress } from "./types";
+import { beginGenerative, beginLanguage, completeGenerative, completeLanguage } from "./engine/learning";
+import { languageQuestions } from "./data/language";
+import { generativeQuestions } from "./data/generative";
+import { generateAll, generateOne, resetGeneration, runStory } from "./engine/generative";
 import type { CnnProgress } from "./types";
 import { beginCnn, completeCnn } from "./engine/learning";
 import { cnnQuestions } from "./data/cnn";
-import { CnnEpisode } from "./components/CnnEpisode";
 import type { TrainingProgress } from "./types";
 import { beginTraining, completeTraining } from "./engine/learning";
 import { learn, freshTrainingState } from "./engine/training";
 import { trainingQuestions, trainingStages } from "./data/training";
-import { TrainingEpisode } from "./components/TrainingEpisode";
 import type { DeepLearningProgress } from "./types";
 import { beginDeepLearning, completeDeepLearning } from "./engine/learning";
-import { DeepLearningEpisode } from "./components/DeepLearningEpisode";
 import { deepQuestions } from "./data/deepLearning";
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import type {
   Backup,
   LearningProgress,
@@ -57,12 +59,20 @@ import { ShippingStory } from "./components/ShippingStory";
 import { EpisodeScene, episodeTitles } from "./components/Episode";
 import { ShippingTrial, ShippingPrologue } from "./components/ShippingPrologue";
 import { shippingTrial } from "./data/shippingStory";
-import { EvaluationEpisode } from "./components/EvaluationEpisode";
 import { evaluationQuestions } from "./data/evaluation";
 import { BeginnerGuide } from "./components/BeginnerGuide";
-import { GeneralizationEpisode } from "./components/GeneralizationEpisode";
-import { FairnessEpisode } from "./components/FairnessEpisode";
 import { fairnessQuestions } from "./data/fairness";
+import type { LessonRefId } from "./data/syllabusCoverage";
+
+const LanguageEpisode = lazy(() => import("./components/LanguageEpisode").then((m) => ({ default: m.LanguageEpisode })));
+const GenerativeEpisode = lazy(() => import("./components/GenerativeEpisode").then((m) => ({ default: m.GenerativeEpisode })));
+const CnnEpisode = lazy(() => import("./components/CnnEpisode").then((m) => ({ default: m.CnnEpisode })));
+const TrainingEpisode = lazy(() => import("./components/TrainingEpisode").then((m) => ({ default: m.TrainingEpisode })));
+const DeepLearningEpisode = lazy(() => import("./components/DeepLearningEpisode").then((m) => ({ default: m.DeepLearningEpisode })));
+const EvaluationEpisode = lazy(() => import("./components/EvaluationEpisode").then((m) => ({ default: m.EvaluationEpisode })));
+const GeneralizationEpisode = lazy(() => import("./components/GeneralizationEpisode").then((m) => ({ default: m.GeneralizationEpisode })));
+const FairnessEpisode = lazy(() => import("./components/FairnessEpisode").then((m) => ({ default: m.FairnessEpisode })));
+const SyllabusCoverageMap = lazy(() => import("./components/SyllabusCoverageMap").then((m) => ({ default: m.SyllabusCoverageMap })));
 const nav = [
   ["⌂", "ホーム"],
   ["▤", "コース"],
@@ -79,7 +89,7 @@ export default function App() {
     [inLesson, setInLesson] = useState(false),
     [guideOpen, setGuideOpen] = useState(false),
     [activeLesson, setActiveLesson] = useState<
-      "L003" | "L004" | "L005" | "L006" | "L007" | "L008" | "L009"
+      "L003" | "L004" | "L005" | "L006" | "L007" | "L008" | "L009" | "L010" | "L011"
     >("L003"),
     [origin, setOrigin] = useState(0),
     [online, setOnline] = useState(navigator.onLine),
@@ -114,7 +124,7 @@ export default function App() {
       guideReturn.current.element?.focus({ preventScroll: true });
     });
   }
-  function guideLesson(id: "L003" | "L004" | "L007" | "L008" | "L009") {
+  function guideLesson(id: "L003" | "L004" | "L007" | "L008" | "L009" | "L010" | "L011") {
     if (inLesson && activeLesson === id) {
       closeGuide();
       return;
@@ -124,7 +134,21 @@ export default function App() {
     else if (id === "L007") enterDeepLearning();
     else if (id === "L008") enterTraining();
     else if (id === "L009") enterCnn();
+    else if (id === "L010") enterLanguage();
+    else if (id === "L011") enterGenerative();
     else enterEvaluation();
+  }
+  function openCoverageLesson(id: LessonRefId) {
+    if (id === "CH0") openGuide();
+    else if (id === "L003") enter();
+    else if (id === "L004") enterEvaluation();
+    else if (id === "L005") enterGeneralization();
+    else if (id === "L006") enterFairness();
+    else if (id === "L007") enterDeepLearning();
+    else if (id === "L008") enterTraining();
+    else if (id === "L009") enterCnn();
+    else if (id === "L010") enterLanguage();
+    else enterGenerative();
   }
   const ref = useRef(snapshot),
     queue = useRef(Promise.resolve()),
@@ -174,8 +198,24 @@ export default function App() {
     (snapshot.fairnessAttempts?.length ?? 0) +
     (snapshot.deepLearningAttempts?.length ?? 0) +
     (snapshot.trainingAttempts?.length ?? 0) +
-    (snapshot.cnnAttempts?.length ?? 0);
+    (snapshot.cnnAttempts?.length ?? 0) +
+    (snapshot.languageAttempts?.length ?? 0) +
+    (snapshot.generativeAttempts?.length ?? 0);
   const p = snapshot.progress;
+  const statusOf = (progress?: { completed: boolean }) =>
+    !progress ? "未学習" as const : progress.completed ? "学習済み" as const : "学習中" as const;
+  const coverageLessonStatuses = {
+    CH0: "未記録" as const,
+    L003: !hasLearningRecord(snapshot) ? "未学習" as const : p.completed ? "学習済み" as const : "学習中" as const,
+    L004: statusOf(snapshot.evaluation),
+    L005: statusOf(snapshot.generalization),
+    L006: statusOf(snapshot.fairness),
+    L007: statusOf(snapshot.deepLearning),
+    L008: statusOf(snapshot.training),
+    L009: statusOf(snapshot.cnn),
+    L010: statusOf(snapshot.language),
+    L011: statusOf(snapshot.generative),
+  };
   const resumeEvaluation =
     !!snapshot.evaluation &&
     (!hasLearningRecord(snapshot) ||
@@ -221,7 +261,31 @@ export default function App() {
       snapshot.deepLearning,
       snapshot.training,
     ].every((old) => !old || snapshot.cnn!.updatedAt >= old.updatedAt);
+  const resumeLanguage =
+    !!snapshot.language &&
+    [
+      hasLearningRecord(snapshot) ? p : undefined,
+      snapshot.evaluation,
+      snapshot.generalization,
+      snapshot.fairness,
+      snapshot.deepLearning,
+      snapshot.training,
+      snapshot.cnn,
+    ].every((old) => !old || snapshot.language!.updatedAt >= old.updatedAt);
+  const resumeGenerative =
+    !!snapshot.generative &&
+    [
+      hasLearningRecord(snapshot) ? p : undefined,
+      snapshot.evaluation,
+      snapshot.generalization,
+      snapshot.fairness,
+      snapshot.deepLearning,
+      snapshot.training,
+      snapshot.cnn,
+      snapshot.language,
+    ].every((old) => !old || snapshot.generative!.updatedAt >= old.updatedAt);
   const trainingLock = useRef(false);
+  const generativeLock = useRef(false);
   const episodeCount =
     Number(!!p.storySampleAdded) +
     Number(!!p.episode?.grouped) +
@@ -684,6 +748,154 @@ export default function App() {
     setTab(origin);
   }
 
+  function enterLanguage(restart = false, quiz = false) {
+    const next = beginLanguage(ref.current, restart),
+      l = next.language!;
+    commit({
+      ...next,
+      completions: completionRecords(next),
+      language: {
+        ...l,
+        ...(quiz && l.visited.includes("ending")
+          ? {
+              stage: "quiz" as const,
+              visited: [...new Set([...l.visited, "quiz" as const])],
+            }
+          : {}),
+        updatedAt: new Date().toISOString(),
+      },
+    });
+    setOrigin(tab);
+    setActiveLesson("L010");
+    setInLesson(true);
+  }
+  function updateLanguage(change: Partial<LanguageProgress>) {
+    const b = ref.current;
+    if (!b.language) return;
+    commit({
+      ...b,
+      completions: completionRecords(b),
+      language: {
+        ...b.language,
+        ...change,
+        updatedAt: new Date().toISOString(),
+      },
+    });
+  }
+  function moveLanguage(stage: LanguageProgress["stage"]) {
+    updateLanguage({
+      stage,
+      visited: [...new Set([...ref.current.language!.visited, stage])],
+    });
+  }
+  function answerLanguage(choice: number) {
+    const b = ref.current,
+      l = b.language!,
+      a = grade(
+        languageQuestions[l.questionIndex].id,
+        choice,
+        l.sessionId,
+        languageQuestions,
+      );
+    commit({
+      ...b,
+      completions: completionRecords(b),
+      languageAttempts: [...(b.languageAttempts ?? []), a],
+      language: { ...l, updatedAt: a.answeredAt },
+    });
+  }
+  function finishLanguage() {
+    if (!ref.current.language?.completed)
+      commit(completeLanguage(ref.current));
+    setInLesson(false);
+    setTab(origin);
+  }
+
+  function enterGenerative(restart = false, quiz = false) {
+    const next = beginGenerative(ref.current, restart),
+      g = next.generative!;
+    commit({
+      ...next,
+      completions: completionRecords(next),
+      generative: {
+        ...g,
+        ...(quiz && g.visited.includes("ending")
+          ? { stage: "quiz" as const, visited: [...new Set([...g.visited, "quiz" as const])] }
+          : {}),
+        updatedAt: new Date().toISOString(),
+      },
+    });
+    setOrigin(tab);
+    setActiveLesson("L011");
+    setInLesson(true);
+  }
+  function updateGenerative(change: Partial<GenerativeProgress>) {
+    const b = ref.current;
+    if (!b.generative) return;
+    commit({
+      ...b,
+      completions: completionRecords(b),
+      generative: { ...b.generative, ...change, updatedAt: new Date().toISOString() },
+    });
+  }
+  function moveGenerative(stage: GenerativeProgress["stage"]) {
+    updateGenerative({
+      stage,
+      visited: [...new Set([...ref.current.generative!.visited, stage])],
+    });
+  }
+  function applyGeneration(kind: "one" | "all") {
+    if (generativeLock.current || !ref.current.generative) return;
+    generativeLock.current = true;
+    const b = ref.current;
+    const result = kind === "one" ? generateOne(b.generative!) : generateAll(b.generative!);
+    commit({
+      ...b,
+      completions: completionRecords(b),
+      generative: { ...result, updatedAt: new Date().toISOString() },
+    });
+    void queue.current.finally(() => { generativeLock.current = false; });
+  }
+  function resetGenerative() {
+    const g = ref.current.generative;
+    if (g) updateGenerative(resetGeneration(g));
+  }
+  function compareGenerative() {
+    const g = ref.current.generative;
+    if (!g) return;
+    const result = runStory(g.comparisonSeed, {
+      temperature: g.temperature,
+      topK: g.topK,
+      topP: g.topP,
+    });
+    updateGenerative({
+      comparisons: [...g.comparisons, {
+        id: `comparison-${g.sessionId}-${g.comparisons.length + 1}`,
+        seed: g.comparisonSeed,
+        temperature: g.temperature,
+        topK: g.topK,
+        topP: g.topP,
+        tokens: result.tokens,
+        text: result.tokens.length ? `閉館後、図書館の奥で${result.tokens.join("")}` : "",
+      }].slice(-12),
+    });
+  }
+  function answerGenerative(choice: number) {
+    const b = ref.current, g = b.generative!;
+    const a = grade(generativeQuestions[g.questionIndex].id, choice, g.sessionId, generativeQuestions);
+    commit({
+      ...b,
+      completions: completionRecords(b),
+      generativeAttempts: [...(b.generativeAttempts ?? []), a],
+      generative: { ...g, updatedAt: a.answeredAt },
+    });
+  }
+  function finishGenerative() {
+    if (!ref.current.generative?.completed) commit(completeGenerative(ref.current));
+    setInLesson(false);
+    setTab(origin);
+  }
+
   function move(scene: number) {
     updateProgress({
       scene,
@@ -1096,7 +1308,7 @@ export default function App() {
               <br />
               理解のはじまり。
             </p>
-            <small>v0.2.2 · この端末に保存</small>
+            <small>v0.3.1 · この端末に保存</small>
           </div>
         </aside>
       )}
@@ -1138,6 +1350,7 @@ export default function App() {
           <BeginnerGuide onLesson={guideLesson} initialSection={guideSection} />
         )}
         <div hidden={guideOpen}>
+          <Suspense fallback={<section className="card lesson-loading" role="status"><h1>教材を読み込んでいます…</h1></section>}>
           {!ready ? (
             <section className="card">
               <h1>{loadError ? "記録を確認できません" : "学びの準備中…"}</h1>
@@ -1145,8 +1358,37 @@ export default function App() {
                 <button onClick={() => void load()}>読み込みを再試行</button>
               )}
             </section>
+          ) : inLesson && activeLesson === "L011" && snapshot.generative ? (
+            <GenerativeEpisode
+              progress={snapshot.generative}
+              attempts={snapshot.generativeAttempts ?? []}
+              onChange={updateGenerative}
+              onMove={moveGenerative}
+              onGenerateOne={() => applyGeneration("one")}
+              onGenerateAll={() => applyGeneration("all")}
+              onReset={resetGenerative}
+              onCompare={compareGenerative}
+              onAnswer={answerGenerative}
+              onFinish={finishGenerative}
+              onGuide={(e) => openGuide(e, "guide-dl")}
+              busy={saving}
+              suspended={guideOpen}
+            />
+          ) : inLesson && activeLesson === "L010" && snapshot.language ? (
+            <LanguageEpisode
+              onNext={() => enterGenerative()}
+              progress={snapshot.language}
+              attempts={snapshot.languageAttempts ?? []}
+              onChange={updateLanguage}
+              onMove={moveLanguage}
+              onAnswer={answerLanguage}
+              onFinish={finishLanguage}
+              onGuide={(e) => openGuide(e, "guide-dl")}
+              busy={saving}
+            />
           ) : inLesson && activeLesson === "L009" && snapshot.cnn ? (
             <CnnEpisode
+              onNext={() => enterLanguage()}
               progress={snapshot.cnn}
               attempts={snapshot.cnnAttempts ?? []}
               onChange={updateCnn}
@@ -1335,7 +1577,7 @@ export default function App() {
                       "YOUR LEARNING JOURNEY",
                       "COURSE LIBRARY",
                       "PRACTICE ROOM",
-                      "KNOWLEDGE CONNECTIONS",
+                      "SYLLABUS COVERAGE",
                       "LEARNING RECORD",
                     ][tab]
                   }
@@ -1346,7 +1588,7 @@ export default function App() {
                       "「なぜ？」から、はじめよう。",
                       "コースを探す",
                       "理由から考える演習",
-                      "理解を、つなげよう。",
+                      "学習範囲を、見渡そう。",
                       "学びの足あと",
                     ][tab]
                   }
@@ -1357,7 +1599,7 @@ export default function App() {
                       "操作して、気づいて、自分の言葉に。今日も理解をひとつずつ。",
                       "まずは機械学習の3つの学び方を体験しましょう。",
                       "答えを選んだら、判断の決め手を確認しましょう。",
-                      "用語を覚える、その先へ。概念どうしの関係をたどる。",
+                      "公式範囲と、このアプリで学べる内容・不足を確認します。",
                       "このブラウザに保存した記録と、次の復習候補を確認できます。",
                     ][tab]
                   }
@@ -1371,7 +1613,11 @@ export default function App() {
                         BEGINNER GUIDE <span>第0章から</span>
                       </span>
                       <p className="lesson-number">
-                        {resumeCnn
+                        {resumeGenerative
+                          ? "再開する教材：第9話 · 文章生成と確率"
+                          : resumeLanguage
+                          ? "再開する教材：第8話 · 言葉とAttention"
+                          : resumeCnn
                           ? "再開する教材：第7話 · 画像とフィルタ"
                           : resumeTraining
                             ? "再開する教材：第6話 · 間違いから学ぶ"
@@ -1400,7 +1646,9 @@ export default function App() {
                         <button
                           className="cream"
                           onClick={(event) => {
-                            if (resumeCnn) enterCnn();
+                            if (resumeGenerative) enterGenerative();
+                            else if (resumeLanguage) enterLanguage();
+                            else if (resumeCnn) enterCnn();
                             else if (resumeTraining) enterTraining();
                             else if (resumeDeepLearning) enterDeepLearning();
                             else if (resumeFairness) enterFairness();
@@ -1417,7 +1665,9 @@ export default function App() {
                           snapshot.fairness ||
                           snapshot.deepLearning ||
                           snapshot.training ||
-                          snapshot.cnn
+                          snapshot.cnn ||
+                          snapshot.language ||
+                          snapshot.generative
                             ? "続きから学ぶ"
                             : "3分で全体像を見る"}{" "}
                           <span>↗</span>
@@ -1432,11 +1682,17 @@ export default function App() {
                           snapshot.fairness ||
                           snapshot.deepLearning ||
                           snapshot.training ||
-                          snapshot.cnn) && (
+                          snapshot.cnn ||
+                          snapshot.language ||
+                          snapshot.generative) && (
                           <button
                             className="hero-revisit"
                             onClick={() =>
-                              resumeCnn
+                              resumeGenerative
+                                ? enterGenerative(true)
+                                : resumeLanguage
+                                ? enterLanguage(true)
+                                : resumeCnn
                                 ? enterCnn(true)
                                 : resumeTraining
                                   ? enterTraining(true)
@@ -1748,6 +2004,50 @@ export default function App() {
                       )}
                     </div>
                   </section>
+                  <section className="card language-course" data-lesson="L010">
+                    <span className="tag">第8話 · L010</span>
+                    <h2>同じ「はし」なのに、どうして意味が変わるの？</h2>
+                    <p>
+                      図書館で二つの文章を比べ、トークン化・埋め込み・Self-Attentionを実際の数値計算で体験します。演習は最後に選べます。
+                    </p>
+                    <p>
+                      {snapshot.language?.completed
+                        ? "最後まで学習した記録あり"
+                        : snapshot.language
+                          ? "途中の文章・トークン・詳細表示から再開できます。"
+                          : "第0章や前の話を読まずに始めても大丈夫です。"}
+                    </p>
+                    <div className="controls">
+                      <button className="primary" onClick={() => enterLanguage()}>
+                        {snapshot.language ? "続きから学ぶ" : "第8話を始める"}
+                      </button>
+                      {snapshot.language && (
+                        <button onClick={() => enterLanguage(true)}>最初から学ぶ</button>
+                      )}
+                    </div>
+                  </section>
+                  <section className="card generative-course" data-lesson="L011">
+                    <span className="tag">第9話 · L011</span>
+                    <h2>生成AIは、どうやって文章を作るの？</h2>
+                    <p>
+                      図書館で次の言葉の候補を比べ、確率から1トークンずつ物語を生成します。Temperature・Top-k・Top-pも実計算で試せます。
+                    </p>
+                    <p>
+                      {snapshot.generative?.completed
+                        ? "最後まで学習した記録あり"
+                        : snapshot.generative
+                          ? "途中の文章・乱数状態・生成履歴から再開できます。"
+                          : "第8話を読まずに、この話から始めても大丈夫です。"}
+                    </p>
+                    <div className="controls">
+                      <button className="primary" onClick={() => enterGenerative()}>
+                        {snapshot.generative ? "続きから学ぶ" : "第9話を始める"}
+                      </button>
+                      {snapshot.generative && (
+                        <button onClick={() => enterGenerative(true)}>最初から学ぶ</button>
+                      )}
+                    </div>
+                  </section>
                 </>
               )}
               {tab === 2 && (
@@ -1816,9 +2116,34 @@ export default function App() {
                   </button>
                 </section>
               )}
+              {tab === 2 && (
+                <section className="card language-exercise">
+                  <h2>第8話 · 言葉とAttention</h2>
+                  <p>本編のあとに選べるオリジナル5問です。</p>
+                  <button onClick={() => enterLanguage(false, true)}>
+                    {snapshot.language?.visited.includes("ending")
+                      ? "第8話の演習を開く"
+                      : "第8話を体験してから演習へ"}
+                  </button>
+                </section>
+              )}
+              {tab === 2 && (
+                <section className="card generative-exercise">
+                  <h2>第9話 · 文章生成と確率</h2>
+                  <p>本編のあとに選べるオリジナル5問です。</p>
+                  <button onClick={() => enterGenerative(false, true)}>
+                    {snapshot.generative?.visited.includes("ending")
+                      ? "第9話の演習を開く"
+                      : "第9話を体験してから演習へ"}
+                  </button>
+                </section>
+              )}
               {tab === 3 && (
                 <section className="card">
-                  <KnowledgeMap />
+                  <SyllabusCoverageMap
+                    lessonStatuses={coverageLessonStatuses}
+                    onLesson={openCoverageLesson}
+                  />
                 </section>
               )}
               {tab === 4 && (
@@ -1937,6 +2262,42 @@ export default function App() {
                         <li key={a.id}>
                           {a.questionId} · {"ABCD"[a.selected]} ·{" "}
                           {a.correct ? "正解" : "不正解"}
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                  <section className="card language-history">
+                    <h2>L010の記録</h2>
+                    <p>
+                      {snapshot.language?.completed
+                        ? "最後まで学習"
+                        : snapshot.language
+                          ? "学習中"
+                          : "未開始"}{" "}
+                      · 回答履歴 {snapshot.languageAttempts?.length ?? 0}件
+                    </p>
+                    <ul>
+                      {[...(snapshot.languageAttempts ?? [])].reverse().map((a) => (
+                        <li key={a.id}>
+                          {a.questionId} · {"ABCD"[a.selected]} · {a.correct ? "正解" : "不正解"}
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                  <section className="card generative-history">
+                    <h2>L011の記録</h2>
+                    <p>
+                      {snapshot.generative?.completed
+                        ? "最後まで学習"
+                        : snapshot.generative
+                          ? "学習中"
+                          : "未開始"}{" "}
+                      · 回答履歴 {snapshot.generativeAttempts?.length ?? 0}件
+                    </p>
+                    <ul>
+                      {[...(snapshot.generativeAttempts ?? [])].reverse().map((a) => (
+                        <li key={a.id}>
+                          {a.questionId} · {"ABCD"[a.selected]} · {a.correct ? "正解" : "不正解"}
                         </li>
                       ))}
                     </ul>
@@ -2063,7 +2424,7 @@ export default function App() {
                 </>
               )}
               <footer className="page-footer">
-                <span>WHY LEARN G · v0.2.2</span>
+                <span>WHY LEARN G · v0.3.1</span>
                 <details>
                   <summary>教材の参照情報</summary>
                   <p>
@@ -2078,6 +2439,7 @@ export default function App() {
               </footer>
             </div>
           )}
+          </Suspense>
         </div>
       </main>
     </div>

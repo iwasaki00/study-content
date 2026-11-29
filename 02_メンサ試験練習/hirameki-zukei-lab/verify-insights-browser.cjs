@@ -9,7 +9,8 @@ async function runInsightsTests(browser,url,name){
   async function fixture(kind){
     await page.goto(url);
     await page.evaluate(({kind,key})=>{
-      let at=new Date('2026-11-21T00:00:00Z');const m=LabLearning.create(LabQuestions,{getItem:()=>null,setItem:(k,v)=>localStorage.setItem(k,v)},()=>at);m.onboard();
+      let raw=null;const store={getItem:()=>raw,setItem:(storageKey,value)=>{raw=value;}};
+      let at=new Date('2026-11-21T00:00:00Z');const m=LabLearning.create(LabQuestions,store,()=>at);m.onboard();
       if(kind!=='empty')LabReasoning.lessons.forEach(l=>m.data.reasoning.lessons[l.id]={started:true,completed:true});
       if(kind==='sparse'||kind==='mature'){
         const categories=kind==='sparse'?['重ね合わせ']:LabLearning.categories;
@@ -29,7 +30,7 @@ async function runInsightsTests(browser,url,name){
       }
       if(kind==='review')m.record('Q04','a',0);
       if(kind==='stable')LabQuestions.filter(q=>!q.practice).forEach(q=>m.record(q.id,q.answerId,0,{durationMs:2000}));
-      m.data.activeDaily=null;m.data.resumeAdaptiveId=null;m.data.resumeChallengeId=null;m.data.reasoning.resumeId=null;m.save();
+      m.data.activeDaily=null;m.data.resumeAdaptiveId=null;m.data.resumeChallengeId=null;m.data.reasoning.resumeId=null;m.save();localStorage.setItem(key,raw);
     },{kind,key:KEY});await page.reload();await click('records');
   }
   try{
@@ -52,7 +53,8 @@ async function runInsightsTests(browser,url,name){
       const ids=['Q03','Q22','Q24','Q39','Q40','Q43','Q56','Q57','Q58','Q62','Q63','Q64'];
       for(const id of ids){
         await page.evaluate(({id,key})=>{
-          const q=LabQuestions.find(q=>q.id===id),m=LabLearning.create(LabQuestions,{getItem:()=>null,setItem:(k,v)=>localStorage.setItem(k,v)});m.onboard();LabQuestions.filter(x=>!x.practice&&x.category===q.category&&x.id!==id).forEach(x=>m.record(x.id,x.answerId,0));m.save();
+          let raw=null;const store={getItem:()=>raw,setItem:(storageKey,value)=>{raw=value;}};
+          const q=LabQuestions.find(q=>q.id===id),m=LabLearning.create(LabQuestions,store);m.onboard();LabQuestions.filter(x=>!x.practice&&x.category===q.category&&x.id!==id).forEach(x=>m.record(x.id,x.answerId,0));m.save();localStorage.setItem(key,raw);
         },{id,key:KEY});await page.reload();await click('practice');await page.selectOption('#practice-level','0');
         const category=await page.evaluate(id=>LabLearning.categories.indexOf(LabQuestions.find(q=>q.id===id).category),id);await page.locator(`[data-category="${category}"]`).click();assert((await page.locator('.question-heading').innerText()).includes(id));
         const wrong=await page.evaluate(id=>{const q=LabQuestions.find(q=>q.id===id);return q.choices.find(c=>c.id!==q.answerId).id;},id);await page.locator(`[data-choice="${wrong}"]`).click();await click('grade');assert.equal(await page.locator('.insight-error-visual').count(),1);assert((await page.locator('.insight-error-visual').innerText()).includes('不一致'));assert.equal(await page.locator('.rule-header').count(),1);

@@ -85,8 +85,9 @@ async function runChallengeTests(browser,url,name){
     await click('menu');await click('challenge');await page.locator('[data-count="5"]').click();await click('challenge-pause');await click('challenge-end');
     assert((await page.locator('.challenge-results').innerText()).includes('中断・未回答'));
     await click('menu');await click('challenge');assert(await page.locator('.history-button').count()>=4);
-    await page.evaluate(()=>{
-      const m=LabLearning.create(LabQuestions,{getItem:()=>null,setItem:(key,value)=>localStorage.setItem(key,value)});
+    await page.evaluate(key=>{
+      let raw=null;const store={getItem:()=>raw,setItem:(storageKey,value)=>{raw=value;}};
+      const m=LabLearning.create(LabQuestions,store);
       m.onboard();
       LabLearning.categories.forEach((category,index)=>{
         LabQuestions.filter(q=>!q.practice&&q.category===category).slice(0,5).forEach((q,i)=>{
@@ -94,8 +95,8 @@ async function runChallengeTests(browser,url,name){
           m.record(q.id,choice,i===0?1:0,{durationMs:1000*(i+1)});
         });
       });
-      m.record('Q04','b',0,{originId:'Q04',durationMs:99000});m.save();
-    });
+      m.record('Q04','b',0,{originId:'Q04',durationMs:99000});m.save();localStorage.setItem(key,raw);
+    },KEY);
     await page.reload();await click('records');
     assert((await page.locator('.weakest-note').innerText()).includes('回転・反転'));
     assert((await page.locator('.analysis-list .analysis-card').first().innerText()).includes('0%（0 / 5問）'));

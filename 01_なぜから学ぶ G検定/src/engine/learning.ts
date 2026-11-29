@@ -1,3 +1,9 @@
+import type { GenerativeProgress } from "../types";
+import { allGenerativeStages, generativeStages, generativeQuestions, generativeDives } from "../data/generative";
+import { candidatesFor, generatedText, generativeFinished, newGenerativeProgress, nextRandom, runStory, samplingDistribution } from "./generative";
+import type { LanguageProgress } from "../types";
+import { allLanguageStages, languageStages, languageQuestions, languageDives, languageSentences } from "../data/language";
+import { newLanguageProgress, languageFinished } from "./attention";
 import type { CnnProgress } from "../types";
 import { allCnnStages, cnnStages, cnnQuestions, cnnDives } from "../data/cnn";
 import { newCnnProgress, cnnFinished } from "./cnn";
@@ -588,6 +594,108 @@ export function validateBackup(input: unknown): Backup {
       seen.add(a.id);
     }
   }
+  if (input.language !== undefined) {
+    const c = input.language;
+    if (!record(c)) return fail();
+    const sentence = languageSentences[c.sentence as "A" | "B"];
+    if (
+      c.id !== "progress-L010" || c.lessonId !== "L010" ||
+      !allLanguageStages.includes(c.stage as LanguageProgress["stage"]) ||
+      !str(c.sessionId) || !date(c.updatedAt) || typeof c.completed !== "boolean" ||
+      !sentence || !int(c.tokenIndex, sentence.tokens.length - 1) ||
+      typeof c.embeddingOpen !== "boolean" || typeof c.calculationOpen !== "boolean" ||
+      !int(c.transformerStep, 5) || !int(c.questionIndex, 4) ||
+      !Array.isArray(c.visited) || new Set(c.visited).size !== c.visited.length ||
+      !c.visited.includes(c.stage) || !c.visited.every((s) => allLanguageStages.includes(s as LanguageProgress["stage"])) ||
+      !Array.isArray(c.openDives) || new Set(c.openDives).size !== c.openDives.length ||
+      !c.openDives.every((id) => languageDives.some((d) => d.id === id))
+    ) return fail();
+    const index = allLanguageStages.indexOf(c.stage as LanguageProgress["stage"]);
+    if (
+      !languageStages.slice(0, Math.min(index + 1, 7)).every((s) => (c.visited as string[]).includes(s)) ||
+      (c.completed && !languageFinished(c as unknown as LanguageProgress))
+    ) return fail();
+  }
+  if (input.languageAttempts !== undefined) {
+    if (!Array.isArray(input.languageAttempts) || input.languageAttempts.length > 100000) return fail();
+    const seen = new Set();
+    for (const a of input.languageAttempts) {
+      if (!record(a) || !str(a.id) || seen.has(a.id) || !str(a.sessionId) || !date(a.answeredAt) || !int(a.selected, 3)) return fail();
+      const q = languageQuestions.find((q) => q.id === a.questionId);
+      if (!q || a.version !== q.version || a.correct !== (a.selected === q.answer)) return fail();
+      seen.add(a.id);
+    }
+  }
+  if (input.generative !== undefined) {
+    const g = input.generative;
+    if (!record(g)) return fail();
+    if (
+      g.id !== "progress-L011" || g.lessonId !== "L011" ||
+      !allGenerativeStages.includes(g.stage as GenerativeProgress["stage"]) ||
+      !str(g.sessionId) || !date(g.updatedAt) || typeof g.completed !== "boolean" ||
+      !int(g.initialSeed, 0xffffffff) || !int(g.rngState, 0xffffffff) ||
+      !int(g.comparisonSeed, 0xffffffff) ||
+      typeof g.temperature !== "number" || !Number.isFinite(g.temperature) || g.temperature < 0 || g.temperature > 2 ||
+      ![0, 1, 2, 3].includes(g.topK as number) ||
+      typeof g.topP !== "number" || !Number.isFinite(g.topP) || g.topP < 0.1 || g.topP > 1 ||
+      !int(g.step, 6) || !Array.isArray(g.tokens) || g.tokens.length !== g.step || !g.tokens.every(str) ||
+      !Array.isArray(g.history) || g.history.length !== g.step ||
+      !Array.isArray(g.comparisons) || g.comparisons.length > 20 ||
+      typeof g.calculationOpen !== "boolean" || typeof g.historyOpen !== "boolean" ||
+      !int(g.questionIndex, 4) || !Array.isArray(g.visited) ||
+      new Set(g.visited).size !== g.visited.length || !g.visited.includes(g.stage) ||
+      !g.visited.every((s) => allGenerativeStages.includes(s as GenerativeProgress["stage"])) ||
+      !Array.isArray(g.openDives) || new Set(g.openDives).size !== g.openDives.length ||
+      !g.openDives.every((id) => generativeDives.some((d) => d.id === id))
+    ) return fail();
+    let state = g.initialSeed as number;
+    for (let i = 0; i < g.history.length; i++) {
+      const h = g.history[i];
+      if (!record(h) || h.step !== i || h.token !== g.tokens[i] || h.stateBefore !== state ||
+        !int(h.stateBefore, 0xffffffff) || !int(h.stateAfter, 0xffffffff) ||
+        typeof h.randomValue !== "number" || !Number.isFinite(h.randomValue) || h.randomValue < 0 || h.randomValue >= 1 ||
+        typeof h.temperature !== "number" || !Number.isFinite(h.temperature) || h.temperature < 0 || h.temperature > 2 ||
+        ![0, 1, 2, 3].includes(h.topK as number) || typeof h.topP !== "number" || h.topP < 0.1 || h.topP > 1 ||
+        !Array.isArray(h.probabilities)) return fail();
+      const expected = samplingDistribution(candidatesFor((g.tokens as string[]).slice(0, i)), {
+        temperature: h.temperature as number,
+        topK: h.topK as 0 | 1 | 2 | 3,
+        topP: h.topP as number,
+      });
+      if (h.probabilities.length !== expected.rows.length || h.probabilities.some((row, j) => {
+        const e = expected.rows[j];
+        return !record(row) || row.token !== e.token || row.included !== e.included ||
+          ["base", "temperature", "afterTopK", "final"].some((key) =>
+            typeof row[key] !== "number" || !Number.isFinite(row[key] as number) || Math.abs((row[key] as number) - e[key as "base"]) > 1e-10,
+          );
+      })) return fail();
+      const random = h.temperature === 0 ? { state, value: 0 } : nextRandom(state);
+      if (h.stateAfter !== random.state || Math.abs((h.randomValue as number) - random.value) > 1e-12) return fail();
+      state = random.state;
+    }
+    if (state !== g.rngState) return fail();
+    for (const comparison of g.comparisons) {
+      if (!record(comparison) || !str(comparison.id) || !int(comparison.seed, 0xffffffff) ||
+        typeof comparison.temperature !== "number" || comparison.temperature < 0 || comparison.temperature > 2 ||
+        ![0, 1, 2, 3].includes(comparison.topK as number) || typeof comparison.topP !== "number" || comparison.topP < 0.1 || comparison.topP > 1 ||
+        !Array.isArray(comparison.tokens) || !comparison.tokens.every(str) || !str(comparison.text)) return fail();
+      const expected = runStory(comparison.seed as number, { temperature: comparison.temperature as number, topK: comparison.topK as 0 | 1 | 2 | 3, topP: comparison.topP as number });
+      if (comparison.text !== generatedText(expected.tokens) || JSON.stringify(comparison.tokens) !== JSON.stringify(expected.tokens)) return fail();
+    }
+    const stageIndex = allGenerativeStages.indexOf(g.stage as GenerativeProgress["stage"]);
+    if (!generativeStages.slice(0, Math.min(stageIndex + 1, 7)).every((s) => (g.visited as string[]).includes(s)) ||
+      (g.completed && !generativeFinished(g as unknown as GenerativeProgress))) return fail();
+  }
+  if (input.generativeAttempts !== undefined) {
+    if (!Array.isArray(input.generativeAttempts) || input.generativeAttempts.length > 100000) return fail();
+    const seen = new Set();
+    for (const a of input.generativeAttempts) {
+      if (!record(a) || !str(a.id) || seen.has(a.id) || !str(a.sessionId) || !date(a.answeredAt) || !int(a.selected, 3)) return fail();
+      const q = generativeQuestions.find((q) => q.id === a.questionId);
+      if (!q || a.version !== q.version || a.correct !== (a.selected === q.answer)) return fail();
+      seen.add(a.id);
+    }
+  }
   // Return a detached, validated snapshot; UI never mutates the imported object.
   return structuredClone(input) as unknown as Backup;
 }
@@ -640,6 +748,8 @@ export function mergeBackups(current: Backup, incoming: Backup): Backup {
     ...mergeDeepLearning(a, b),
     ...mergeTraining(a, b),
     ...mergeCnn(a, b),
+    ...mergeLanguage(a, b),
+    ...mergeGenerative(a, b),
     ...(a.generalization || b.generalization
       ? {
           generalization: !a.generalization
@@ -695,6 +805,8 @@ export function completionRecords(b: Backup): LessonCompletion[] {
     b.deepLearning,
     b.training,
     b.cnn,
+    b.language,
+    b.generative,
   ]) {
     if (!p?.completed) continue;
     const id = `completion-${p.lessonId}-${p.sessionId}`;
@@ -1059,6 +1171,68 @@ function mergeCnn(a: Backup, b: Backup): Partial<Backup> {
     result.cnnAttempts = [...attempts.values()].sort((x, y) =>
       x.answeredAt.localeCompare(y.answeredAt),
     );
+  }
+  return result;
+}
+
+export function beginLanguage(b: Backup, restart = false): Backup {
+  if (b.language && !restart) return b;
+  return { ...b, completions: completionRecords(b), language: newLanguageProgress() };
+}
+export function completeLanguage(b: Backup): Backup {
+  if (!b.language || !languageFinished(b.language))
+    throw Error("第8話の体験と結末を確認してください");
+  const next: Backup = {
+    ...b,
+    completions: completionRecords(b),
+    language: { ...b.language, completed: true, updatedAt: new Date().toISOString() },
+  };
+  return { ...next, completions: completionRecords(next) };
+}
+function mergeLanguage(a: Backup, b: Backup): Partial<Backup> {
+  const result: Partial<Backup> = {};
+  if (a.language || b.language)
+    result.language = !a.language ? b.language : !b.language ? a.language : b.language.updatedAt > a.language.updatedAt ? b.language : a.language;
+  if (a.languageAttempts || b.languageAttempts) {
+    const attempts = new Map((a.languageAttempts ?? []).map((x) => [x.id, x]));
+    for (const item of b.languageAttempts ?? []) {
+      const old = attempts.get(item.id);
+      if (old && (["id", "questionId", "version", "selected", "correct", "answeredAt", "sessionId"] as const).some((key) => old[key] !== item[key]))
+        throw Error("第8話の同じ履歴IDに異なる内容があるため統合できません。");
+      attempts.set(item.id, item);
+    }
+    result.languageAttempts = [...attempts.values()].sort((x, y) => x.answeredAt.localeCompare(y.answeredAt));
+  }
+  return result;
+}
+
+export function beginGenerative(b: Backup, restart = false): Backup {
+  if (b.generative && !restart) return b;
+  return { ...b, completions: completionRecords(b), generative: newGenerativeProgress() };
+}
+export function completeGenerative(b: Backup): Backup {
+  if (!b.generative || !generativeFinished(b.generative))
+    throw Error("第9話の体験と結末を確認してください");
+  const next: Backup = {
+    ...b,
+    completions: completionRecords(b),
+    generative: { ...b.generative, completed: true, updatedAt: new Date().toISOString() },
+  };
+  return { ...next, completions: completionRecords(next) };
+}
+function mergeGenerative(a: Backup, b: Backup): Partial<Backup> {
+  const result: Partial<Backup> = {};
+  if (a.generative || b.generative)
+    result.generative = !a.generative ? b.generative : !b.generative ? a.generative : b.generative.updatedAt > a.generative.updatedAt ? b.generative : a.generative;
+  if (a.generativeAttempts || b.generativeAttempts) {
+    const attempts = new Map((a.generativeAttempts ?? []).map((item) => [item.id, item]));
+    for (const item of b.generativeAttempts ?? []) {
+      const old = attempts.get(item.id);
+      if (old && (["id", "questionId", "version", "selected", "correct", "answeredAt", "sessionId"] as const).some((key) => old[key] !== item[key]))
+        throw Error("第9話の同じ履歴IDに異なる内容があるため統合できません。");
+      attempts.set(item.id, item);
+    }
+    result.generativeAttempts = [...attempts.values()].sort((x, y) => x.answeredAt.localeCompare(y.answeredAt));
   }
   return result;
 }

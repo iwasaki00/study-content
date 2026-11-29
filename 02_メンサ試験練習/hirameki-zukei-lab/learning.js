@@ -23,9 +23,10 @@ window.LabLearning = (() => {
       if(a.source!==undefined&&!['practice','review','practice-after-challenge','practice-after-reasoning'].includes(a.source))delete a.source;
       return a;
     }
-    let data = blank(), persistent = true, recovered = false, loadedRoot=null;
+    let data = blank(), persistent = true, recovered = false, loadedRoot=null, storageSnapshot=null, storageSnapshotReady=false;
     try {
       const raw = storage.getItem(KEY);
+      storageSnapshot=raw;storageSnapshotReady=true;
       if (raw) {
         let loaded;
         try{loaded=JSON.parse(raw);}catch{loaded={};recovered=true;}
@@ -91,7 +92,14 @@ window.LabLearning = (() => {
     } catch { persistent = false; }
     data.history=window.LabHistory.restore(loadedRoot?.history,data,questions,loadedRoot||{});
     function save() {
-      try { storage.setItem(KEY, JSON.stringify(data)); persistent = true; } catch { persistent = false; }
+      try {
+        const current=storage.getItem(KEY);
+        if(storageSnapshotReady&&current!==storageSnapshot){
+          if(typeof window.dispatchEvent==='function'&&typeof window.CustomEvent==='function')window.dispatchEvent(new window.CustomEvent('lab-storage-conflict'));
+          return false;
+        }
+        const next=JSON.stringify(data);storage.setItem(KEY,next);storageSnapshot=next;storageSnapshotReady=true;persistent=true;
+      } catch { persistent = false; }
       return persistent;
     }
     const hash = value => {

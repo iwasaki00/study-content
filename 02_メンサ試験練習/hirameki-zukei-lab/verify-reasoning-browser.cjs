@@ -18,9 +18,10 @@ async function runReasoningTests(browser,url,name){
   try{
     for(const width of [320,390]){
       await page.setViewportSize({width,height:844});await page.goto(url);
-      await page.evaluate(()=>{
-        const m=LabLearning.create(LabQuestions,{getItem:()=>null,setItem:(k,v)=>localStorage.setItem(k,v)});m.onboard();m.record('Q02','a',1);m.daily('2026-11-21');m.adaptive();const timer=LabChallenge.create(m,LabQuestions,()=>0);timer.begin(5);timer.pause();m.data.resumeChallengeId=null;m.data.resumeAdaptiveId=null;m.save();
-      });await page.reload();const before=await saved();
+      await page.evaluate(key=>{
+        let raw=null;const store={getItem:()=>raw,setItem:(storageKey,value)=>{raw=value;}};
+        const m=LabLearning.create(LabQuestions,store);m.onboard();m.record('Q02','a',1);m.daily('2026-11-21');m.adaptive();const timer=LabChallenge.create(m,LabQuestions,()=>0);timer.begin(5);timer.pause();m.data.resumeChallengeId=null;m.data.resumeAdaptiveId=null;m.save();localStorage.setItem(key,raw);
+      },KEY);await page.reload();const before=await saved();
       await a('reasoning');
       for(let i=1;i<=4;i++){
         await page.locator(`[data-r="lesson"][data-id="L${i}"]`).click();await noLeak();await overflow();

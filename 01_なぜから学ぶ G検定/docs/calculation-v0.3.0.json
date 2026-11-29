@@ -1,0 +1,27 @@
+{
+  "version": "v0.3.0",
+  "storyPrefix": "閉館後、図書館の奥で",
+  "steps": 6,
+  "pipeline": ["temperature", "stable-sort", "top-k", "renormalize", "top-p", "renormalize", "seeded-sampling"],
+  "temperature": "q_i = exp(log(p_i) / T) / sum_j exp(log(p_j) / T); T=0 is defined as stable greedy",
+  "default": { "seed": 12345, "temperature": 1, "topK": 0, "topP": 1 },
+  "firstCandidates": [
+    { "token": "猫が", "probability": 0.55 },
+    { "token": "時計が", "probability": 0.3 },
+    { "token": "足音が", "probability": 0.15 }
+  ],
+  "baseline": {
+    "version": "v0.2.3",
+    "mainJsRawBytes": 528161,
+    "mainJsGzipKiB": 157.38,
+    "initialJsRawBytesIncludingVendor": 540041
+  },
+  "v0.3.0": {
+    "mainJsRawBytes": 439914,
+    "mainJsGzipKiB": 134.07,
+    "vendorRawBytes": 11880,
+    "generativeChunkRawBytes": 13615,
+    "generativeChunkGzipKiB": 5.1,
+    "initialJsRawBytesIncludingVendor": 451794
+  }
+}

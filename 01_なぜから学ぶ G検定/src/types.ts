@@ -136,6 +136,10 @@ export interface FairnessProgress {
   completed: boolean;
 }
 export interface Backup {
+  generative?: GenerativeProgress;
+  generativeAttempts?: QuestionAttempt[];
+  language?: LanguageProgress;
+  languageAttempts?: QuestionAttempt[];
   cnn?: CnnProgress;
   cnnAttempts?: QuestionAttempt[];
   training?: TrainingProgress;
@@ -244,6 +248,91 @@ export interface CnnProgress {
   poolPosition: number;
   cnnStep: number;
   mathOpen: boolean;
+  openDives: string[];
+  questionIndex: number;
+  sessionId: string;
+  updatedAt: string;
+  completed: boolean;
+}
+export interface LanguageProgress {
+  id: "progress-L010";
+  lessonId: "L010";
+  stage:
+    | "intro"
+    | "contexts"
+    | "tokens"
+    | "embeddings"
+    | "attention"
+    | "transformer"
+    | "ending"
+    | "quiz"
+    | "details";
+  visited: LanguageProgress["stage"][];
+  sentence: "A" | "B";
+  tokenIndex: number;
+  embeddingOpen: boolean;
+  calculationOpen: boolean;
+  transformerStep: number;
+  openDives: string[];
+  questionIndex: number;
+  sessionId: string;
+  updatedAt: string;
+  completed: boolean;
+}
+export interface GenerationProbability {
+  token: string;
+  base: number;
+  temperature: number;
+  afterTopK: number;
+  final: number;
+  included: boolean;
+}
+export interface GenerationHistoryStep {
+  step: number;
+  token: string;
+  randomValue: number;
+  stateBefore: number;
+  stateAfter: number;
+  temperature: number;
+  topK: 0 | 1 | 2 | 3;
+  topP: number;
+  probabilities: GenerationProbability[];
+}
+export interface GenerationComparison {
+  id: string;
+  seed: number;
+  temperature: number;
+  topK: 0 | 1 | 2 | 3;
+  topP: number;
+  tokens: string[];
+  text: string;
+}
+export interface GenerativeProgress {
+  id: "progress-L011";
+  lessonId: "L011";
+  stage:
+    | "intro"
+    | "candidates"
+    | "generation"
+    | "temperature"
+    | "sampling"
+    | "comparison"
+    | "ending"
+    | "quiz"
+    | "details";
+  visited: GenerativeProgress["stage"][];
+  initialSeed: number;
+  rngState: number;
+  comparisonSeed: number;
+  tokens: string[];
+  step: number;
+  temperature: number;
+  topK: 0 | 1 | 2 | 3;
+  topP: number;
+  history: GenerationHistoryStep[];
+  comparisons: GenerationComparison[];
+  calculationOpen: boolean;
+  historyOpen: boolean;
   openDives: string[];
   questionIndex: number;
   sessionId: string;

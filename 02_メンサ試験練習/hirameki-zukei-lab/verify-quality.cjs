@@ -14,5 +14,5 @@ server.listen(0,'127.0.0.1',async()=>{
     const browser=await engine.launch({headless:true});
     try{await runQualityTests(browser,url,name);}catch(error){failed=true;console.error(`${name}: FAIL`,error);}finally{await browser.close();}
   }
-  server.close();process.exitCode=failed?1:0;
+  server.closeAllConnections?.();server.close(()=>{process.exitCode=failed?1:0;});
 });

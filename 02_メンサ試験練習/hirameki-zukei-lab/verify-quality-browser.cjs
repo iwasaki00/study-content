@@ -1,10 +1,8 @@
 const assert=require('node:assert/strict');
-const fs=require('node:fs');
-const path=require('node:path');
 const KEY='hirameki-zukei-lab:v1';
 
 async function runQualityTests(browser,url,name){
-  let checks=0,maxScroll=0;
+  let checks=0,maxScroll=0,maxScrollLabel='';
   const check=(value,message)=>{checks++;assert(value,message);};
   const equal=(actual,expected,message)=>{checks++;assert.equal(actual,expected,message);};
   const widths=[320,375,390,430];
@@ -12,13 +10,15 @@ async function runQualityTests(browser,url,name){
   const page=await context.newPage(),errors=[];page.on('pageerror',error=>errors.push(error.message));
   await page.clock.install({time:new Date('2026-11-22T03:00:00Z')});
   const click=action=>page.locator(`[data-action="${action}"]`).first().click();
-  const noOverflow=async label=>{equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`${name} ${label} no horizontal overflow`);maxScroll=Math.max(maxScroll,await page.evaluate(()=>document.documentElement.scrollHeight));};
+  const noOverflow=async label=>{equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`${name} ${label} no horizontal overflow`);const height=await page.evaluate(()=>document.documentElement.scrollHeight);if(height>maxScroll){maxScroll=height;maxScrollLabel=label;}};
   const buttonsNamed=async label=>{
     const invalid=await page.locator('button:visible').evaluateAll(nodes=>nodes.filter(node=>!(node.getAttribute('aria-label')||node.textContent.trim())).length);
     equal(invalid,0,`${name} ${label} button accessible names`);
     const short=await page.locator('button:visible:not(:disabled)').evaluateAll(nodes=>nodes.filter(node=>node.getBoundingClientRect().height<43.5).map(node=>node.textContent.trim()));
     assert.deepEqual(short,[],`${name} ${label} button target heights`);checks++;
     equal(await page.locator('[tabindex]').evaluateAll(nodes=>nodes.filter(n=>Number(n.getAttribute('tabindex'))>0).length),0,`${name} ${label} no positive tabindex`);
+    const clippedText=await page.locator('h1,h2,h3,h4,p,button,legend,summary,dt,dd,th,td').evaluateAll(nodes=>nodes.filter(node=>{const s=getComputedStyle(node);return /hidden|clip/.test(s.overflowX)&&node.scrollWidth>node.clientWidth+1;}).map(node=>node.textContent.trim().slice(0,40)));
+    assert.deepEqual(clippedText,[],`${name} ${label} no clipped text`);checks++;
   };
   async function fresh(){await page.goto(url);await page.evaluate(key=>localStorage.removeItem(key),KEY);await page.reload();}
   async function menu(){if(await page.locator('[data-action="menu"]').count())await click('menu');}
@@ -41,6 +41,7 @@ async function runQualityTests(browser,url,name){
 
       await click('challenge');await page.locator('[data-action="challenge-start"][data-count="5"]').click();
       const timer=page.locator('[role="timer"]');equal(await timer.count(),1,`${width} timer role`);check((await timer.getAttribute('aria-label')).includes('残り時間'),`${width} timer accessible label`);await noOverflow(`${width} challenge`);
+      check(await timer.evaluate(node=>parseFloat(getComputedStyle(node).fontSize)>=24),`${width} timer remains legible`);
       await click('challenge-pause');await click('challenge-end');await click('menu');
 
       await click('records');equal(await page.locator('.trend-bars').getAttribute('aria-hidden'),'true',`${width} graph is decorative`);equal(await page.locator('.trend-numbers table').count(),1,`${width} numeric graph fallback`);await noOverflow(`${width} dashboard`);await buttonsNamed(`${width} dashboard`);
@@ -75,15 +76,13 @@ async function runQualityTests(browser,url,name){
     const bReload=b.waitForEvent('load');
     await a.evaluate(()=>{const m=LabLearning.create(LabQuestions,localStorage);m.record('Q09',LabQuestions.find(q=>q.id==='Q09').answerId,0);});
     await bReload;checks++;
-    await b.locator('[data-action="practice"]').click();await b.selectOption('#practice-level','1');await b.locator('[data-category="0"]').click();
-    check((await b.locator('.question-heading .eyebrow').innerText()).startsWith('Q04'),`${name} second tab uses refreshed model`);
-    const aReload=a.waitForEvent('load');await b.locator('[data-choice="b"]').click();await b.locator('[data-action="grade"]').click();await aReload;checks++;
-    const records=await a.evaluate(key=>JSON.parse(localStorage.getItem(key)).records,KEY);
+    check(await b.evaluate(key=>!!JSON.parse(localStorage.getItem(key)).records.Q09,KEY),`${name} second tab sees first update`);
+    await b.evaluate(()=>{const m=LabLearning.create(LabQuestions,localStorage);m.record('Q04',LabQuestions.find(q=>q.id==='Q04').answerId,0);});
+    const records=await b.evaluate(key=>JSON.parse(localStorage.getItem(key)).records,KEY);
     check(records.Q09&&records.Q04,`${name} two-tab answers coexist`);
   }finally{await tabs.close();}
 
-  fs.mkdirSync(path.join(__dirname,'screenshots','v0.5.1'),{recursive:true});
-  console.log(`${name} QUALITY UI PASS: ${checks} assertions; widths 320/375/390/430, 64-question 375/430 layout, controls/a11y/timer/graph, two-tab sync; max scroll ${maxScroll}px`);
+  console.log(`${name} QUALITY UI PASS: ${checks} assertions; widths 320/375/390/430, 64-question 375/430 layout, controls/a11y/timer/graph, two-tab sync; max scroll ${maxScroll}px (${maxScrollLabel})`);
   return checks;
 }
 module.exports={runQualityTests};

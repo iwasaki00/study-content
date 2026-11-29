@@ -1,0 +1,28 @@
+{
+  "version": "0.2.3",
+  "tool": "OpenAI image generation (built-in imagegen skill)",
+  "sharedDirection": "A warm educational illustration series for a Japanese beginner AI lesson. Consistent new librarian: short wavy black hair, round glasses, mustard cardigan, navy apron. Cozy modern public library, cream and muted green palette, subtle pixel-art-inspired edges and texture, clear silhouettes at mobile size, landscape 16:9. No readable words, letters, numbers, logos, watermarks, UI labels, or baked-in diagrams.",
+  "images": [
+    {
+      "file": "public/illustrations/l010/library-intro.png",
+      "prompt": "The new librarian sits at a library information desk beside a computer, with bookshelves, visitors, plants, and the library exterior visible through glass. She is preparing a small library guidance AI and looks curious and welcoming. Leave calm visual space; no text."
+    },
+    {
+      "file": "public/illustrations/l010/librarian-problem.png",
+      "prompt": "The same librarian compares two blank sentence cards near a monitor and books, looking thoughtfully puzzled by an ambiguous word. The cards must contain no characters. Same clothes, face, palette, and library."
+    },
+    {
+      "file": "public/illustrations/l010/bridge-context.png",
+      "prompt": "A clear context scene of a person walking across a bridge over a river in a quiet town, viewed so the bridge and crossing action are unmistakable on a phone screen. Warm educational illustration, no text."
+    },
+    {
+      "file": "public/illustrations/l010/chopsticks-context.png",
+      "prompt": "A clear context scene of a person eating udon with a visibly separated pair of chopsticks, bowl and noodles easy to distinguish on a phone screen. Warm educational illustration, no text."
+    },
+    {
+      "file": "public/illustrations/l010/library-ending.png",
+      "prompt": "The same librarian at the same desk, smiling with understanding and pointing to an abstract monitor diagram of connected blank word cards. Blank cards on the desk show a sequence without letters or numbers. Same character and library, no text."
+    }
+  ],
+  "runtime": "All generated PNGs are bundled locally. The application does not call an image site or generation API at runtime."
+}

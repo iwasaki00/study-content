@@ -74,8 +74,9 @@ async function runAdaptiveTests(browser,url,name){
     for(const width of [320,390])for(const id of ['Q41','Q42','Q45','Q56','Q63','Q64']){
       await page.setViewportSize({width,height:844});
       await page.evaluate(({id,key})=>{
-        const q=LabQuestions.find(q=>q.id===id),m=LabLearning.create(LabQuestions,{getItem:()=>null,setItem:(k,v)=>localStorage.setItem(k,v)});m.onboard();
-        LabQuestions.filter(x=>!x.practice&&x.category===q.category&&x.id!==id).forEach(x=>m.record(x.id,x.answerId,0));m.save();
+        let raw=null;const store={getItem:()=>raw,setItem:(storageKey,value)=>{raw=value;}};
+        const q=LabQuestions.find(q=>q.id===id),m=LabLearning.create(LabQuestions,store);m.onboard();
+        LabQuestions.filter(x=>!x.practice&&x.category===q.category&&x.id!==id).forEach(x=>m.record(x.id,x.answerId,0));m.save();localStorage.setItem(key,raw);
       },{id,key:KEY});await page.reload();await click('practice');await page.selectOption('#practice-level','0');
       const category=await page.evaluate(id=>LabLearning.categories.indexOf(LabQuestions.find(q=>q.id===id).category),id);
       await page.locator(`[data-category="${category}"]`).click();assert((await page.locator('.question-heading').innerText()).includes(id));

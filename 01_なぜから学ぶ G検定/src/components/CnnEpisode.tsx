@@ -617,6 +617,7 @@ function Dive({
   );
 }
 export function CnnEpisode({
+  onNext,
   progress: p,
   attempts,
   onChange,
@@ -627,6 +628,7 @@ export function CnnEpisode({
   busy,
   suspended,
 }: {
+  onNext: () => void;
   progress: CnnProgress;
   attempts: QuestionAttempt[];
   onChange: (v: Partial<CnnProgress>) => void;
@@ -881,6 +883,12 @@ export function CnnEpisode({
                 もっと詳しく学ぶ
               </button>
             </div>
+            <aside className="next-episode-card">
+              <span className="tag">NEXT · 第8話</span>
+              <h2>同じ「はし」なのに、どうして意味が変わるの？</h2>
+              <p>文章を分けて数値にし、周りの言葉との関係を実際に計算します。自動では移動しません。</p>
+              <button onClick={onNext}>第8話へ進む</button>
+            </aside>
           </>
         )}
         {data && p.stage === "details" && (

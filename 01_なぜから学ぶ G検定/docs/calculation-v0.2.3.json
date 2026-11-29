@@ -1,0 +1,37 @@
+{
+  "model": "two-dimensional Scaled Dot-Product Attention concept demo",
+  "matrices": {
+    "Wq": [[1, 0], [0, 1]],
+    "Wk": [[1, 0], [0, 1]],
+    "Wv": [[1, 0], [0, 1]]
+  },
+  "formula": "softmax((Q dot K) / sqrt(2)); output = sum(weight * V)",
+  "vectors": {
+    "はし": [1, 1],
+    "を": [0, 0],
+    "で": [0, 0],
+    "渡って": [2, 0],
+    "川": [2, 0],
+    "越える": [2, 0],
+    "うどん": [0, 2],
+    "食べる": [0, 2]
+  },
+  "query": "はし",
+  "sentenceA": {
+    "text": "はしを渡って川を越える",
+    "weightsByPosition": [0.2229041370538016, 0.0541917258923969, 0.2229041370538016, 0.2229041370538016, 0.0541917258923969, 0.2229041370538016],
+    "output": [1.5603289593766112, 0.2229041370538016],
+    "observation": "first component is greater"
+  },
+  "sentenceB": {
+    "text": "はしでうどんを食べる",
+    "weightsByPosition": [0.2868425218591521, 0.0697362172112718, 0.2868425218591521, 0.0697362172112718, 0.2868425218591521],
+    "output": [0.2868425218591521, 1.4342126092957606],
+    "observation": "second component is greater"
+  },
+  "limits": [
+    "Vectors and identity projection matrices are fixed by the lesson author, not learned.",
+    "The demo does not include positional encoding, masking, multi-head attention, training, classification, or generation.",
+    "Attention weights are not presented as a complete explanation of human meaning or model reasoning."
+  ]
+}

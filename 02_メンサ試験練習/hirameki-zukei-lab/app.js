@@ -11,7 +11,6 @@
   const practiceClock = window.LabChallenge.stopwatch();
   const app = document.querySelector('#app');
   let session, view = 'question', selected = null, graded = false, hintCount = 0, step = 0, reviewed = false, practiceLevel=0;
-  window.LabDebug=Object.freeze({adaptive:()=>JSON.parse(JSON.stringify(model.data.adaptiveSets.at(-1)||null)),profile:()=>window.LabAdaptive.profile(questions,model.data)});
   const escapeHTML=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const current = () => byId[session.entries[session.index].questionId];
   const answer = q => q.choices.find(c => c.id === q.answerId).shape;
@@ -19,6 +18,8 @@
   const menuButton = (text = 'メニューへ') => `<button class="text-button" data-action="menu">${text}</button>`;
   const reasoningUI=window.LabReasoningUI.create({app,model,questions,onMenu:showMenu,onRelated:id=>start('practice',[{questionId:id}],'似た考え方の問題'),notice,
     onStart(){timed.pause();practiceClock.pause();view='reasoning';model.data.resumeChallengeId=null;model.data.resumeAdaptiveId=null;model.leaveDaily();model.save();}});
+  const generatorUI=window.LabGeneratorUI.create({app,storage,onMenu:showMenu,escapeHTML});
+  window.LabDebug=Object.freeze({adaptive:()=>JSON.parse(JSON.stringify(model.data.adaptiveSets.at(-1)||null)),profile:()=>window.LabAdaptive.profile(questions,model.data),generated:generatorUI.debug});
   function focusHeading() {
     app.querySelector('h2')?.focus({ preventScroll: true });
     window.scrollTo(0, 0);
@@ -94,7 +95,7 @@
     const pending = Object.keys(model.data.reviews).length;
     app.innerHTML = `<span class="eyebrow">YOUR FIGURE LAB</span><h2 tabindex="-1">今日は、どこから始める？</h2><p class="menu-intro">見る場所を変えると、規則が見えてくる。</p>${notice()}
       <button class="daily-button" data-action="daily"><span>毎日５問</span><small>${today.replaceAll('-',' / ')} · ${done===5?'今日の５問は完了 · 結果を見る':done?`${done} / 5 問 回答済み · 続きから`:'未回答を優先した、今日のセット'}</small></button>
-      <button class="adaptive-button" data-action="adaptive"><strong>おまかせ練習</strong><span>８問 · 記録に合わせて、４分野から</span></button><div class="menu-options"><button data-action="reasoning"><strong>解き方を学ぶ</strong><span>４レッスンとガイド付き８問</span></button><button data-action="practice"><strong>じっくり練習</strong><span>分野を選んで、時間制限なし</span></button><button data-action="challenge"><strong>時間制限チャレンジ</strong><span>${timed.active?'一時停止中のチャレンジがあります':'５問／５分・10問／10分'}</span></button><button data-action="review"><strong>苦手の復習</strong><span>${pending?`${pending}件の見るポイントを、別の問題で`:'いま復習する問題はありません'}</span></button><button data-action="records"><strong>学習記録</strong><span>通常練習・復習 ${Object.keys(model.data.records).length} / ${questions.length-1}問</span></button></div>
+      <button class="adaptive-button" data-action="adaptive"><strong>おまかせ練習</strong><span>８問 · 記録に合わせて、４分野から</span></button><div class="menu-options"><button data-action="generator"><strong>生成問題ラボ</strong><span>実験モード · seedから回転／個数の8問</span></button><button data-action="reasoning"><strong>解き方を学ぶ</strong><span>４レッスンとガイド付き８問</span></button><button data-action="practice"><strong>じっくり練習</strong><span>分野を選んで、時間制限なし</span></button><button data-action="challenge"><strong>時間制限チャレンジ</strong><span>${timed.active?'一時停止中のチャレンジがあります':'５問／５分・10問／10分'}</span></button><button data-action="review"><strong>苦手の復習</strong><span>${pending?`${pending}件の見るポイントを、別の問題で`:'いま復習する問題はありません'}</span></button><button data-action="records"><strong>学習記録</strong><span>通常練習・復習 ${Object.keys(model.data.records).length} / ${questions.length-1}問</span></button></div>
       <button class="text-button tutorial-link" data-action="tutorial">チュートリアルをもう一度</button><p class="app-note">オリジナル64問による非公式の練習用です。実試験の再現、合格見込み、IQ換算は行いません。記録はこの端末内に保存します。</p>`;
     focusHeading();
   }
@@ -203,6 +204,7 @@
     const button=event.target.closest('button');
     if(!button||button.disabled)return;
     if(reasoningUI.handle(button))return;
+    if(generatorUI.handle(button))return;
     if(button.dataset.choice&&view==='challenge'){
       const s=timed.active,id=s?.ids.find(id=>!s.answers[id]);
       if(id!==button.dataset.question||!timed.select(button.dataset.choice)){if(timed.last?.status==='finished')showChallengeResults(timed.last.id);return;}
@@ -216,6 +218,7 @@
     }
     switch(button.dataset.action){
       case 'menu': showMenu();break;
+      case 'generator': timed.pause();practiceClock.pause();view='generator';generatorUI.hub();break;
       case 'reasoning': reasoningUI.hub();break;
       case 'reasoning-related': start('practice',[{questionId:button.dataset.question}],'似た考え方の問題');break;
       case 'tutorial': tutorial();break;
@@ -290,16 +293,27 @@
     practiceClock.pause();timed.pause();
     if(view==='challenge'||view==='challenge-paused')renderChallenge();
   }
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();else if(view==='question'&&!graded)practiceClock.resume();});
-  window.addEventListener('pagehide',()=>{practiceClock.pause();timed.pause();});
+  let storageRefreshPending=false,unloading=false;
+  const refreshExternalStorage=()=>{
+    if(document.hidden||unloading){storageRefreshPending=true;return;}
+    practiceClock.pause();window.location.reload();
+  };
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)suspend();
+    else if(storageRefreshPending)refreshExternalStorage();
+    else if(view==='question'&&!graded)practiceClock.resume();
+  });
+  window.addEventListener('pagehide',()=>{unloading=true;practiceClock.pause();timed.pause();});
   // 別タブが学習記録を更新したら、古いスナップショットで上書きしないよう即座に読み直す。
   // 実行中チャレンジは再読込時に既存の復元処理で「一時停止」へ移る。
   window.addEventListener('storage',event=>{
-    if(event.storageArea===window.localStorage&&event.key===learning.KEY&&event.newValue!==null){
-      practiceClock.pause();timed.pause();window.location.reload();
+    if(event.storageArea===window.localStorage&&[learning.KEY,window.LabGeneratorStorage.KEY].includes(event.key)&&event.newValue!==null){
+      refreshExternalStorage();
     }
   });
-  window.addEventListener('pageshow',event=>{if(event.persisted){suspend();if(view==='question'&&!graded&&!document.hidden)practiceClock.resume();}});
+  window.addEventListener('lab-storage-conflict',refreshExternalStorage);
+  window.addEventListener('lab-generator-storage-conflict',refreshExternalStorage);
+  window.addEventListener('pageshow',event=>{unloading=false;if(event.persisted){suspend();if(storageRefreshPending)refreshExternalStorage();else if(view==='question'&&!graded&&!document.hidden)practiceClock.resume();}});
   const resumedChallenge=model.data.challenges.find(c=>c.id===model.data.resumeChallengeId);
   if(resumedChallenge){if(resumedChallenge.status==='finished')showChallengeResults(resumedChallenge.id);else renderChallenge();}
   else if(model.data.reasoning.resumeId)reasoningUI.resume();

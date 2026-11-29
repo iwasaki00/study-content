@@ -1,0 +1,31 @@
+{
+  "version": "v0.3.0",
+  "tool": "OpenAI image generation tool",
+  "referenceImages": [
+    "public/illustrations/l010/library-intro.png",
+    "public/illustrations/l010/library-ending.png"
+  ],
+  "sharedDirection": "L010と同じ新しい司書、眼鏡、濃色の髪、黄色のカーディガン、紺色のエプロン、同じ明るい図書館。温かな落ち着いた配色の精密なドット絵。横長3:2。重要な日本語・数値・UIラベルは画像へ焼き込まない。",
+  "assets": [
+    {
+      "file": "public/illustrations/l011/story-preparation.png",
+      "promptSummary": "閉館後の図書館で、司書が短い物語カードとパソコンを見比べ、物語の続きを考える準備をする場面。"
+    },
+    {
+      "file": "public/illustrations/l011/candidate-choices.png",
+      "promptSummary": "司書の前に次の物語候補を表す猫、置時計、書架の間へ続く光る足跡が並び、複数の続きを比較する場面。文字は描かない。"
+    },
+    {
+      "file": "public/illustrations/l011/token-generation.png",
+      "promptSummary": "空白のカードが1枚ずつ机上へ流れ、連なって物語が作られる様子を司書が見守る場面。カード内に文字は描かない。"
+    },
+    {
+      "file": "public/illustrations/l011/story-comparison.png",
+      "promptSummary": "猫の物語と時計の物語を示す二つの絵カード列を、同じ司書が縦に読み比べる場面。数値や設定名は描かない。"
+    },
+    {
+      "file": "public/illustrations/l011/fact-check-ending.png",
+      "promptSummary": "司書がモニターに表示された生成内容と、机上の複数の本を見比べて事実確認する結末。"
+    }
+  ]
+}

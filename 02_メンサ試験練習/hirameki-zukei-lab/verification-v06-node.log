@@ -1,0 +1,84 @@
+V06 GENERATOR PASS: 37224 assertions; 1,000 rotation + 1,000 count patterns; 300 sets / 2,400 set questions
+{
+  "generatorVersion": "gen-1",
+  "groups": {
+    "rotation": {
+      "generated": 1000,
+      "failed": 0,
+      "failureRate": 0,
+      "discardedCandidates": 0,
+      "uniquePatterns": 999,
+      "ruleIds": [
+        "ROT-180",
+        "ROT-CCW-90",
+        "ROT-CW-90"
+      ],
+      "axes": [
+        "horizontal",
+        "vertical"
+      ],
+      "visualVariants": 9,
+      "answerPositions": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "durationMs": 58.92,
+      "averageMs": 0.0589
+    },
+    "count": {
+      "generated": 1000,
+      "failed": 0,
+      "failureRate": 0,
+      "discardedCandidates": 0,
+      "uniquePatterns": 993,
+      "ruleIds": [
+        "COUNT-MINUS-1",
+        "COUNT-MINUS-2",
+        "COUNT-PLUS-1",
+        "COUNT-PLUS-2"
+      ],
+      "axes": [
+        "horizontal",
+        "vertical"
+      ],
+      "visualVariants": 9,
+      "answerPositions": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "durationMs": 45.16,
+      "averageMs": 0.0452
+    }
+  },
+  "invalidCandidates": {},
+  "sets": {
+    "rotation": {
+      "sets": 100,
+      "questions": 800,
+      "durationMs": 19.28
+    },
+    "count": {
+      "sets": 100,
+      "questions": 800,
+      "durationMs": 14.1
+    },
+    "mixed": {
+      "sets": 100,
+      "questions": 800,
+      "durationMs": 13.96
+    }
+  },
+  "storage": {
+    "key": "hirameki-zukei-lab:generated:v1",
+    "schema": 1,
+    "maxSets": 6,
+    "serializedBytes": 96187,
+    "formalKeyUntouched": true,
+    "staleWriterRejected": true,
+    "corruptRecovery": true
+  }
+}
