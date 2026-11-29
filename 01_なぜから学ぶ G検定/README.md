@@ -1,5 +1,7 @@
 # WHY LEARN G / なぜから学ぶ G検定
 
+v1.0.2の工場編修正：[実装・原因調査報告](docs/FACTORY_PIXEL_ART_REPORT_v1.0.2.md)／[8場面の実画面比較](docs/FACTORY_EIGHT_SCENES_chromium_v1.0.2.html)。指定された公開URLはv1.0.0の配信だったため、ローカル版との違いも確認しました。v1.0.2もcommit・push・公開は行っていません。
+
 v1.0.1では工場の搬送・経路・出荷・試運転の挿絵を統一しました。[見た目統一の報告](docs/VISUAL_CONSISTENCY_REPORT_v1.0.1.md)／[全画像の棚卸し](docs/VISUAL_ASSET_INVENTORY_v1.0.1.md)／[画風の基準](docs/VISUAL_STYLE_GUIDE_v1.0.1.md)。学習フローと保存形式は維持しています。
 
 v1.0.0 — v0.4.0の第0章〜第9話、6ユニット28枚の補完カード、任意演習を維持し、保存・復元と読み込み失敗時の品質を改善しました。知識マップ・第0章・各話からカードを開き、元の状態へ戻れます。閲覧記録・回答履歴・復習候補は既存のIndexedDBスナップショットとバックアップに保存します。G検定全範囲の完全網羅や合格保証ではありません。
