@@ -1,0 +1,34 @@
+{
+  "url": "https://iwasaki00.github.io/study-content/01_なぜから学ぶ%20G検定/app/",
+  "checkedAt": "2026-11-30",
+  "serviceWorkers": "blocked to inspect current public origin",
+  "scenes": [
+    {
+      "mode": "records",
+      "url": "https://iwasaki00.github.io/study-content/01_%E3%81%AA%E3%81%9C%E3%81%8B%E3%82%89%E5%AD%A6%E3%81%B6%20G%E6%A4%9C%E5%AE%9A/app/",
+      "tag": "svg",
+      "pngs": 0,
+      "circles": 3,
+      "paths": 24,
+      "text": "同じ工場の出荷口。仕分けた箱が途中で待ち、搬送記録が残っている 検査員同じ出荷口まだ届かない…QA搬送記録：待ち時間・停止回数遅れた理由の記入はない"
+    },
+    {
+      "mode": "routes",
+      "url": "https://iwasaki00.github.io/study-content/01_%E3%81%AA%E3%81%9C%E3%81%8B%E3%82%89%E5%AD%A6%E3%81%B6%20G%E6%A4%9C%E5%AE%9A/app/",
+      "tag": "svg",
+      "pngs": 0,
+      "circles": 4,
+      "paths": 20,
+      "text": "同じ出荷口への2経路。近道Aは段差で停止し、遠回りBは段差を避ける 検査員段差A：近道（段差あり）B：揺れを避ける遠回り仕分け台出荷口Q"
+    },
+    {
+      "mode": "ending",
+      "url": "https://iwasaki00.github.io/study-content/01_%E3%81%AA%E3%81%9C%E3%81%8B%E3%82%89%E5%AD%A6%E3%81%B6%20G%E6%A4%9C%E5%AE%9A/app/",
+      "tag": "svg",
+      "pngs": 0,
+      "circles": 6,
+      "paths": 30,
+      "text": "集荷16時。検査を終えた箱をトラックに積み込み、検査員が見届ける 検査員集荷 16:00集荷トラックQAW検査を終えた箱を、出荷へ。"
+    }
+  ]
+}

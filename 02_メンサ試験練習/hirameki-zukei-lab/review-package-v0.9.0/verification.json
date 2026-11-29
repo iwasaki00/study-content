@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "checks": 8960,
+  "checks": 8989,
   "questions": 26,
   "fixed": 16,
   "typeC": 10,
@@ -23,37 +23,37 @@
       "file": "explanations/01-Q08-step-01.png",
       "width": 1120,
       "height": 902,
-      "sha256": "899d7b7d44ccaed54b095d587ea3aaa47f64312f0aed590b9294fc560eb7002b"
+      "sha256": "f4b1246a70aadb927c41cb447b130a94f62ecbce3dffac432a1ab33ad20f7372"
     },
     {
       "file": "explanations/01-Q08-step-02.png",
       "width": 1120,
       "height": 902,
-      "sha256": "c37dacd4828890acf2b76db238df02e4d5aa274bddb9adf0be5e1fc452ad9035"
+      "sha256": "57b3e3d3f0d4b2f153f77777456e3cd7d9c0a6af833909fa520b66593f4e85c5"
     },
     {
       "file": "explanations/01-Q08-step-03.png",
       "width": 1120,
       "height": 1198,
-      "sha256": "99f79735790091855170016461f4363cdca42e841f4a273c0329c4b4c7c428b9"
+      "sha256": "2b4b5eb53705fd2e07204474286b0bacedd476ec92f07063c6663471afe27518"
     },
     {
       "file": "questions/02-Q14.png",
       "width": 1120,
       "height": 1152,
-      "sha256": "6d92f2426265ad072ca353e69236ecab3fff4201627e9727e7bb62a6bfbd918c"
+      "sha256": "58f3786f8a0e9056d609004e92468cadea1a0df751604a53329232b988a1beaa"
     },
     {
       "file": "explanations/02-Q14-step-01.png",
       "width": 1120,
-      "height": 888,
-      "sha256": "ea135373e446daf50163211e05c8bbf24981e2860a2a941a8d20fe4044e1a935"
+      "height": 904,
+      "sha256": "94470d5b426b1ed3826be2bff48625ff72a8e2e83a95139e2cd0be233927251f"
     },
     {
       "file": "explanations/02-Q14-step-02.png",
       "width": 1120,
-      "height": 1136,
-      "sha256": "6f7568022e20ad55bea546c9318d156dcb8eec725c79111231b102f480b16254"
+      "height": 1152,
+      "sha256": "b667e2785a10944a968814e3462091bc838c30d6eeeb73cd88300974829f7921"
     },
     {
       "file": "questions/03-Q28.png",
@@ -65,37 +65,37 @@
       "file": "explanations/03-Q28-step-01.png",
       "width": 1120,
       "height": 902,
-      "sha256": "3b7e83beed633bd118c05d240341144955a7c1f3c69791f601040232da9e9e4e"
+      "sha256": "efbf61bc703a8183c0a5ab71a3e6d9bd472362b80e3644e032dd54c80e418789"
     },
     {
       "file": "explanations/03-Q28-step-02.png",
       "width": 1120,
       "height": 902,
-      "sha256": "7b4561226e124839187c1bf2083252a43face2da713bfa8be51e1e5c6e7c27a6"
+      "sha256": "705288e9b72d19fb34c0ec0b3b705c9993f462bd34793c3ee6382c7f227b40ce"
     },
     {
       "file": "explanations/03-Q28-step-03.png",
       "width": 1120,
       "height": 1150,
-      "sha256": "228114381b697c70700e29b83dcb03c4b9d44eb07c6326db7a8284a5dfdd9fe6"
+      "sha256": "37bb79b25fd1e184b1cade61651de03748d9e82cbe7fdd01dacb4f9bc4ebe620"
     },
     {
       "file": "questions/04-Q30.png",
       "width": 1120,
       "height": 1310,
-      "sha256": "7c813a91f0bd421f651b4062a2546864d1bbe6ad3eaaa2e14089202d7fe5162a"
+      "sha256": "24005f23c34b2e6d24b067a3cfdbddb16069c04f0db7a5385fe433cf8d64ff9d"
     },
     {
       "file": "explanations/04-Q30-step-01.png",
       "width": 1120,
-      "height": 888,
-      "sha256": "39f1ea599f6f88bef3387718d7562b0cafd0af86245ce3730734b9c378037851"
+      "height": 904,
+      "sha256": "227a88a530ac3502ae902c858688cfc234bb408d85ebf0d77aceb264f7285431"
     },
     {
       "file": "explanations/04-Q30-step-02.png",
       "width": 1120,
-      "height": 1136,
-      "sha256": "2bf76e1fe0aad8ca4e4492efffcc3304cd4b8dca53b540ed501cef527d338ed4"
+      "height": 1152,
+      "sha256": "6ee74417fc2923ed37444c005763eb73664af55461e552881bffe6a9eae0b9af"
     },
     {
       "file": "questions/05-Q31.png",
@@ -106,14 +106,14 @@
     {
       "file": "explanations/05-Q31-step-01.png",
       "width": 1120,
-      "height": 888,
-      "sha256": "ebc52986a459b2829c3fe8f48cbead515d48731c2d3f549fdf00e95114f5c265"
+      "height": 904,
+      "sha256": "3f7dbdad9d6546f8267c51ea14aff26e8a93e2bce367efa07bac7dc0369e225c"
     },
     {
       "file": "explanations/05-Q31-step-02.png",
       "width": 1120,
-      "height": 1136,
-      "sha256": "5bbf3f91c47e86d6e4e15de6b34feedec96bcbc95cac5e99d090dc268bbf248d"
+      "height": 1152,
+      "sha256": "78bc38d24c19f46ff044bb9440fe4d9dbd71c8ec58e0a84c18e88b4665009069"
     },
     {
       "file": "questions/06-Q32.png",
@@ -124,14 +124,14 @@
     {
       "file": "explanations/06-Q32-step-01.png",
       "width": 1120,
-      "height": 888,
-      "sha256": "5c99ff90e2dcbe3143fd1be15e0ade06c46bb6b14e7d22997f398830c6debad0"
+      "height": 904,
+      "sha256": "1d4881f0287e0fcb210d8019dcb1408e5995a355a8b7fdb3e9ffcbe64bc61952"
     },
     {
       "file": "explanations/06-Q32-step-02.png",
       "width": 1120,
-      "height": 1136,
-      "sha256": "80a5c8670eab75109972f6ccdf2f4b81fe005657753258ed552184c1f4f481da"
+      "height": 1152,
+      "sha256": "dcd98647cb78621def5b92af99fadb29e6ee64adcb09bff58e93c74198716b40"
     },
     {
       "file": "questions/07-Q41.png",
@@ -143,19 +143,19 @@
       "file": "explanations/07-Q41-step-01.png",
       "width": 1120,
       "height": 902,
-      "sha256": "d195b1c0b86ff8cc119fc857c53ed8a85bb7b721e57981849e0e440fe4990444"
+      "sha256": "dd4852f9bbd60d25275c4f815584d09e312ff84bf17a6aba7b1fa74855b11a00"
     },
     {
       "file": "explanations/07-Q41-step-02.png",
       "width": 1120,
       "height": 902,
-      "sha256": "10ca794d641a77bf2879cfddff7e153b1c82f073a3e212b4a4e931eb014c9c94"
+      "sha256": "8206cb7fca3ee41df735458dd59b27425c695b974cdebade71c715ae3ad3ea16"
     },
     {
       "file": "explanations/07-Q41-step-03.png",
       "width": 1120,
       "height": 1150,
-      "sha256": "a92f0b5ac19559261a6e7d65fe2eaf65b8852fd72c1838243e11abc019800415"
+      "sha256": "7fc463f30e124670ee5e1aa73295f00173359c05ddd9ae503fbe9e84f7b5e1db"
     },
     {
       "file": "questions/08-Q42.png",
@@ -167,19 +167,19 @@
       "file": "explanations/08-Q42-step-01.png",
       "width": 1120,
       "height": 902,
-      "sha256": "7b3215f625d4a9f2f9beae9aa005084f0634af1bfaed98c15fe9474738acc321"
+      "sha256": "b9a15432ddb7236bf50783e09843401685a0e35348ac518e965985adff7e984a"
     },
     {
       "file": "explanations/08-Q42-step-02.png",
       "width": 1120,
       "height": 902,
-      "sha256": "3406fe3292803227b7303c0d1a52201565683fe5e9523a910a3d8f2baa8ed472"
+      "sha256": "57b50c487d4c59a88323ff009e06c6db9aa22a04dd5f26d4288ec4b6adc6c878"
     },
     {
       "file": "explanations/08-Q42-step-03.png",
       "width": 1120,
       "height": 1150,
-      "sha256": "4862f2f1bb7f70818584a6daaeece16660093632f4f47e43139cca83f55ea155"
+      "sha256": "e96b090b3a0da5e373eb83bed9b8d8bcacb6effbb734b417a7a12a52b092cf23"
     },
     {
       "file": "questions/09-Q43.png",
@@ -190,14 +190,14 @@
     {
       "file": "explanations/09-Q43-step-01.png",
       "width": 1120,
-      "height": 888,
-      "sha256": "5985e3c3156e5b20a4369583d44a487071ff9838be6d362f7920eca998cbcc7e"
+      "height": 904,
+      "sha256": "19bac5110575014e69405ee148c88efc6fd458c4120cbde030ec277beb88efa0"
     },
     {
       "file": "explanations/09-Q43-step-02.png",
       "width": 1120,
-      "height": 1136,
-      "sha256": "bbc018deec8e1153a9743a36c15a5412db3b652ab4e338c4593e44c4e58da613"
+      "height": 1152,
+      "sha256": "69afa9c4a5eae8e4f815af9a9b4fc2994db48509f8796a60611ce44b177bfb70"
     },
     {
       "file": "questions/10-Q46.png",
@@ -220,50 +220,50 @@
     {
       "file": "explanations/10-Q46-step-03.png",
       "width": 1120,
-      "height": 1136,
-      "sha256": "af93484798ab7ac5bcd0abf5e85bc2294607decc113a8b63bfde00b32ab6b2e8"
+      "height": 1152,
+      "sha256": "045c0af85436239f60cee9943ac5208de500bd1ffe492199d44e433dbfaccf21"
     },
     {
       "file": "questions/11-Q47.png",
       "width": 1120,
       "height": 1314,
-      "sha256": "cf53460a308872ada024fbbc7015527003abbc1a994c2e7f2ffad169544fbcbd"
+      "sha256": "ce05195669a99c73e59ce39e75eeff57273831defe154d3c3c9c270e1f66bab5"
     },
     {
       "file": "explanations/11-Q47-step-01.png",
       "width": 1120,
       "height": 852,
-      "sha256": "cfdc2202ce60db0a200981d1ea520033b13e2488e9a961ba8db0818b49ad2715"
+      "sha256": "44568ae6278bc65481acbc70db377cbf55c70c0c66428ba69c973da015091d1d"
     },
     {
       "file": "explanations/11-Q47-step-02.png",
       "width": 1120,
       "height": 852,
-      "sha256": "2d4d5a93c6c8b3b3e6cf75b4a6371adac6717a56350070214aa21548e7a27ae7"
+      "sha256": "c4e9dd9e7ff43b9ac8cc80eef9edbad71ad09bdd935caedfc1551881fa6337ec"
     },
     {
       "file": "explanations/11-Q47-step-03.png",
       "width": 1120,
-      "height": 1136,
-      "sha256": "cc4701d66c2f4efe349dfeacf0e2b2e981af87fa6f645e147df1a8261e29f16a"
+      "height": 1152,
+      "sha256": "b384f61bbba4eb76f9477d81189becf8714cc68eb5b47e37dadf32534a85686f"
     },
     {
       "file": "questions/12-Q50.png",
       "width": 1120,
       "height": 1152,
-      "sha256": "3da0033c460c92954410d9bbbff1eea4a41168d65c65cd02c8ad4394ae2cccbb"
+      "sha256": "43feb4333c424cf0215bb46ec511c1c11cdb0cddea3e9eaa479618349b49f8cf"
     },
     {
       "file": "explanations/12-Q50-step-01.png",
       "width": 1120,
       "height": 852,
-      "sha256": "5a1f42b92fe0b815301200635b106469e569dc872943beb1d9e10bad379a1141"
+      "sha256": "cf3f16a4aa9b523336797d863c53e7e1052a22b9e8ecb6ffe6809e3ce472f68f"
     },
     {
       "file": "explanations/12-Q50-step-02.png",
       "width": 1120,
-      "height": 1136,
-      "sha256": "ec28752d80cf6ffaebc3cd95a20c0d4687423cf752e959fb0f34370aadc2ba93"
+      "height": 1152,
+      "sha256": "1b384bb7166f0d93ed63a0fe988ea282c93c3cce34affd5845a71c69a057fb37"
     },
     {
       "file": "questions/13-Q57.png",
@@ -274,32 +274,32 @@
     {
       "file": "explanations/13-Q57-step-01.png",
       "width": 1120,
-      "height": 942,
-      "sha256": "a203d073c02859827633d17f10aaea776064b058be47fbb160be775f3c501776"
+      "height": 958,
+      "sha256": "398369bdca6b91bb7f7c2b409442af766e0486c730bceaff96d6698285a587ca"
     },
     {
       "file": "explanations/13-Q57-step-02.png",
       "width": 1120,
-      "height": 906,
-      "sha256": "095bc62ea67083465b728c9c9327e2e5d6d111d64920209d7f6b71f10a9272b9"
+      "height": 922,
+      "sha256": "fc90996c714acaaaee4f02b510698766d9727a0401d01ab4c47b6eee9d9e6050"
     },
     {
       "file": "explanations/13-Q57-step-03.png",
       "width": 1120,
-      "height": 990,
-      "sha256": "b78e02facca878b47fd0f1470d3cdcc03bd36f2e8dee36a6c0aa7d6bfaf038ad"
+      "height": 1006,
+      "sha256": "1b3f53f1b90c3adf196eb26ed3e8fccc2c9f48e60b0c3d4c9422b37b5c9af10e"
     },
     {
       "file": "explanations/13-Q57-step-04.png",
       "width": 1120,
-      "height": 906,
-      "sha256": "7b944612506d816ee208b8b019b36d2e0bb195699260ed19192aa1c4b2b9cb80"
+      "height": 922,
+      "sha256": "17bbe98e626076ee17af32cfbd88520a2199e9e56ba284cc17761d4d1fcc981c"
     },
     {
       "file": "explanations/13-Q57-step-05.png",
       "width": 1120,
-      "height": 1186,
-      "sha256": "e68621035ad452f37f3712816bdce5645f9a6e7c0383627233716d804f97416a"
+      "height": 1202,
+      "sha256": "9b01a32ec35ab717e33d0b03eadea406e28b97e543e5c1a837bb11fae0b7ec3c"
     },
     {
       "file": "questions/14-Q58.png",
@@ -310,32 +310,32 @@
     {
       "file": "explanations/14-Q58-step-01.png",
       "width": 1120,
-      "height": 906,
-      "sha256": "b5f1bdf870fbb42fae2c124d26eef0bdef0f7429f9f7fbf105834f58ad363bb6"
+      "height": 922,
+      "sha256": "567fbfb8a4cba1540511a43f736bc1fbdda9cd10bf854780aee15d6865a00539"
     },
     {
       "file": "explanations/14-Q58-step-02.png",
       "width": 1120,
-      "height": 942,
-      "sha256": "845192a454aeb72dddd10268a82de07f1e22824b23d9d16b88edace3e1832d88"
+      "height": 958,
+      "sha256": "b400074563099b48f5a054def1df62fd0d360d28891342d3b30dad5c4a30cea0"
     },
     {
       "file": "explanations/14-Q58-step-03.png",
       "width": 1120,
-      "height": 906,
-      "sha256": "16b56fdd3da2216acf9b90c7f0f7932e237f6a7234aa47737e3da077e7d52ec3"
+      "height": 922,
+      "sha256": "ff033512109549633f4c1275a316fae0cfb6081c545019369b1d25aebe8719cf"
     },
     {
       "file": "explanations/14-Q58-step-04.png",
       "width": 1120,
-      "height": 942,
-      "sha256": "1d51f2767459c44727b9990878e81287c47c8a5418550af1b0840bdd86333be8"
+      "height": 958,
+      "sha256": "b15f7e298aa759681f73a36620536ff47744760fd3faf351f95981172cb484ff"
     },
     {
       "file": "explanations/14-Q58-step-05.png",
       "width": 1120,
-      "height": 1186,
-      "sha256": "79af8e4d33029888989e905b2f29afaee1516215883363f0c896915a11763cc8"
+      "height": 1202,
+      "sha256": "b98b322bda6b1b7d610cbb15fee179a8b9d9c7636f96535124e6415d5341ff67"
     },
     {
       "file": "questions/15-Q62.png",
@@ -346,32 +346,32 @@
     {
       "file": "explanations/15-Q62-step-01.png",
       "width": 1120,
-      "height": 906,
-      "sha256": "ee6a05873b94d81beedef2504676f00c5784d29a5f35c7ebfa9913015ee9b0d9"
+      "height": 922,
+      "sha256": "6cc0c0f2334ab7bad8f7f5626664a5a9f00539ad5b8f0c7267e7d0080558e2f7"
     },
     {
       "file": "explanations/15-Q62-step-02.png",
       "width": 1120,
-      "height": 942,
-      "sha256": "992988a1eaf5473d8b6dbf0c7687355b182e0ae7e805fc3c2417244144351f98"
+      "height": 958,
+      "sha256": "450f9af1a1c47e9785ca6a8461230587c5a846426a68dbe3bf0e2b88987284eb"
     },
     {
       "file": "explanations/15-Q62-step-03.png",
       "width": 1120,
-      "height": 906,
-      "sha256": "cbed5fa05608d40f697188580dc53e8eba9435a7a2d4516b58e6c3525e27a3dd"
+      "height": 922,
+      "sha256": "21ea9fddfdb82aeef861650e4a17134976279d1560054d8fc1c4385d093755e0"
     },
     {
       "file": "explanations/15-Q62-step-04.png",
       "width": 1120,
-      "height": 990,
-      "sha256": "43222facb13ce0e51b6f8022022e1ea8d61e797abcbebcd9514f4411e349e3f6"
+      "height": 1006,
+      "sha256": "fe38e1979beb62a519707e16fd84d4da73b6cb556d2743c5b7ee63f434351336"
     },
     {
       "file": "explanations/15-Q62-step-05.png",
       "width": 1120,
-      "height": 1186,
-      "sha256": "a358cbe532898c70c88549a224bb1110c6a963e4362504b011f5c6c38c719cc2"
+      "height": 1202,
+      "sha256": "f285d3dfbda6729b9e74fb50eb3daa2ad73fbaad7ba50c7c88a22d4a723b3f1e"
     },
     {
       "file": "questions/16-Q64.png",
@@ -382,44 +382,44 @@
     {
       "file": "explanations/16-Q64-step-01.png",
       "width": 1120,
-      "height": 906,
-      "sha256": "03055bbc9fdb604e9256dc21478590353debfe6b0287b2a03c01ed448f62e3a8"
+      "height": 922,
+      "sha256": "d2c167cc54b7e2f31a36ebc2ab84909c00fd10cdc514f27766dbf566d71c0d1d"
     },
     {
       "file": "explanations/16-Q64-step-02.png",
       "width": 1120,
-      "height": 942,
-      "sha256": "bb27e7e5f192159eede457f18f3f1d26bb0c5012e67ad0a2c8ff656a028bdd59"
+      "height": 958,
+      "sha256": "2868b6e4df28a49396b514a3e42bec542b45d296bc99fd4e4516a3f193882029"
     },
     {
       "file": "explanations/16-Q64-step-03.png",
       "width": 1120,
-      "height": 942,
-      "sha256": "89b22a17cdcbe484bb5521f10d47056aa584824320cff64403c10e9671df65bb"
+      "height": 958,
+      "sha256": "da0f2a43b92670c9f6f271b1768e58fb4cc1e75efa8a7654da2cb56507d78a60"
     },
     {
       "file": "explanations/16-Q64-step-04.png",
       "width": 1120,
-      "height": 906,
-      "sha256": "ab2c1a067e0c07d3ffa6584fbd7477ee7487899ae46552dee964676878453783"
+      "height": 922,
+      "sha256": "ef6c013a2df5789b989056cec9ab90d82e036e11adc1b6ce18dbad7a168e16c0"
     },
     {
       "file": "explanations/16-Q64-step-05.png",
       "width": 1120,
-      "height": 942,
-      "sha256": "d82c3d73d7dfa2ae7667cf3e7d83808fa1ca3ab0639a82678974eb13ca492ca8"
+      "height": 958,
+      "sha256": "9d006c3e9ee998abd264cfaeaf9fcc55c79f4a05b8d5895b44ef11b28d2ab7b5"
     },
     {
       "file": "explanations/16-Q64-step-06.png",
       "width": 1120,
-      "height": 990,
-      "sha256": "20ff296da0019fbb82c280031a75d28c5d00440e839c298845bf69280ed583bd"
+      "height": 1006,
+      "sha256": "9a310c3ec7424be5f347cbe5797319762ff79717b8edf6f52bf1497ec7d92a2d"
     },
     {
       "file": "explanations/16-Q64-step-07.png",
       "width": 1120,
-      "height": 1186,
-      "sha256": "a80bd1f1f727054a1ae7786eeef218401ef5acc3f49ecfaea14749080a0ca93f"
+      "height": 1202,
+      "sha256": "502b5e92c93d473a5fb9423d452c1b64b9fe7f93fb6125a6338015426e67e605"
     },
     {
       "file": "questions/17-G-gen-3-C-ku8udp.png",
@@ -905,7 +905,7 @@
       "file": "batches/batch-01-questions.png",
       "width": 2464,
       "height": 3996,
-      "sha256": "a27cea736e575e07e4b986595ded9ac66621a44d5f7e53178256a14517d480d3"
+      "sha256": "30aaf9f06397ecce9e8c61ba961e318f4b1e882f07a128a3fd63cf01f58b6a56"
     },
     {
       "file": "batches/batch-02-questions.png",
@@ -917,7 +917,7 @@
       "file": "batches/batch-03-questions.png",
       "width": 2464,
       "height": 4008,
-      "sha256": "313c5a86e3ef504abaa936e081a12f0a2bb4abc3de1389b31ccd9ec3f9a3ee83"
+      "sha256": "17a1e87eda2e995170772d2ab2192ee57da8d008192ed4a5c6fbb05f0c8eed24"
     },
     {
       "file": "batches/batch-04-questions.png",

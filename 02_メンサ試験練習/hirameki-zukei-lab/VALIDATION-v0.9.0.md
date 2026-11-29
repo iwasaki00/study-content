@@ -1,5 +1,7 @@
 # v0.9.0 RELEASE READINESS 検証記録
 
+追補：[Q14・Q30の表示修正と全64問の解説レイアウト検査](DISPLAY-FIX-v0.9.0.md)。問題・正解・学習記録は変更していません。
+
 2026-11-30 JST。総合判定 **CONDITIONAL**。新しい問題・生成ルールは追加せず、固定64問、正式生成統合の初期OFF、旧学習・レビュー履歴を維持しました。実際のHuman Review、iPhone実機Safari、VoiceOver操作、公開承認は行っていません。
 
 ## 判定を分離

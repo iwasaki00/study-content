@@ -1,0 +1,40 @@
+{
+  "url": "https://iwasaki00.github.io/study-content/01_なぜから学ぶ%20G検定/app/",
+  "checkedAt": "2026-11-30",
+  "status": 200,
+  "scripts": [
+    {
+      "url": "https://iwasaki00.github.io/study-content/01_%E3%81%AA%E3%81%9C%E3%81%8B%E3%82%89%E5%AD%A6%E3%81%B6%20G%E6%A4%9C%E5%AE%9A/app/assets/index-B4p3uco0.js",
+      "status": 200,
+      "version": [
+        "v1.0.0"
+      ],
+      "newImages": [
+        {
+          "name": "transport-records",
+          "present": false
+        },
+        {
+          "name": "transport-routes",
+          "present": false
+        },
+        {
+          "name": "shipping-complete",
+          "present": false
+        }
+      ],
+      "oldVector": true
+    }
+  ],
+  "sw": {
+    "status": 200,
+    "cache": "why-g-fbd14b43e04f",
+    "pngs": [
+      "./illustrations/l003/box-sprite.png",
+      "./illustrations/l003/boxes-arriving.png",
+      "./illustrations/l003/packaging-stopped.png",
+      "./illustrations/l003/sorting-background.png",
+      "./illustrations/l003/usual-shipping.png"
+    ]
+  }
+}
