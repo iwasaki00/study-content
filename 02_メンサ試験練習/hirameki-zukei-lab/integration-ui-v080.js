@@ -1,12 +1,11 @@
 window.LabIntegrationUI=(()=>{
   function renderDemo(q,step){
     const {svg}=window.LabShapes,p=q.parameters,group=p.group,answer=q.choices.find(c=>c.id===q.correctChoiceId).shape;
+    if(group==='compound-c')return window.LabCompoundCExplanations.renderStep(q,step);
     const pair=(a,b,caption,focus='')=>`<div class="generator-demo integration-demo focus-${focus}">${svg(a)}<span>${caption}</span>${svg(b)}</div>`;
-    if(['overlay','compound-c'].includes(group)){
+    if(group==='overlay'){
       if(step===0)return `<div class="generator-demo integration-demo">${svg(q.board[0])}<span>左の図形に注目</span></div>`;
-      const rotate=s=>({...s,cells:window.LabGenerator.transforms.rotateCells(s.cells,p.rotation)});
-      if(group==='compound-c'&&step===1)return pair(q.board[0],rotate(q.board[0]),`${Math.abs(p.rotation)}°${p.rotation<0?'反時計回り':'時計回り'}`);
-      const offset=group==='compound-c'?(step>=4?6:step===3?3:0):(step>=3?6:step===2?3:0),left=group==='compound-c'?rotate(q.board[offset]):q.board[offset],result=offset===6?answer:q.board[offset+2];
+      const offset=step>=3?6:step===2?3:0,left=q.board[offset],result=offset===6?answer:q.board[offset+2];
       const op=window.LabShapes.operationLabel(p.operation);
       return `<div class="set-explanation" data-set-operation="${p.operation}"><p class="set-operation-label">${op.symbol} ${op.code}（${op.name}）</p><div class="generator-demo overlay-demo integration-demo">${svg(left)}<span class="set-operator" aria-label="${op.code}、${op.name}">${op.symbol}</span>${svg(q.board[offset+1])}<span>＝</span>${svg(result)}</div></div>`;
     }

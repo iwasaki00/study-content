@@ -1,7 +1,7 @@
 {
   "version": "0.9.0",
   "packageVersion": 1,
-  "createdDateJST": "2026-11-30",
+  "createdDateJST": "2026-12-03",
   "renderer": "Chromium; actual QUALITY-REVIEW-v0.7.2.html DOM, LabShapes/LabExplanations/LabIntegrationUI; DPR 2; reduced-motion",
   "humanReviewPerformed": false,
   "storageWritesBlocked": true,
@@ -21,9 +21,10 @@
     "review-catalog-v072.js": "10baaeb101dd75e2bacadeb9cdef7da6b54ed2ffb10ab9843db89ca5582af377",
     "review-ui-v072.js": "e2fed14bff304525f2e766445167509d334a762cfbb3012dd12a935d3956129d",
     "shapes.js": "26d73fbd766369b24d080792ba3eab25c85829eb3ed14731cf84d41c3331caf5",
-    "explanations.js": "8f5cb55d8ce974f5fc212727e35a9a3d115ab71de7d9aa2d9aa3b068781ce1c9",
-    "integration-ui-v080.js": "62c1f94356cc7df4c9edafc6a80aebbb2e9bfcf7af8b40b4f1574d419f7a1344",
-    "style.css": "ad7b12abcc41f8a748928232b76854f00a03fc8d58b654189be4babcbe73681f",
+    "explanations.js": "786c12d6f9c76c9bba6a55e1ea17d556de0ca6f3cfc51da310c2ce012226db07",
+    "compound-c-explanations.js": "e12fc2cdc2c90886a079b93f0f62104dca32365a320e635b3af20b44dc01a39b",
+    "integration-ui-v080.js": "86e798c19cc6e3f0065fc427e5d22ca4d48fd447c4b7f10bb6e1d77cab5daf4f",
+    "style.css": "88daaccc4ff42d793856ffdfd0fb44a131e0c7bb19249a00e269fd377566ca78",
     "review-v072.css": "3bad81fac1b412961a6910eee2e974079731fd384703dbdc92375a3ef8cfe4e3",
     "integration-v080.css": "3fce0991e93329e5f404e72a8e7f4c6f348fdbfe63a78cb82be24e6704b4bdb3"
   },
@@ -164,7 +165,8 @@
         "currentDefinitionMatches": true,
         "seedSnapshotReplay": "not-applicable",
         "humanReview": "未確認"
-      }
+      },
+      "comparisonImages": []
     },
     {
       "order": 2,
@@ -263,7 +265,8 @@
         "currentDefinitionMatches": true,
         "seedSnapshotReplay": "not-applicable",
         "humanReview": "未確認"
-      }
+      },
+      "comparisonImages": []
     },
     {
       "order": 3,
@@ -401,7 +404,8 @@
         "currentDefinitionMatches": true,
         "seedSnapshotReplay": "not-applicable",
         "humanReview": "未確認"
-      }
+      },
+      "comparisonImages": []
     },
     {
       "order": 4,
@@ -524,7 +528,8 @@
         "currentDefinitionMatches": true,
         "seedSnapshotReplay": "not-applicable",
         "humanReview": "未確認"
-      }
+      },
+      "comparisonImages": []
     },
     {
       "order": 5,
@@ -627,7 +632,8 @@
         "currentDefinitionMatches": true,
         "seedSnapshotReplay": "not-applicable",
         "humanReview": "未確認"
-      }
+      },
+      "comparisonImages": []
     },
     {
       "order": 6,
@@ -730,7 +736,8 @@
         "currentDefinitionMatches": true,
         "seedSnapshotReplay": "not-applicable",
         "humanReview": "未確認"
-      }
+      },
+      "comparisonImages": []
     },
     {
       "order": 7,
@@ -868,7 +875,8 @@
         "currentDefinitionMatches": true,
         "seedSnapshotReplay": "not-applicable",
         "humanReview": "未確認"
-      }
+      },
+      "comparisonImages": []
     },
     {
       "order": 8,
@@ -1006,7 +1014,8 @@
         "currentDefinitionMatches": true,
         "seedSnapshotReplay": "not-applicable",
         "humanReview": "未確認"
-      }
+      },
+      "comparisonImages": []
     },
     {
       "order": 9,
@@ -1139,7 +1148,8 @@
         "currentDefinitionMatches": true,
         "seedSnapshotReplay": "not-applicable",
         "humanReview": "未確認"
-      }
+      },
+      "comparisonImages": []
     },
     {
       "order": 10,
@@ -1277,7 +1287,8 @@
         "currentDefinitionMatches": true,
         "seedSnapshotReplay": "not-applicable",
         "humanReview": "未確認"
-      }
+      },
+      "comparisonImages": []
     },
     {
       "order": 11,
@@ -1411,7 +1422,8 @@
         "currentDefinitionMatches": true,
         "seedSnapshotReplay": "not-applicable",
         "humanReview": "未確認"
-      }
+      },
+      "comparisonImages": []
     },
     {
       "order": 12,
@@ -1510,7 +1522,8 @@
         "currentDefinitionMatches": true,
         "seedSnapshotReplay": "not-applicable",
         "humanReview": "未確認"
-      }
+      },
+      "comparisonImages": []
     },
     {
       "order": 13,
@@ -1693,7 +1706,8 @@
         "currentDefinitionMatches": true,
         "seedSnapshotReplay": "not-applicable",
         "humanReview": "未確認"
-      }
+      },
+      "comparisonImages": []
     },
     {
       "order": 14,
@@ -1877,7 +1891,8 @@
         "currentDefinitionMatches": true,
         "seedSnapshotReplay": "not-applicable",
         "humanReview": "未確認"
-      }
+      },
+      "comparisonImages": []
     },
     {
       "order": 15,
@@ -2059,7 +2074,8 @@
         "currentDefinitionMatches": true,
         "seedSnapshotReplay": "not-applicable",
         "humanReview": "未確認"
-      }
+      },
+      "comparisonImages": []
     },
     {
       "order": 16,
@@ -2251,7 +2267,8 @@
         "currentDefinitionMatches": true,
         "seedSnapshotReplay": "not-applicable",
         "humanReview": "未確認"
-      }
+      },
+      "comparisonImages": []
     },
     {
       "order": 17,
@@ -2520,6 +2537,156 @@
         "currentDefinitionMatches": true,
         "seedSnapshotReplay": "PASS",
         "humanReview": "未確認"
+      },
+      "comparisonImages": [
+        {
+          "choiceNumber": 1,
+          "file": "explanations/17-G-gen-3-C-ku8udp-step-06-choice-1.png"
+        },
+        {
+          "choiceNumber": 3,
+          "file": "explanations/17-G-gen-3-C-ku8udp-step-06-choice-3.png"
+        },
+        {
+          "choiceNumber": 4,
+          "file": "explanations/17-G-gen-3-C-ku8udp-step-06-choice-4.png"
+        }
+      ],
+      "comparisonEvidence": {
+        "valid": true,
+        "reason": "3つの生成元レシピと選択肢が一致しました。",
+        "cards": [
+          {
+            "id": "wrong-target",
+            "title": "回転する入力を取り違えている",
+            "text": "∩ AND（共通部分）の選び方は合っています。入力1ではなく入力2を回転し、入力1と重ねています。",
+            "source": [
+              0,
+              2,
+              6,
+              7
+            ],
+            "prepared": [
+              0,
+              2,
+              3,
+              8
+            ],
+            "other": [
+              6,
+              8
+            ],
+            "sourceNumber": 2,
+            "otherNumber": 1,
+            "rotation": 90,
+            "operation": "and",
+            "result": [
+              8
+            ],
+            "choiceId": "a",
+            "choiceNumber": 1,
+            "feedback": "演算対象が逆です。左の図形を先に回転します。",
+            "extra": [
+              8
+            ],
+            "missing": [
+              0,
+              6
+            ],
+            "difference": [
+              0,
+              6,
+              8
+            ],
+            "recipeSource": "gen-3/compoundC/wrong-target"
+          },
+          {
+            "id": "other-operation",
+            "title": "重ね合わせの演算を取り違えている",
+            "text": "入力1の回転は合っています。∩ AND（共通部分）ではなく、∪ OR（和集合）を使っています。",
+            "source": [
+              6,
+              8
+            ],
+            "prepared": [
+              0,
+              6
+            ],
+            "other": [
+              0,
+              2,
+              6,
+              7
+            ],
+            "sourceNumber": 1,
+            "otherNumber": 2,
+            "rotation": 90,
+            "operation": "or",
+            "result": [
+              0,
+              2,
+              6,
+              7
+            ],
+            "choiceId": "c",
+            "choiceNumber": 3,
+            "feedback": "回転は合っていますが、重ね合わせの規則が異なります。",
+            "extra": [
+              2,
+              7
+            ],
+            "missing": [],
+            "difference": [
+              2,
+              7
+            ],
+            "recipeSource": "gen-3/compoundC/other-operation"
+          },
+          {
+            "id": "no-rotation",
+            "title": "回転を省いている",
+            "text": "∩ AND（共通部分）の選び方は合っています。入力1を回転せず、そのまま重ねています。",
+            "source": [
+              6,
+              8
+            ],
+            "prepared": [
+              6,
+              8
+            ],
+            "other": [
+              0,
+              2,
+              6,
+              7
+            ],
+            "sourceNumber": 1,
+            "otherNumber": 2,
+            "rotation": 0,
+            "operation": "and",
+            "result": [
+              6
+            ],
+            "choiceId": "d",
+            "choiceNumber": 4,
+            "feedback": "重ね合わせは合っていますが、先に行う回転が抜けています。",
+            "extra": [],
+            "missing": [
+              0
+            ],
+            "difference": [
+              0
+            ],
+            "recipeSource": "gen-3/compoundC/no-rotation"
+          }
+        ],
+        "unresolved": [],
+        "correct": [
+          0,
+          6
+        ],
+        "correctChoiceId": "b",
+        "correctChoiceNumber": 2
       }
     },
     {
@@ -2816,6 +2983,168 @@
         "currentDefinitionMatches": true,
         "seedSnapshotReplay": "PASS",
         "humanReview": "未確認"
+      },
+      "comparisonImages": [
+        {
+          "choiceNumber": 1,
+          "file": "explanations/18-G-gen-3-C-11g5tzf-step-06-choice-1.png"
+        },
+        {
+          "choiceNumber": 2,
+          "file": "explanations/18-G-gen-3-C-11g5tzf-step-06-choice-2.png"
+        },
+        {
+          "choiceNumber": 4,
+          "file": "explanations/18-G-gen-3-C-11g5tzf-step-06-choice-4.png"
+        }
+      ],
+      "comparisonEvidence": {
+        "valid": true,
+        "reason": "3つの生成元レシピと選択肢が一致しました。",
+        "cards": [
+          {
+            "id": "wrong-target",
+            "title": "回転する入力を取り違えている",
+            "text": "∪ OR（和集合）の選び方は合っています。入力1ではなく入力2を回転し、入力1と重ねています。",
+            "source": [
+              4,
+              5,
+              7
+            ],
+            "prepared": [
+              1,
+              4,
+              5
+            ],
+            "other": [
+              3,
+              8
+            ],
+            "sourceNumber": 2,
+            "otherNumber": 1,
+            "rotation": -90,
+            "operation": "or",
+            "result": [
+              1,
+              3,
+              4,
+              5,
+              8
+            ],
+            "choiceId": "a",
+            "choiceNumber": 1,
+            "feedback": "演算対象が逆です。左の図形を先に回転します。",
+            "extra": [
+              1,
+              3,
+              8
+            ],
+            "missing": [
+              2,
+              7
+            ],
+            "difference": [
+              1,
+              2,
+              3,
+              7,
+              8
+            ],
+            "recipeSource": "gen-3/compoundC/wrong-target"
+          },
+          {
+            "id": "other-operation",
+            "title": "重ね合わせの演算を取り違えている",
+            "text": "入力1の回転は合っています。∪ OR（和集合）ではなく、⊕ XOR（片方だけ）を使っています。",
+            "source": [
+              3,
+              8
+            ],
+            "prepared": [
+              2,
+              7
+            ],
+            "other": [
+              4,
+              5,
+              7
+            ],
+            "sourceNumber": 1,
+            "otherNumber": 2,
+            "rotation": -90,
+            "operation": "xor",
+            "result": [
+              2,
+              4,
+              5
+            ],
+            "choiceId": "b",
+            "choiceNumber": 2,
+            "feedback": "回転は合っていますが、重ね合わせの規則が異なります。",
+            "extra": [],
+            "missing": [
+              7
+            ],
+            "difference": [
+              7
+            ],
+            "recipeSource": "gen-3/compoundC/other-operation"
+          },
+          {
+            "id": "no-rotation",
+            "title": "回転を省いている",
+            "text": "∪ OR（和集合）の選び方は合っています。入力1を回転せず、そのまま重ねています。",
+            "source": [
+              3,
+              8
+            ],
+            "prepared": [
+              3,
+              8
+            ],
+            "other": [
+              4,
+              5,
+              7
+            ],
+            "sourceNumber": 1,
+            "otherNumber": 2,
+            "rotation": 0,
+            "operation": "or",
+            "result": [
+              3,
+              4,
+              5,
+              7,
+              8
+            ],
+            "choiceId": "d",
+            "choiceNumber": 4,
+            "feedback": "重ね合わせは合っていますが、先に行う回転が抜けています。",
+            "extra": [
+              3,
+              8
+            ],
+            "missing": [
+              2
+            ],
+            "difference": [
+              2,
+              3,
+              8
+            ],
+            "recipeSource": "gen-3/compoundC/no-rotation"
+          }
+        ],
+        "unresolved": [],
+        "correct": [
+          2,
+          4,
+          5,
+          7
+        ],
+        "correctChoiceId": "c",
+        "correctChoiceNumber": 3
       }
     },
     {
@@ -3118,6 +3447,190 @@
         "currentDefinitionMatches": true,
         "seedSnapshotReplay": "PASS",
         "humanReview": "未確認"
+      },
+      "comparisonImages": [
+        {
+          "choiceNumber": 1,
+          "file": "explanations/19-G-gen-3-C-14d9xgf-step-06-choice-1.png"
+        },
+        {
+          "choiceNumber": 2,
+          "file": "explanations/19-G-gen-3-C-14d9xgf-step-06-choice-2.png"
+        },
+        {
+          "choiceNumber": 3,
+          "file": "explanations/19-G-gen-3-C-14d9xgf-step-06-choice-3.png"
+        }
+      ],
+      "comparisonEvidence": {
+        "valid": true,
+        "reason": "3つの生成元レシピと選択肢が一致しました。",
+        "cards": [
+          {
+            "id": "no-rotation",
+            "title": "回転を省いている",
+            "text": "⊕ XOR（片方だけ）の選び方は合っています。入力1を回転せず、そのまま重ねています。",
+            "source": [
+              3,
+              4,
+              6,
+              7
+            ],
+            "prepared": [
+              3,
+              4,
+              6,
+              7
+            ],
+            "other": [
+              0,
+              5,
+              6,
+              8
+            ],
+            "sourceNumber": 1,
+            "otherNumber": 2,
+            "rotation": 0,
+            "operation": "xor",
+            "result": [
+              0,
+              3,
+              4,
+              5,
+              7,
+              8
+            ],
+            "choiceId": "a",
+            "choiceNumber": 1,
+            "feedback": "重ね合わせは合っていますが、先に行う回転が抜けています。",
+            "extra": [
+              3,
+              5,
+              7
+            ],
+            "missing": [
+              1,
+              2,
+              6
+            ],
+            "difference": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              7
+            ],
+            "recipeSource": "gen-3/compoundC/no-rotation"
+          },
+          {
+            "id": "wrong-target",
+            "title": "回転する入力を取り違えている",
+            "text": "⊕ XOR（片方だけ）の選び方は合っています。入力1ではなく入力2を回転し、入力1と重ねています。",
+            "source": [
+              0,
+              5,
+              6,
+              8
+            ],
+            "prepared": [
+              0,
+              2,
+              3,
+              8
+            ],
+            "other": [
+              3,
+              4,
+              6,
+              7
+            ],
+            "sourceNumber": 2,
+            "otherNumber": 1,
+            "rotation": 180,
+            "operation": "xor",
+            "result": [
+              0,
+              2,
+              4,
+              6,
+              7,
+              8
+            ],
+            "choiceId": "b",
+            "choiceNumber": 2,
+            "feedback": "演算対象が逆です。左の図形を先に回転します。",
+            "extra": [
+              7
+            ],
+            "missing": [
+              1
+            ],
+            "difference": [
+              1,
+              7
+            ],
+            "recipeSource": "gen-3/compoundC/wrong-target"
+          },
+          {
+            "id": "other-operation",
+            "title": "重ね合わせの演算を取り違えている",
+            "text": "入力1の回転は合っています。⊕ XOR（片方だけ）ではなく、∪ OR（和集合）を使っています。",
+            "source": [
+              3,
+              4,
+              6,
+              7
+            ],
+            "prepared": [
+              1,
+              2,
+              4,
+              5
+            ],
+            "other": [
+              0,
+              5,
+              6,
+              8
+            ],
+            "sourceNumber": 1,
+            "otherNumber": 2,
+            "rotation": 180,
+            "operation": "or",
+            "result": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              8
+            ],
+            "choiceId": "c",
+            "choiceNumber": 3,
+            "feedback": "回転は合っていますが、重ね合わせの規則が異なります。",
+            "extra": [
+              5
+            ],
+            "missing": [],
+            "difference": [
+              5
+            ],
+            "recipeSource": "gen-3/compoundC/other-operation"
+          }
+        ],
+        "unresolved": [],
+        "correct": [
+          0,
+          1,
+          2,
+          4,
+          6,
+          8
+        ],
+        "correctChoiceId": "d",
+        "correctChoiceNumber": 4
       }
     },
     {
@@ -3402,6 +3915,162 @@
         "currentDefinitionMatches": true,
         "seedSnapshotReplay": "PASS",
         "humanReview": "未確認"
+      },
+      "comparisonImages": [
+        {
+          "choiceNumber": 1,
+          "file": "explanations/20-G-gen-3-C-1t8h162-step-06-choice-1.png"
+        },
+        {
+          "choiceNumber": 2,
+          "file": "explanations/20-G-gen-3-C-1t8h162-step-06-choice-2.png"
+        },
+        {
+          "choiceNumber": 4,
+          "file": "explanations/20-G-gen-3-C-1t8h162-step-06-choice-4.png"
+        }
+      ],
+      "comparisonEvidence": {
+        "valid": true,
+        "reason": "3つの生成元レシピと選択肢が一致しました。",
+        "cards": [
+          {
+            "id": "wrong-target",
+            "title": "回転する入力を取り違えている",
+            "text": "∪ OR（和集合）の選び方は合っています。入力1ではなく入力2を回転し、入力1と重ねています。",
+            "source": [
+              1,
+              7,
+              8
+            ],
+            "prepared": [
+              0,
+              1,
+              7
+            ],
+            "other": [
+              6,
+              7
+            ],
+            "sourceNumber": 2,
+            "otherNumber": 1,
+            "rotation": 180,
+            "operation": "or",
+            "result": [
+              0,
+              1,
+              6,
+              7
+            ],
+            "choiceId": "a",
+            "choiceNumber": 1,
+            "feedback": "演算対象が逆です。左の図形を先に回転します。",
+            "extra": [
+              0,
+              6
+            ],
+            "missing": [
+              2,
+              8
+            ],
+            "difference": [
+              0,
+              2,
+              6,
+              8
+            ],
+            "recipeSource": "gen-3/compoundC/wrong-target"
+          },
+          {
+            "id": "other-operation",
+            "title": "重ね合わせの演算を取り違えている",
+            "text": "入力1の回転は合っています。∪ OR（和集合）ではなく、⊕ XOR（片方だけ）を使っています。",
+            "source": [
+              6,
+              7
+            ],
+            "prepared": [
+              1,
+              2
+            ],
+            "other": [
+              1,
+              7,
+              8
+            ],
+            "sourceNumber": 1,
+            "otherNumber": 2,
+            "rotation": 180,
+            "operation": "xor",
+            "result": [
+              2,
+              7,
+              8
+            ],
+            "choiceId": "b",
+            "choiceNumber": 2,
+            "feedback": "回転は合っていますが、重ね合わせの規則が異なります。",
+            "extra": [],
+            "missing": [
+              1
+            ],
+            "difference": [
+              1
+            ],
+            "recipeSource": "gen-3/compoundC/other-operation"
+          },
+          {
+            "id": "no-rotation",
+            "title": "回転を省いている",
+            "text": "∪ OR（和集合）の選び方は合っています。入力1を回転せず、そのまま重ねています。",
+            "source": [
+              6,
+              7
+            ],
+            "prepared": [
+              6,
+              7
+            ],
+            "other": [
+              1,
+              7,
+              8
+            ],
+            "sourceNumber": 1,
+            "otherNumber": 2,
+            "rotation": 0,
+            "operation": "or",
+            "result": [
+              1,
+              6,
+              7,
+              8
+            ],
+            "choiceId": "d",
+            "choiceNumber": 4,
+            "feedback": "重ね合わせは合っていますが、先に行う回転が抜けています。",
+            "extra": [
+              6
+            ],
+            "missing": [
+              2
+            ],
+            "difference": [
+              2,
+              6
+            ],
+            "recipeSource": "gen-3/compoundC/no-rotation"
+          }
+        ],
+        "unresolved": [],
+        "correct": [
+          1,
+          2,
+          7,
+          8
+        ],
+        "correctChoiceId": "c",
+        "correctChoiceNumber": 3
       }
     },
     {
@@ -3700,6 +4369,180 @@
         "currentDefinitionMatches": true,
         "seedSnapshotReplay": "PASS",
         "humanReview": "未確認"
+      },
+      "comparisonImages": [
+        {
+          "choiceNumber": 1,
+          "file": "explanations/21-G-gen-3-C-1rp01xy-step-06-choice-1.png"
+        },
+        {
+          "choiceNumber": 3,
+          "file": "explanations/21-G-gen-3-C-1rp01xy-step-06-choice-3.png"
+        },
+        {
+          "choiceNumber": 4,
+          "file": "explanations/21-G-gen-3-C-1rp01xy-step-06-choice-4.png"
+        }
+      ],
+      "comparisonEvidence": {
+        "valid": true,
+        "reason": "3つの生成元レシピと選択肢が一致しました。",
+        "cards": [
+          {
+            "id": "no-rotation",
+            "title": "回転を省いている",
+            "text": "⊕ XOR（片方だけ）の選び方は合っています。入力1を回転せず、そのまま重ねています。",
+            "source": [
+              1,
+              2,
+              5
+            ],
+            "prepared": [
+              1,
+              2,
+              5
+            ],
+            "other": [
+              1,
+              3,
+              4,
+              7
+            ],
+            "sourceNumber": 1,
+            "otherNumber": 2,
+            "rotation": 0,
+            "operation": "xor",
+            "result": [
+              2,
+              3,
+              4,
+              5,
+              7
+            ],
+            "choiceId": "a",
+            "choiceNumber": 1,
+            "feedback": "重ね合わせは合っていますが、先に行う回転が抜けています。",
+            "extra": [
+              2,
+              3,
+              5
+            ],
+            "missing": [
+              0
+            ],
+            "difference": [
+              0,
+              2,
+              3,
+              5
+            ],
+            "recipeSource": "gen-3/compoundC/no-rotation"
+          },
+          {
+            "id": "wrong-target",
+            "title": "回転する入力を取り違えている",
+            "text": "⊕ XOR（片方だけ）の選び方は合っています。入力1ではなく入力2を回転し、入力1と重ねています。",
+            "source": [
+              1,
+              3,
+              4,
+              7
+            ],
+            "prepared": [
+              3,
+              4,
+              5,
+              7
+            ],
+            "other": [
+              1,
+              2,
+              5
+            ],
+            "sourceNumber": 2,
+            "otherNumber": 1,
+            "rotation": -90,
+            "operation": "xor",
+            "result": [
+              1,
+              2,
+              3,
+              4,
+              7
+            ],
+            "choiceId": "c",
+            "choiceNumber": 3,
+            "feedback": "演算対象が逆です。左の図形を先に回転します。",
+            "extra": [
+              1,
+              2,
+              3
+            ],
+            "missing": [
+              0
+            ],
+            "difference": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "recipeSource": "gen-3/compoundC/wrong-target"
+          },
+          {
+            "id": "other-operation",
+            "title": "重ね合わせの演算を取り違えている",
+            "text": "入力1の回転は合っています。⊕ XOR（片方だけ）ではなく、∪ OR（和集合）を使っています。",
+            "source": [
+              1,
+              2,
+              5
+            ],
+            "prepared": [
+              0,
+              1,
+              3
+            ],
+            "other": [
+              1,
+              3,
+              4,
+              7
+            ],
+            "sourceNumber": 1,
+            "otherNumber": 2,
+            "rotation": -90,
+            "operation": "or",
+            "result": [
+              0,
+              1,
+              3,
+              4,
+              7
+            ],
+            "choiceId": "d",
+            "choiceNumber": 4,
+            "feedback": "回転は合っていますが、重ね合わせの規則が異なります。",
+            "extra": [
+              1,
+              3
+            ],
+            "missing": [],
+            "difference": [
+              1,
+              3
+            ],
+            "recipeSource": "gen-3/compoundC/other-operation"
+          }
+        ],
+        "unresolved": [],
+        "correct": [
+          0,
+          4,
+          7
+        ],
+        "correctChoiceId": "b",
+        "correctChoiceNumber": 2
       }
     },
     {
@@ -4000,6 +4843,188 @@
         "currentDefinitionMatches": true,
         "seedSnapshotReplay": "PASS",
         "humanReview": "未確認"
+      },
+      "comparisonImages": [
+        {
+          "choiceNumber": 1,
+          "file": "explanations/22-G-gen-3-C-i5g9ro-step-06-choice-1.png"
+        },
+        {
+          "choiceNumber": 2,
+          "file": "explanations/22-G-gen-3-C-i5g9ro-step-06-choice-2.png"
+        },
+        {
+          "choiceNumber": 3,
+          "file": "explanations/22-G-gen-3-C-i5g9ro-step-06-choice-3.png"
+        }
+      ],
+      "comparisonEvidence": {
+        "valid": true,
+        "reason": "3つの生成元レシピと選択肢が一致しました。",
+        "cards": [
+          {
+            "id": "wrong-target",
+            "title": "回転する入力を取り違えている",
+            "text": "∪ OR（和集合）の選び方は合っています。入力1ではなく入力2を回転し、入力1と重ねています。",
+            "source": [
+              2,
+              3,
+              5
+            ],
+            "prepared": [
+              0,
+              1,
+              7
+            ],
+            "other": [
+              1,
+              3,
+              4,
+              6
+            ],
+            "sourceNumber": 2,
+            "otherNumber": 1,
+            "rotation": -90,
+            "operation": "or",
+            "result": [
+              0,
+              1,
+              3,
+              4,
+              6,
+              7
+            ],
+            "choiceId": "a",
+            "choiceNumber": 1,
+            "feedback": "演算対象が逆です。左の図形を先に回転します。",
+            "extra": [
+              0,
+              1,
+              6
+            ],
+            "missing": [
+              2,
+              5,
+              8
+            ],
+            "difference": [
+              0,
+              1,
+              2,
+              5,
+              6,
+              8
+            ],
+            "recipeSource": "gen-3/compoundC/wrong-target"
+          },
+          {
+            "id": "other-operation",
+            "title": "重ね合わせの演算を取り違えている",
+            "text": "入力1の回転は合っています。∪ OR（和集合）ではなく、⊕ XOR（片方だけ）を使っています。",
+            "source": [
+              1,
+              3,
+              4,
+              6
+            ],
+            "prepared": [
+              3,
+              4,
+              7,
+              8
+            ],
+            "other": [
+              2,
+              3,
+              5
+            ],
+            "sourceNumber": 1,
+            "otherNumber": 2,
+            "rotation": -90,
+            "operation": "xor",
+            "result": [
+              2,
+              4,
+              5,
+              7,
+              8
+            ],
+            "choiceId": "b",
+            "choiceNumber": 2,
+            "feedback": "回転は合っていますが、重ね合わせの規則が異なります。",
+            "extra": [],
+            "missing": [
+              3
+            ],
+            "difference": [
+              3
+            ],
+            "recipeSource": "gen-3/compoundC/other-operation"
+          },
+          {
+            "id": "no-rotation",
+            "title": "回転を省いている",
+            "text": "∪ OR（和集合）の選び方は合っています。入力1を回転せず、そのまま重ねています。",
+            "source": [
+              1,
+              3,
+              4,
+              6
+            ],
+            "prepared": [
+              1,
+              3,
+              4,
+              6
+            ],
+            "other": [
+              2,
+              3,
+              5
+            ],
+            "sourceNumber": 1,
+            "otherNumber": 2,
+            "rotation": 0,
+            "operation": "or",
+            "result": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "choiceId": "c",
+            "choiceNumber": 3,
+            "feedback": "重ね合わせは合っていますが、先に行う回転が抜けています。",
+            "extra": [
+              1,
+              6
+            ],
+            "missing": [
+              7,
+              8
+            ],
+            "difference": [
+              1,
+              6,
+              7,
+              8
+            ],
+            "recipeSource": "gen-3/compoundC/no-rotation"
+          }
+        ],
+        "unresolved": [],
+        "correct": [
+          2,
+          3,
+          4,
+          5,
+          7,
+          8
+        ],
+        "correctChoiceId": "d",
+        "correctChoiceNumber": 4
       }
     },
     {
@@ -4287,6 +5312,176 @@
         "currentDefinitionMatches": true,
         "seedSnapshotReplay": "PASS",
         "humanReview": "未確認"
+      },
+      "comparisonImages": [
+        {
+          "choiceNumber": 1,
+          "file": "explanations/23-G-gen-3-C-1kjkf88-step-06-choice-1.png"
+        },
+        {
+          "choiceNumber": 3,
+          "file": "explanations/23-G-gen-3-C-1kjkf88-step-06-choice-3.png"
+        },
+        {
+          "choiceNumber": 4,
+          "file": "explanations/23-G-gen-3-C-1kjkf88-step-06-choice-4.png"
+        }
+      ],
+      "comparisonEvidence": {
+        "valid": true,
+        "reason": "3つの生成元レシピと選択肢が一致しました。",
+        "cards": [
+          {
+            "id": "no-rotation",
+            "title": "回転を省いている",
+            "text": "⊕ XOR（片方だけ）の選び方は合っています。入力1を回転せず、そのまま重ねています。",
+            "source": [
+              2,
+              4,
+              5
+            ],
+            "prepared": [
+              2,
+              4,
+              5
+            ],
+            "other": [
+              0,
+              4,
+              7,
+              8
+            ],
+            "sourceNumber": 1,
+            "otherNumber": 2,
+            "rotation": 0,
+            "operation": "xor",
+            "result": [
+              0,
+              2,
+              5,
+              7,
+              8
+            ],
+            "choiceId": "a",
+            "choiceNumber": 1,
+            "feedback": "重ね合わせは合っていますが、先に行う回転が抜けています。",
+            "extra": [
+              2,
+              5,
+              7,
+              8
+            ],
+            "missing": [],
+            "difference": [
+              2,
+              5,
+              7,
+              8
+            ],
+            "recipeSource": "gen-3/compoundC/no-rotation"
+          },
+          {
+            "id": "wrong-target",
+            "title": "回転する入力を取り違えている",
+            "text": "⊕ XOR（片方だけ）の選び方は合っています。入力1ではなく入力2を回転し、入力1と重ねています。",
+            "source": [
+              0,
+              4,
+              7,
+              8
+            ],
+            "prepared": [
+              2,
+              3,
+              4,
+              6
+            ],
+            "other": [
+              2,
+              4,
+              5
+            ],
+            "sourceNumber": 2,
+            "otherNumber": 1,
+            "rotation": 90,
+            "operation": "xor",
+            "result": [
+              3,
+              5,
+              6
+            ],
+            "choiceId": "c",
+            "choiceNumber": 3,
+            "feedback": "演算対象が逆です。左の図形を先に回転します。",
+            "extra": [
+              3,
+              5,
+              6
+            ],
+            "missing": [
+              0
+            ],
+            "difference": [
+              0,
+              3,
+              5,
+              6
+            ],
+            "recipeSource": "gen-3/compoundC/wrong-target"
+          },
+          {
+            "id": "other-operation",
+            "title": "重ね合わせの演算を取り違えている",
+            "text": "入力1の回転は合っています。⊕ XOR（片方だけ）ではなく、∪ OR（和集合）を使っています。",
+            "source": [
+              2,
+              4,
+              5
+            ],
+            "prepared": [
+              4,
+              7,
+              8
+            ],
+            "other": [
+              0,
+              4,
+              7,
+              8
+            ],
+            "sourceNumber": 1,
+            "otherNumber": 2,
+            "rotation": 90,
+            "operation": "or",
+            "result": [
+              0,
+              4,
+              7,
+              8
+            ],
+            "choiceId": "d",
+            "choiceNumber": 4,
+            "feedback": "回転は合っていますが、重ね合わせの規則が異なります。",
+            "extra": [
+              4,
+              7,
+              8
+            ],
+            "missing": [],
+            "difference": [
+              4,
+              7,
+              8
+            ],
+            "recipeSource": "gen-3/compoundC/other-operation"
+          }
+        ],
+        "unresolved": [],
+        "correct": [
+          0
+        ],
+        "correctChoiceId": "b",
+        "correctChoiceNumber": 2
       }
     },
     {
@@ -4564,6 +5759,179 @@
         "currentDefinitionMatches": true,
         "seedSnapshotReplay": "PASS",
         "humanReview": "未確認"
+      },
+      "comparisonImages": [
+        {
+          "choiceNumber": 1,
+          "file": "explanations/24-G-gen-3-C-24dcuu-step-06-choice-1.png"
+        },
+        {
+          "choiceNumber": 2,
+          "file": "explanations/24-G-gen-3-C-24dcuu-step-06-choice-2.png"
+        },
+        {
+          "choiceNumber": 4,
+          "file": "explanations/24-G-gen-3-C-24dcuu-step-06-choice-4.png"
+        }
+      ],
+      "comparisonEvidence": {
+        "valid": true,
+        "reason": "3つの生成元レシピと選択肢が一致しました。",
+        "cards": [
+          {
+            "id": "wrong-target",
+            "title": "回転する入力を取り違えている",
+            "text": "⊕ XOR（片方だけ）の選び方は合っています。入力1ではなく入力2を回転し、入力1と重ねています。",
+            "source": [
+              1,
+              2
+            ],
+            "prepared": [
+              5,
+              8
+            ],
+            "other": [
+              0,
+              3,
+              4,
+              5
+            ],
+            "sourceNumber": 2,
+            "otherNumber": 1,
+            "rotation": 90,
+            "operation": "xor",
+            "result": [
+              0,
+              3,
+              4,
+              8
+            ],
+            "choiceId": "a",
+            "choiceNumber": 1,
+            "feedback": "演算対象が逆です。左の図形を先に回転します。",
+            "extra": [
+              0,
+              3,
+              8
+            ],
+            "missing": [
+              7
+            ],
+            "difference": [
+              0,
+              3,
+              7,
+              8
+            ],
+            "recipeSource": "gen-3/compoundC/wrong-target"
+          },
+          {
+            "id": "other-operation",
+            "title": "重ね合わせの演算を取り違えている",
+            "text": "入力1の回転は合っています。⊕ XOR（片方だけ）ではなく、∪ OR（和集合）を使っています。",
+            "source": [
+              0,
+              3,
+              4,
+              5
+            ],
+            "prepared": [
+              1,
+              2,
+              4,
+              7
+            ],
+            "other": [
+              1,
+              2
+            ],
+            "sourceNumber": 1,
+            "otherNumber": 2,
+            "rotation": 90,
+            "operation": "or",
+            "result": [
+              1,
+              2,
+              4,
+              7
+            ],
+            "choiceId": "b",
+            "choiceNumber": 2,
+            "feedback": "回転は合っていますが、重ね合わせの規則が異なります。",
+            "extra": [
+              1,
+              2
+            ],
+            "missing": [],
+            "difference": [
+              1,
+              2
+            ],
+            "recipeSource": "gen-3/compoundC/other-operation"
+          },
+          {
+            "id": "no-rotation",
+            "title": "回転を省いている",
+            "text": "⊕ XOR（片方だけ）の選び方は合っています。入力1を回転せず、そのまま重ねています。",
+            "source": [
+              0,
+              3,
+              4,
+              5
+            ],
+            "prepared": [
+              0,
+              3,
+              4,
+              5
+            ],
+            "other": [
+              1,
+              2
+            ],
+            "sourceNumber": 1,
+            "otherNumber": 2,
+            "rotation": 0,
+            "operation": "xor",
+            "result": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "choiceId": "d",
+            "choiceNumber": 4,
+            "feedback": "重ね合わせは合っていますが、先に行う回転が抜けています。",
+            "extra": [
+              0,
+              1,
+              2,
+              3,
+              5
+            ],
+            "missing": [
+              7
+            ],
+            "difference": [
+              0,
+              1,
+              2,
+              3,
+              5,
+              7
+            ],
+            "recipeSource": "gen-3/compoundC/no-rotation"
+          }
+        ],
+        "unresolved": [],
+        "correct": [
+          4,
+          7
+        ],
+        "correctChoiceId": "c",
+        "correctChoiceNumber": 3
       }
     },
     {
@@ -4871,6 +6239,186 @@
         "currentDefinitionMatches": true,
         "seedSnapshotReplay": "PASS",
         "humanReview": "未確認"
+      },
+      "comparisonImages": [
+        {
+          "choiceNumber": 1,
+          "file": "explanations/25-G-gen-3-C-9463fm-step-06-choice-1.png"
+        },
+        {
+          "choiceNumber": 2,
+          "file": "explanations/25-G-gen-3-C-9463fm-step-06-choice-2.png"
+        },
+        {
+          "choiceNumber": 3,
+          "file": "explanations/25-G-gen-3-C-9463fm-step-06-choice-3.png"
+        }
+      ],
+      "comparisonEvidence": {
+        "valid": true,
+        "reason": "3つの生成元レシピと選択肢が一致しました。",
+        "cards": [
+          {
+            "id": "no-rotation",
+            "title": "回転を省いている",
+            "text": "∪ OR（和集合）の選び方は合っています。入力1を回転せず、そのまま重ねています。",
+            "source": [
+              0,
+              5,
+              7,
+              8
+            ],
+            "prepared": [
+              0,
+              5,
+              7,
+              8
+            ],
+            "other": [
+              4,
+              5,
+              7,
+              8
+            ],
+            "sourceNumber": 1,
+            "otherNumber": 2,
+            "rotation": 0,
+            "operation": "or",
+            "result": [
+              0,
+              4,
+              5,
+              7,
+              8
+            ],
+            "choiceId": "a",
+            "choiceNumber": 1,
+            "feedback": "重ね合わせは合っていますが、先に行う回転が抜けています。",
+            "extra": [
+              0
+            ],
+            "missing": [
+              2,
+              3,
+              6
+            ],
+            "difference": [
+              0,
+              2,
+              3,
+              6
+            ],
+            "recipeSource": "gen-3/compoundC/no-rotation"
+          },
+          {
+            "id": "wrong-target",
+            "title": "回転する入力を取り違えている",
+            "text": "∪ OR（和集合）の選び方は合っています。入力1ではなく入力2を回転し、入力1と重ねています。",
+            "source": [
+              4,
+              5,
+              7,
+              8
+            ],
+            "prepared": [
+              3,
+              4,
+              6,
+              7
+            ],
+            "other": [
+              0,
+              5,
+              7,
+              8
+            ],
+            "sourceNumber": 2,
+            "otherNumber": 1,
+            "rotation": 90,
+            "operation": "or",
+            "result": [
+              0,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "choiceId": "b",
+            "choiceNumber": 2,
+            "feedback": "演算対象が逆です。左の図形を先に回転します。",
+            "extra": [
+              0
+            ],
+            "missing": [
+              2
+            ],
+            "difference": [
+              0,
+              2
+            ],
+            "recipeSource": "gen-3/compoundC/wrong-target"
+          },
+          {
+            "id": "other-operation",
+            "title": "重ね合わせの演算を取り違えている",
+            "text": "入力1の回転は合っています。∪ OR（和集合）ではなく、⊕ XOR（片方だけ）を使っています。",
+            "source": [
+              0,
+              5,
+              7,
+              8
+            ],
+            "prepared": [
+              2,
+              3,
+              6,
+              7
+            ],
+            "other": [
+              4,
+              5,
+              7,
+              8
+            ],
+            "sourceNumber": 1,
+            "otherNumber": 2,
+            "rotation": 90,
+            "operation": "xor",
+            "result": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              8
+            ],
+            "choiceId": "c",
+            "choiceNumber": 3,
+            "feedback": "回転は合っていますが、重ね合わせの規則が異なります。",
+            "extra": [],
+            "missing": [
+              7
+            ],
+            "difference": [
+              7
+            ],
+            "recipeSource": "gen-3/compoundC/other-operation"
+          }
+        ],
+        "unresolved": [],
+        "correct": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "correctChoiceId": "d",
+        "correctChoiceNumber": 4
       }
     },
     {
@@ -5165,6 +6713,169 @@
         "currentDefinitionMatches": true,
         "seedSnapshotReplay": "PASS",
         "humanReview": "未確認"
+      },
+      "comparisonImages": [
+        {
+          "choiceNumber": 1,
+          "file": "explanations/26-G-gen-3-C-1xl7ruy-step-06-choice-1.png"
+        },
+        {
+          "choiceNumber": 2,
+          "file": "explanations/26-G-gen-3-C-1xl7ruy-step-06-choice-2.png"
+        },
+        {
+          "choiceNumber": 4,
+          "file": "explanations/26-G-gen-3-C-1xl7ruy-step-06-choice-4.png"
+        }
+      ],
+      "comparisonEvidence": {
+        "valid": true,
+        "reason": "3つの生成元レシピと選択肢が一致しました。",
+        "cards": [
+          {
+            "id": "no-rotation",
+            "title": "回転を省いている",
+            "text": "∪ OR（和集合）の選び方は合っています。入力1を回転せず、そのまま重ねています。",
+            "source": [
+              0,
+              1,
+              3,
+              7
+            ],
+            "prepared": [
+              0,
+              1,
+              3,
+              7
+            ],
+            "other": [
+              1,
+              7
+            ],
+            "sourceNumber": 1,
+            "otherNumber": 2,
+            "rotation": 0,
+            "operation": "or",
+            "result": [
+              0,
+              1,
+              3,
+              7
+            ],
+            "choiceId": "a",
+            "choiceNumber": 1,
+            "feedback": "重ね合わせは合っていますが、先に行う回転が抜けています。",
+            "extra": [
+              0
+            ],
+            "missing": [
+              5,
+              6
+            ],
+            "difference": [
+              0,
+              5,
+              6
+            ],
+            "recipeSource": "gen-3/compoundC/no-rotation"
+          },
+          {
+            "id": "wrong-target",
+            "title": "回転する入力を取り違えている",
+            "text": "∪ OR（和集合）の選び方は合っています。入力1ではなく入力2を回転し、入力1と重ねています。",
+            "source": [
+              1,
+              7
+            ],
+            "prepared": [
+              3,
+              5
+            ],
+            "other": [
+              0,
+              1,
+              3,
+              7
+            ],
+            "sourceNumber": 2,
+            "otherNumber": 1,
+            "rotation": -90,
+            "operation": "or",
+            "result": [
+              0,
+              1,
+              3,
+              5,
+              7
+            ],
+            "choiceId": "b",
+            "choiceNumber": 2,
+            "feedback": "演算対象が逆です。左の図形を先に回転します。",
+            "extra": [
+              0
+            ],
+            "missing": [
+              6
+            ],
+            "difference": [
+              0,
+              6
+            ],
+            "recipeSource": "gen-3/compoundC/wrong-target"
+          },
+          {
+            "id": "other-operation",
+            "title": "重ね合わせの演算を取り違えている",
+            "text": "入力1の回転は合っています。∪ OR（和集合）ではなく、⊕ XOR（片方だけ）を使っています。",
+            "source": [
+              0,
+              1,
+              3,
+              7
+            ],
+            "prepared": [
+              3,
+              5,
+              6,
+              7
+            ],
+            "other": [
+              1,
+              7
+            ],
+            "sourceNumber": 1,
+            "otherNumber": 2,
+            "rotation": -90,
+            "operation": "xor",
+            "result": [
+              1,
+              3,
+              5,
+              6
+            ],
+            "choiceId": "d",
+            "choiceNumber": 4,
+            "feedback": "回転は合っていますが、重ね合わせの規則が異なります。",
+            "extra": [],
+            "missing": [
+              7
+            ],
+            "difference": [
+              7
+            ],
+            "recipeSource": "gen-3/compoundC/other-operation"
+          }
+        ],
+        "unresolved": [],
+        "correct": [
+          1,
+          3,
+          5,
+          6,
+          7
+        ],
+        "correctChoiceId": "c",
+        "correctChoiceNumber": 3
       }
     }
   ],
@@ -5282,6 +6993,7 @@
     "typeCCount": 10,
     "questionImages": 26,
     "explanationImages": 122,
+    "comparisonImages": 30,
     "batches": 6,
     "storageEntriesAfterExport": 0,
     "allPngsReadable": true,

@@ -1,5 +1,11 @@
 # ひらめき図形ラボ v0.9.0 — RELEASE READINESS
 
+固定16問の次回Human Review用に、独立再計算・別解候補・問題画像16枚・STEP解説52枚・誤答比較16枚・動き144枚をまとめました。[判定表と検出事項](fixed-review-package-v0.9.0/REPORT.md)、[正解を隠した目次](fixed-review-package-v0.9.0/index.html)、[共有ZIP](fixed-review-package-v0.9.0.zip)。AI事前評価はPASS10／CONDITIONAL6。Q57のOR/XOR情報不足を優先確認し、問題やHuman Review判定は変更していません。
+
+TYPE CのSTEP 2は、印の向きを固定してセル配置だけを回す演出へ修正しました。三角形は途中も上向きです。全10問・Chromium／WebKit・4幅で位置と向きを照合済みです。[回転演出の修正・検証記録](TYPE-C-LAYOUT-ROTATION-v0.9.0.md)。
+
+TYPE CのSTEP 6を、各誤答の操作・実際の結果・正解との差分を示す3枚の図形カードへ改善しました。STEP 7は正解と適用順の整理です。対象5問の15誤答すべてを再現・照合し、共通処理をTYPE C全体へ適用しています。[修正・検証記録](TYPE-C-COMPARISON-v0.9.0.md)、[更新レビュー画像](review-package-v0.9.0/index.html)、[レビューZIP](review-package-v0.9.0.zip)を参照してください。問題定義・正解・保存処理・Human Review判定は変更していません。
+
 Q64ほかの集合演算解説を、AND「∩ 共通部分」、OR「∪ 和集合」、XOR「⊕ 片方だけ」で区別する表示へ修正しました。[集合演算表示の検証結果](SET-OPERATORS-FIX-v0.9.0.md) を参照してください。問題・正解・生成ルール・学習記録・Human Review判定は変更していません。
 
 Q41・Q42・Q28などの回転解説を、回転前／動き／回転後の同じ縮尺の3区画へ改善しました。[回転表示の検証結果](ROTATION-FIX-v0.9.0.md) を参照してください。正解・規則・保存データ・Human Review判定は維持しています。

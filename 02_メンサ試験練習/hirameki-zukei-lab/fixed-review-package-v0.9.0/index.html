@@ -1,0 +1,2830 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>固定16問 レビュー資料 v0.9.0</title><style>body{font-family:system-ui,sans-serif;max-width:1000px;margin:20px auto;padding:0 14px;color:#173f37}img{max-width:100%;height:auto}article,details{border:1px solid #aabbac;padding:14px;margin:14px 0;border-radius:8px}pre{white-space:pre-wrap;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse}th,td{border:1px solid #bac6b8;padding:8px;overflow-wrap:anywhere}a{color:#16547b}summary{padding:12px;cursor:pointer}</style><h1>固定16問 レビュー資料 v0.9.0</h1><p>AI事前評価です。Human Review承認ではありません。実ユーザーChromeの127.0.0.1/localhost:8043にはレビュー保存なし。別オリジンの承認状況は未確認です。承認済みが判明した項目は対象から除外してください。</p><p><a href="README.md">手順・検査範囲</a> · <a href="manifest.json">全データ（正解あり）</a> · <a href="history.html">同一オリジンの履歴を読む</a></p><table><tr><th>ID</th><th>種別</th><th>設定正解</th><th>AI評価</th><th>根拠</th></tr><tr><td><a href="#Q08">Q08</a></td><td>回転・反転</td><td>3</td><td>CONDITIONAL</td><td>追加の変換を許すと、見本を満たし別の空欄配置を予測する候補あり。選択肢外でも隠さず記録し、自然さは人が判定する。</td></tr><tr><td><a href="#Q14">Q14</a></td><td>移動・個数</td><td>2</td><td>PASS</td><td>盤面から独立計算した結果と設定正解が一致。検査範囲内の候補は同じ選択肢に到達。</td></tr><tr><td><a href="#Q28">Q28</a></td><td>回転・反転</td><td>3</td><td>PASS</td><td>盤面から独立計算した結果と設定正解が一致。検査範囲内の候補は同じ選択肢に到達。</td></tr><tr><td><a href="#Q30">Q30</a></td><td>移動・個数</td><td>3</td><td>PASS</td><td>盤面から独立計算した結果と設定正解が一致。検査範囲内の候補は同じ選択肢に到達。</td></tr><tr><td><a href="#Q31">Q31</a></td><td>移動・個数</td><td>2</td><td>PASS</td><td>盤面から独立計算した結果と設定正解が一致。検査範囲内の候補は同じ選択肢に到達。</td></tr><tr><td><a href="#Q32">Q32</a></td><td>移動・個数</td><td>4</td><td>PASS</td><td>盤面から独立計算した結果と設定正解が一致。検査範囲内の候補は同じ選択肢に到達。</td></tr><tr><td><a href="#Q41">Q41</a></td><td>回転・反転</td><td>2</td><td>CONDITIONAL</td><td>選択肢3は270°→180°（左90°）だが、文は「向きを逆にしています」。180°の回転方向を逆にしても同じ正解に到達するため、角度違いとの区別が不明確。正解自体は一致。</td></tr><tr><td><a href="#Q42">Q42</a></td><td>回転・反転</td><td>3</td><td>PASS</td><td>盤面から独立計算した結果と設定正解が一致。検査範囲内の候補は同じ選択肢に到達。</td></tr><tr><td><a href="#Q43">Q43</a></td><td>回転・反転</td><td>3</td><td>PASS</td><td>盤面から独立計算した結果と設定正解が一致。検査範囲内の候補は同じ選択肢に到達。</td></tr><tr><td><a href="#Q46">Q46</a></td><td>回転・反転</td><td>3</td><td>PASS</td><td>盤面から独立計算した結果と設定正解が一致。検査範囲内の候補は同じ選択肢に到達。</td></tr><tr><td><a href="#Q47">Q47</a></td><td>移動・個数</td><td>3</td><td>PASS</td><td>盤面から独立計算した結果と設定正解が一致。検査範囲内の候補は同じ選択肢に到達。</td></tr><tr><td><a href="#Q50">Q50</a></td><td>移動・個数</td><td>4</td><td>CONDITIONAL</td><td>正解は印0個。空の選択肢が表示欠落ではなく0個と理解できるか、人の確認が必要。</td></tr><tr><td><a href="#Q57">Q57</a></td><td>重ね合わせ</td><td>2</td><td>CONDITIONAL</td><td>同じ最小操作数の候補が上2行の見本をすべて満たすのに、空欄へ異なるセルを予測する。別の予測が選択肢にないことは、盤面からの規則の一意性を保証しない。 追加の変換を許すと、見本を満たし別の空欄配置を予測する候補あり。選択肢外でも隠さず記録し、自然さは人が判定する。 統合レビューはinsights-content.jsを読み込まないため、選択肢4の誤答文が通常アプリの改善済み文と異なる。旧レビュー画像だけで評価を確定しない。</td></tr><tr><td><a href="#Q58">Q58</a></td><td>重ね合わせ</td><td>3</td><td>PASS</td><td>盤面から独立計算した結果と設定正解が一致。検査範囲内の候補は同じ選択肢に到達。</td></tr><tr><td><a href="#Q62">Q62</a></td><td>複数ルール</td><td>2</td><td>CONDITIONAL</td><td>統合レビューはinsights-content.jsを読み込まないため、選択肢4の誤答文が通常アプリの改善済み文と異なる。旧レビュー画像だけで評価を確定しない。</td></tr><tr><td><a href="#Q64">Q64</a></td><td>複数ルール</td><td>3</td><td>CONDITIONAL</td><td>統合レビューはinsights-content.jsを読み込まないため、選択肢1・4の誤答文が通常アプリの改善済み文と異なる。旧レビュー画像だけで評価を確定しない。</td></tr></table><article id="Q08"><h2>Q08 · 回転・反転</h2><p>A 問題（正解なし）</p><a href="questions/Q08.png"><img loading="lazy" src="questions/Q08.png" alt="Q08 問題"></a><details><summary>B 独立計算・正解・全STEP・誤答比較</summary><p>規則：回転と反転が交互／設定正解：3／独立照合：true</p><pre>{
+  &quot;hypotheses&quot;: [
+    {
+      &quot;name&quot;: &quot;変換周期2&quot;,
+      &quot;parameters&quot;: [
+        &quot;回転90°&quot;,
+        &quot;左右反転&quot;
+      ],
+      &quot;choiceIds&quot;: [
+        &quot;c&quot;
+      ],
+      &quot;prediction&quot;: [
+        [
+          -30,
+          -25.000000000000004
+        ],
+        [
+          -30,
+          27.999999999999996
+        ],
+        [
+          -8,
+          10
+        ],
+        [
+          -8,
+          -7.000000000000001
+        ],
+        [
+          13,
+          -6.999999999999999
+        ],
+        [
+          13,
+          7.000000000000001
+        ],
+        [
+          30,
+          7.000000000000002
+        ],
+        [
+          30,
+          -24.999999999999996
+        ]
+      ]
+    }
+  ],
+  &quot;steps&quot;: [
+    {
+      &quot;text&quot;: &quot;１→２、３→４は時計回りに90°回転です。&quot;,
+      &quot;demo&quot;: &quot;transform&quot;,
+      &quot;focus&quot;: &quot;outer&quot;,
+      &quot;from&quot;: 0,
+      &quot;to&quot;: 1,
+      &quot;transform&quot;: &quot;cw&quot;,
+      &quot;independentTarget&quot;: [
+        [
+          30,
+          -25.000000000000004
+        ],
+        [
+          30,
+          27.999999999999996
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          8,
+          -7.000000000000001
+        ],
+        [
+          -13,
+          -6.999999999999999
+        ],
+        [
+          -13,
+          7.000000000000001
+        ],
+        [
+          -30,
+          7.000000000000002
+        ],
+        [
+          -30,
+          -24.999999999999996
+        ]
+      ],
+      &quot;targetMatches&quot;: true
+    },
+    {
+      &quot;text&quot;: &quot;２→３、４→５は左右反転。２種類の変化が交互です。&quot;,
+      &quot;demo&quot;: &quot;transform&quot;,
+      &quot;focus&quot;: &quot;outer&quot;,
+      &quot;from&quot;: 1,
+      &quot;to&quot;: 2,
+      &quot;transform&quot;: &quot;mirror-x&quot;,
+      &quot;independentTarget&quot;: [
+        [
+          -30,
+          -25.000000000000004
+        ],
+        [
+          -30,
+          27.999999999999996
+        ],
+        [
+          -8,
+          10
+        ],
+        [
+          -8,
+          -7.000000000000001
+        ],
+        [
+          13,
+          -6.999999999999999
+        ],
+        [
+          13,
+          7.000000000000001
+        ],
+        [
+          30,
+          7.000000000000002
+        ],
+        [
+          30,
+          -24.999999999999996
+        ]
+      ],
+      &quot;targetMatches&quot;: true
+    },
+    {
+      &quot;text&quot;: &quot;５→６は回転でした。次は左右反転です。&quot;,
+      &quot;demo&quot;: &quot;transform&quot;,
+      &quot;focus&quot;: &quot;outer&quot;,
+      &quot;from&quot;: 5,
+      &quot;to&quot;: &quot;answer&quot;,
+      &quot;transform&quot;: &quot;mirror-x&quot;,
+      &quot;independentTarget&quot;: [
+        [
+          -30,
+          -25.000000000000004
+        ],
+        [
+          -30,
+          27.999999999999996
+        ],
+        [
+          -8,
+          10
+        ],
+        [
+          -8,
+          -7.000000000000001
+        ],
+        [
+          13,
+          -6.999999999999999
+        ],
+        [
+          13,
+          7.000000000000001
+        ],
+        [
+          30,
+          7.000000000000002
+        ],
+        [
+          30,
+          -24.999999999999996
+        ]
+      ],
+      &quot;targetMatches&quot;: true
+    }
+  ],
+  &quot;findings&quot;: []
+}</pre><p>STEP 1 １→２、３→４は時計回りに90°回転です。</p><a href="explanations/Q08-step-01.png"><img loading="lazy" src="explanations/Q08-step-01.png" alt="Q08 STEP 1"></a><p>STEP 2 ２→３、４→５は左右反転。２種類の変化が交互です。</p><a href="explanations/Q08-step-02.png"><img loading="lazy" src="explanations/Q08-step-02.png" alt="Q08 STEP 2"></a><p>STEP 3 ５→６は回転でした。次は左右反転です。</p><a href="explanations/Q08-step-03.png"><img loading="lazy" src="explanations/Q08-step-03.png" alt="Q08 STEP 3"></a><a href="comparisons/Q08.png"><img loading="lazy" src="comparisons/Q08.png" alt="誤答比較"></a><details><summary>アニメーション開始・途中・終了の画像</summary><p><a href="motion/Q08-step-1-chromium-0ms.png">motion/Q08-step-1-chromium-0ms.png</a></p><p><a href="motion/Q08-step-1-chromium-1105ms.png">motion/Q08-step-1-chromium-1105ms.png</a></p><p><a href="motion/Q08-step-1-chromium-2600ms.png">motion/Q08-step-1-chromium-2600ms.png</a></p><p><a href="motion/Q08-step-2-chromium-0ms.png">motion/Q08-step-2-chromium-0ms.png</a></p><p><a href="motion/Q08-step-2-chromium-1105ms.png">motion/Q08-step-2-chromium-1105ms.png</a></p><p><a href="motion/Q08-step-2-chromium-2600ms.png">motion/Q08-step-2-chromium-2600ms.png</a></p><p><a href="motion/Q08-step-3-chromium-0ms.png">motion/Q08-step-3-chromium-0ms.png</a></p><p><a href="motion/Q08-step-3-chromium-1105ms.png">motion/Q08-step-3-chromium-1105ms.png</a></p><p><a href="motion/Q08-step-3-chromium-2600ms.png">motion/Q08-step-3-chromium-2600ms.png</a></p><p><a href="motion/Q08-step-1-webkit-0ms.png">motion/Q08-step-1-webkit-0ms.png</a></p><p><a href="motion/Q08-step-1-webkit-1105ms.png">motion/Q08-step-1-webkit-1105ms.png</a></p><p><a href="motion/Q08-step-1-webkit-2600ms.png">motion/Q08-step-1-webkit-2600ms.png</a></p><p><a href="motion/Q08-step-2-webkit-0ms.png">motion/Q08-step-2-webkit-0ms.png</a></p><p><a href="motion/Q08-step-2-webkit-1105ms.png">motion/Q08-step-2-webkit-1105ms.png</a></p><p><a href="motion/Q08-step-2-webkit-2600ms.png">motion/Q08-step-2-webkit-2600ms.png</a></p><p><a href="motion/Q08-step-3-webkit-0ms.png">motion/Q08-step-3-webkit-0ms.png</a></p><p><a href="motion/Q08-step-3-webkit-1105ms.png">motion/Q08-step-3-webkit-1105ms.png</a></p><p><a href="motion/Q08-step-3-webkit-2600ms.png">motion/Q08-step-3-webkit-2600ms.png</a></p></details></details></article><article id="Q14"><h2>Q14 · 移動・個数</h2><p>A 問題（正解なし）</p><a href="questions/Q14.png"><img loading="lazy" src="questions/Q14.png" alt="Q14 問題"></a><details><summary>B 独立計算・正解・全STEP・誤答比較</summary><p>規則：増分が１ずつ大きくなる／設定正解：2／独立照合：true</p><pre>{
+  &quot;hypotheses&quot;: [
+    {
+      &quot;name&quot;: &quot;増分の等差変化&quot;,
+      &quot;parameters&quot;: {
+        &quot;first&quot;: 1,
+        &quot;difference&quot;: 1
+      },
+      &quot;prediction&quot;: 16,
+      &quot;choiceIds&quot;: [
+        &quot;b&quot;
+      ]
+    }
+  ],
+  &quot;steps&quot;: [
+    {
+      &quot;text&quot;: &quot;数は１、２、４、７、11。増えた数は＋１、＋２、＋３、＋４です。&quot;,
+      &quot;demo&quot;: &quot;strip&quot;,
+      &quot;focus&quot;: &quot;inner&quot;,
+      &quot;samples&quot;: [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      &quot;captions&quot;: [
+        &quot;１&quot;,
+        &quot;＋１&quot;,
+        &quot;＋２&quot;,
+        &quot;＋３&quot;,
+        &quot;＋４&quot;
+      ],
+      &quot;values&quot;: [
+        1,
+        2,
+        4,
+        7,
+        11
+      ]
+    },
+    {
+      &quot;text&quot;: &quot;増える幅が１ずつ大きくなるので、次は＋５。11＋５で16です。&quot;,
+      &quot;demo&quot;: &quot;pair&quot;,
+      &quot;focus&quot;: &quot;inner&quot;,
+      &quot;from&quot;: 4,
+      &quot;to&quot;: &quot;answer&quot;,
+      &quot;values&quot;: [
+        11,
+        16
+      ]
+    }
+  ],
+  &quot;findings&quot;: []
+}</pre><p>STEP 1 数は１、２、４、７、11。増えた数は＋１、＋２、＋３、＋４です。</p><a href="explanations/Q14-step-01.png"><img loading="lazy" src="explanations/Q14-step-01.png" alt="Q14 STEP 1"></a><p>STEP 2 増える幅が１ずつ大きくなるので、次は＋５。11＋５で16です。</p><a href="explanations/Q14-step-02.png"><img loading="lazy" src="explanations/Q14-step-02.png" alt="Q14 STEP 2"></a><a href="comparisons/Q14.png"><img loading="lazy" src="comparisons/Q14.png" alt="誤答比較"></a><details><summary>アニメーション開始・途中・終了の画像</summary></details></details></article><article id="Q28"><h2>Q28 · 回転・反転</h2><p>A 問題（正解なし）</p><a href="questions/Q28.png"><img loading="lazy" src="questions/Q28.png" alt="Q28 問題"></a><details><summary>B 独立計算・正解・全STEP・誤答比較</summary><p>規則：時計回り90°と反時計回り45°が交互／設定正解：3／独立照合：true</p><pre>{
+  &quot;hypotheses&quot;: [
+    {
+      &quot;name&quot;: &quot;変換周期2&quot;,
+      &quot;parameters&quot;: [
+        &quot;回転90°&quot;,
+        &quot;回転315°&quot;
+      ],
+      &quot;choiceIds&quot;: [
+        &quot;c&quot;
+      ],
+      &quot;prediction&quot;: [
+        [
+          38.890872965260115,
+          3.5355339059327235
+        ],
+        [
+          1.41421356237311,
+          41.01219330881976
+        ],
+        [
+          -1.4142135623730896,
+          12.727922061357855
+        ],
+        [
+          10.606601717798213,
+          0.7071067811865435
+        ],
+        [
+          -4.242640687119289,
+          -14.142135623730947
+        ],
+        [
+          -14.142135623730951,
+          -4.24264068711928
+        ],
+        [
+          -26.162950903902264,
+          -16.263455967290582
+        ],
+        [
+          -3.535533905932752,
+          -38.890872965260115
+        ]
+      ]
+    }
+  ],
+  &quot;steps&quot;: [
+    {
+      &quot;text&quot;: &quot;１→２、３→４は時計回り90°です。&quot;,
+      &quot;demo&quot;: &quot;transform&quot;,
+      &quot;focus&quot;: &quot;outer&quot;,
+      &quot;from&quot;: 0,
+      &quot;to&quot;: 1,
+      &quot;transform&quot;: &quot;cw&quot;,
+      &quot;independentTarget&quot;: [
+        [
+          30,
+          -25.000000000000004
+        ],
+        [
+          30,
+          27.999999999999996
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          8,
+          -7.000000000000001
+        ],
+        [
+          -13,
+          -6.999999999999999
+        ],
+        [
+          -13,
+          7.000000000000001
+        ],
+        [
+          -30,
+          7.000000000000002
+        ],
+        [
+          -30,
+          -24.999999999999996
+        ]
+      ],
+      &quot;targetMatches&quot;: true
+    },
+    {
+      &quot;text&quot;: &quot;２→３、４→５は反時計回り45°。２つの回転が交互です。&quot;,
+      &quot;demo&quot;: &quot;transform&quot;,
+      &quot;focus&quot;: &quot;outer&quot;,
+      &quot;from&quot;: 1,
+      &quot;to&quot;: 2,
+      &quot;transform&quot;: &quot;ccw45&quot;,
+      &quot;independentTarget&quot;: [
+        [
+          3.5355339059327378,
+          -38.890872965260115
+        ],
+        [
+          41.012193308819754,
+          -1.4142135623730923
+        ],
+        [
+          12.727922061357855,
+          1.4142135623730958
+        ],
+        [
+          0.7071067811865479,
+          -10.606601717798213
+        ],
+        [
+          -14.142135623730951,
+          4.242640687119285
+        ],
+        [
+          -4.2426406871192865,
+          14.142135623730951
+        ],
+        [
+          -16.263455967290593,
+          26.162950903902257
+        ],
+        [
+          -38.890872965260115,
+          3.5355339059327378
+        ]
+      ],
+      &quot;targetMatches&quot;: true
+    },
+    {
+      &quot;text&quot;: &quot;５→６は時計回りでした。次は反時計回り45°です。&quot;,
+      &quot;demo&quot;: &quot;transform&quot;,
+      &quot;focus&quot;: &quot;outer&quot;,
+      &quot;from&quot;: 5,
+      &quot;to&quot;: &quot;answer&quot;,
+      &quot;transform&quot;: &quot;ccw45&quot;,
+      &quot;independentTarget&quot;: [
+        [
+          38.890872965260115,
+          3.535533905932734
+        ],
+        [
+          1.4142135623730958,
+          41.01219330881976
+        ],
+        [
+          -1.414213562373094,
+          12.727922061357855
+        ],
+        [
+          10.606601717798213,
+          0.707106781186547
+        ],
+        [
+          -4.242640687119286,
+          -14.142135623730951
+        ],
+        [
+          -14.142135623730951,
+          -4.242640687119286
+        ],
+        [
+          -26.162950903902257,
+          -16.263455967290593
+        ],
+        [
+          -3.5355339059327413,
+          -38.890872965260115
+        ]
+      ],
+      &quot;targetMatches&quot;: true
+    }
+  ],
+  &quot;findings&quot;: []
+}</pre><p>STEP 1 １→２、３→４は時計回り90°です。</p><a href="explanations/Q28-step-01.png"><img loading="lazy" src="explanations/Q28-step-01.png" alt="Q28 STEP 1"></a><p>STEP 2 ２→３、４→５は反時計回り45°。２つの回転が交互です。</p><a href="explanations/Q28-step-02.png"><img loading="lazy" src="explanations/Q28-step-02.png" alt="Q28 STEP 2"></a><p>STEP 3 ５→６は時計回りでした。次は反時計回り45°です。</p><a href="explanations/Q28-step-03.png"><img loading="lazy" src="explanations/Q28-step-03.png" alt="Q28 STEP 3"></a><a href="comparisons/Q28.png"><img loading="lazy" src="comparisons/Q28.png" alt="誤答比較"></a><details><summary>アニメーション開始・途中・終了の画像</summary><p><a href="motion/Q28-step-1-chromium-0ms.png">motion/Q28-step-1-chromium-0ms.png</a></p><p><a href="motion/Q28-step-1-chromium-1105ms.png">motion/Q28-step-1-chromium-1105ms.png</a></p><p><a href="motion/Q28-step-1-chromium-2600ms.png">motion/Q28-step-1-chromium-2600ms.png</a></p><p><a href="motion/Q28-step-2-chromium-0ms.png">motion/Q28-step-2-chromium-0ms.png</a></p><p><a href="motion/Q28-step-2-chromium-1105ms.png">motion/Q28-step-2-chromium-1105ms.png</a></p><p><a href="motion/Q28-step-2-chromium-2600ms.png">motion/Q28-step-2-chromium-2600ms.png</a></p><p><a href="motion/Q28-step-3-chromium-0ms.png">motion/Q28-step-3-chromium-0ms.png</a></p><p><a href="motion/Q28-step-3-chromium-1105ms.png">motion/Q28-step-3-chromium-1105ms.png</a></p><p><a href="motion/Q28-step-3-chromium-2600ms.png">motion/Q28-step-3-chromium-2600ms.png</a></p><p><a href="motion/Q28-step-1-webkit-0ms.png">motion/Q28-step-1-webkit-0ms.png</a></p><p><a href="motion/Q28-step-1-webkit-1105ms.png">motion/Q28-step-1-webkit-1105ms.png</a></p><p><a href="motion/Q28-step-1-webkit-2600ms.png">motion/Q28-step-1-webkit-2600ms.png</a></p><p><a href="motion/Q28-step-2-webkit-0ms.png">motion/Q28-step-2-webkit-0ms.png</a></p><p><a href="motion/Q28-step-2-webkit-1105ms.png">motion/Q28-step-2-webkit-1105ms.png</a></p><p><a href="motion/Q28-step-2-webkit-2600ms.png">motion/Q28-step-2-webkit-2600ms.png</a></p><p><a href="motion/Q28-step-3-webkit-0ms.png">motion/Q28-step-3-webkit-0ms.png</a></p><p><a href="motion/Q28-step-3-webkit-1105ms.png">motion/Q28-step-3-webkit-1105ms.png</a></p><p><a href="motion/Q28-step-3-webkit-2600ms.png">motion/Q28-step-3-webkit-2600ms.png</a></p></details></details></article><article id="Q30"><h2>Q30 · 移動・個数</h2><p>A 問題（正解なし）</p><a href="questions/Q30.png"><img loading="lazy" src="questions/Q30.png" alt="Q30 問題"></a><details><summary>B 独立計算・正解・全STEP・誤答比較</summary><p>規則：右へ１・左へ２を交互／設定正解：3／独立照合：true</p><pre>{
+  &quot;hypotheses&quot;: [
+    {
+      &quot;name&quot;: &quot;非循環増分周期2&quot;,
+      &quot;parameters&quot;: [
+        1,
+        -2
+      ],
+      &quot;prediction&quot;: 1,
+      &quot;choiceIds&quot;: [
+        &quot;c&quot;
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;循環増分周期2&quot;,
+      &quot;parameters&quot;: [
+        1,
+        5
+      ],
+      &quot;prediction&quot;: 1,
+      &quot;choiceIds&quot;: [
+        &quot;c&quot;
+      ]
+    }
+  ],
+  &quot;steps&quot;: [
+    {
+      &quot;text&quot;: &quot;右へ１マス、左へ２マス。この２つを繰り返します。&quot;,
+      &quot;demo&quot;: &quot;strip&quot;,
+      &quot;focus&quot;: &quot;outer&quot;,
+      &quot;samples&quot;: [
+        0,
+        1,
+        2
+      ],
+      &quot;captions&quot;: [
+        &quot;位置を確認&quot;,
+        &quot;右へ１&quot;,
+        &quot;左へ２&quot;
+      ],
+      &quot;values&quot;: [
+        4,
+        5,
+        3
+      ]
+    },
+    {
+      &quot;text&quot;: &quot;最後は右へ１マス動いたところ。次は左へ２マスです。&quot;,
+      &quot;demo&quot;: &quot;pair&quot;,
+      &quot;focus&quot;: &quot;outer&quot;,
+      &quot;from&quot;: 5,
+      &quot;to&quot;: &quot;answer&quot;,
+      &quot;values&quot;: [
+        3,
+        1
+      ]
+    }
+  ],
+  &quot;findings&quot;: []
+}</pre><p>STEP 1 右へ１マス、左へ２マス。この２つを繰り返します。</p><a href="explanations/Q30-step-01.png"><img loading="lazy" src="explanations/Q30-step-01.png" alt="Q30 STEP 1"></a><p>STEP 2 最後は右へ１マス動いたところ。次は左へ２マスです。</p><a href="explanations/Q30-step-02.png"><img loading="lazy" src="explanations/Q30-step-02.png" alt="Q30 STEP 2"></a><a href="comparisons/Q30.png"><img loading="lazy" src="comparisons/Q30.png" alt="誤答比較"></a><details><summary>アニメーション開始・途中・終了の画像</summary></details></details></article><article id="Q31"><h2>Q31 · 移動・個数</h2><p>A 問題（正解なし）</p><a href="questions/Q31.png"><img loading="lazy" src="questions/Q31.png" alt="Q31 問題"></a><details><summary>B 独立計算・正解・全STEP・誤答比較</summary><p>規則：３つ増え・１つ減る／設定正解：2／独立照合：true</p><pre>{
+  &quot;hypotheses&quot;: [
+    {
+      &quot;name&quot;: &quot;非循環増分周期2&quot;,
+      &quot;parameters&quot;: [
+        3,
+        -1
+      ],
+      &quot;prediction&quot;: 8,
+      &quot;choiceIds&quot;: [
+        &quot;b&quot;
+      ]
+    }
+  ],
+  &quot;steps&quot;: [
+    {
+      &quot;text&quot;: &quot;２→５は＋３、５→４は−１。増える番と減る番が交互です。&quot;,
+      &quot;demo&quot;: &quot;strip&quot;,
+      &quot;focus&quot;: &quot;inner&quot;,
+      &quot;samples&quot;: [
+        0,
+        1,
+        2,
+        3
+      ],
+      &quot;captions&quot;: [
+        &quot;２&quot;,
+        &quot;＋３&quot;,
+        &quot;−１&quot;,
+        &quot;＋３&quot;
+      ],
+      &quot;values&quot;: [
+        2,
+        5,
+        4,
+        7
+      ]
+    },
+    {
+      &quot;text&quot;: &quot;最後は９つ。次は１つ減らすので８つです。&quot;,
+      &quot;demo&quot;: &quot;pair&quot;,
+      &quot;focus&quot;: &quot;inner&quot;,
+      &quot;from&quot;: 5,
+      &quot;to&quot;: &quot;answer&quot;,
+      &quot;values&quot;: [
+        9,
+        8
+      ]
+    }
+  ],
+  &quot;findings&quot;: []
+}</pre><p>STEP 1 ２→５は＋３、５→４は−１。増える番と減る番が交互です。</p><a href="explanations/Q31-step-01.png"><img loading="lazy" src="explanations/Q31-step-01.png" alt="Q31 STEP 1"></a><p>STEP 2 最後は９つ。次は１つ減らすので８つです。</p><a href="explanations/Q31-step-02.png"><img loading="lazy" src="explanations/Q31-step-02.png" alt="Q31 STEP 2"></a><a href="comparisons/Q31.png"><img loading="lazy" src="comparisons/Q31.png" alt="誤答比較"></a><details><summary>アニメーション開始・途中・終了の画像</summary></details></details></article><article id="Q32"><h2>Q32 · 移動・個数</h2><p>A 問題（正解なし）</p><a href="questions/Q32.png"><img loading="lazy" src="questions/Q32.png" alt="Q32 問題"></a><details><summary>B 独立計算・正解・全STEP・誤答比較</summary><p>規則：１つ増え・２つ減る／設定正解：4／独立照合：true</p><pre>{
+  &quot;hypotheses&quot;: [
+    {
+      &quot;name&quot;: &quot;非循環増分周期2&quot;,
+      &quot;parameters&quot;: [
+        1,
+        -2
+      ],
+      &quot;prediction&quot;: 6,
+      &quot;choiceIds&quot;: [
+        &quot;d&quot;
+      ]
+    }
+  ],
+  &quot;steps&quot;: [
+    {
+      &quot;text&quot;: &quot;９→10は＋１、10→８は−２。この２つの変化を繰り返します。&quot;,
+      &quot;demo&quot;: &quot;strip&quot;,
+      &quot;focus&quot;: &quot;inner&quot;,
+      &quot;samples&quot;: [
+        0,
+        1,
+        2,
+        3
+      ],
+      &quot;captions&quot;: [
+        &quot;９&quot;,
+        &quot;＋１&quot;,
+        &quot;−２&quot;,
+        &quot;＋１&quot;
+      ],
+      &quot;values&quot;: [
+        9,
+        10,
+        8,
+        9
+      ]
+    },
+    {
+      &quot;text&quot;: &quot;最後は８つ。次は２つ減らすので６つです。&quot;,
+      &quot;demo&quot;: &quot;pair&quot;,
+      &quot;focus&quot;: &quot;inner&quot;,
+      &quot;from&quot;: 5,
+      &quot;to&quot;: &quot;answer&quot;,
+      &quot;values&quot;: [
+        8,
+        6
+      ]
+    }
+  ],
+  &quot;findings&quot;: []
+}</pre><p>STEP 1 ９→10は＋１、10→８は−２。この２つの変化を繰り返します。</p><a href="explanations/Q32-step-01.png"><img loading="lazy" src="explanations/Q32-step-01.png" alt="Q32 STEP 1"></a><p>STEP 2 最後は８つ。次は２つ減らすので６つです。</p><a href="explanations/Q32-step-02.png"><img loading="lazy" src="explanations/Q32-step-02.png" alt="Q32 STEP 2"></a><a href="comparisons/Q32.png"><img loading="lazy" src="comparisons/Q32.png" alt="誤答比較"></a><details><summary>アニメーション開始・途中・終了の画像</summary></details></details></article><article id="Q41"><h2>Q41 · 回転・反転</h2><p>A 問題（正解なし）</p><a href="questions/Q41.png"><img loading="lazy" src="questions/Q41.png" alt="Q41 問題"></a><details><summary>B 独立計算・正解・全STEP・誤答比較</summary><p>規則：90°と180°を交互に／設定正解：2／独立照合：true</p><pre>{
+  &quot;hypotheses&quot;: [
+    {
+      &quot;name&quot;: &quot;変換周期2&quot;,
+      &quot;parameters&quot;: [
+        &quot;回転90°&quot;,
+        &quot;回転180°&quot;
+      ],
+      &quot;choiceIds&quot;: [
+        &quot;b&quot;
+      ],
+      &quot;prediction&quot;: [
+        [
+          29.999999999999993,
+          -25.00000000000001
+        ],
+        [
+          30.000000000000007,
+          27.99999999999999
+        ],
+        [
+          8.000000000000004,
+          9.999999999999996
+        ],
+        [
+          7.999999999999998,
+          -7.000000000000003
+        ],
+        [
+          -13.000000000000002,
+          -6.999999999999996
+        ],
+        [
+          -12.999999999999998,
+          7.000000000000004
+        ],
+        [
+          -30,
+          7.000000000000009
+        ],
+        [
+          -30.000000000000007,
+          -24.99999999999999
+        ]
+      ]
+    }
+  ],
+  &quot;steps&quot;: [
+    {
+      &quot;text&quot;: &quot;１→２は時計回り90°です。&quot;,
+      &quot;demo&quot;: &quot;transform&quot;,
+      &quot;from&quot;: 0,
+      &quot;to&quot;: 1,
+      &quot;transform&quot;: &quot;cw&quot;,
+      &quot;focus&quot;: &quot;outer&quot;,
+      &quot;independentTarget&quot;: [
+        [
+          30,
+          -25.000000000000004
+        ],
+        [
+          30,
+          27.999999999999996
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          8,
+          -7.000000000000001
+        ],
+        [
+          -13,
+          -6.999999999999999
+        ],
+        [
+          -13,
+          7.000000000000001
+        ],
+        [
+          -30,
+          7.000000000000002
+        ],
+        [
+          -30,
+          -24.999999999999996
+        ]
+      ],
+      &quot;targetMatches&quot;: true
+    },
+    {
+      &quot;text&quot;: &quot;２→３は180°。この２つの角度を交互に繰り返します。&quot;,
+      &quot;demo&quot;: &quot;transform&quot;,
+      &quot;from&quot;: 1,
+      &quot;to&quot;: 2,
+      &quot;transform&quot;: &quot;half&quot;,
+      &quot;focus&quot;: &quot;outer&quot;,
+      &quot;independentTarget&quot;: [
+        [
+          -29.999999999999996,
+          25.000000000000007
+        ],
+        [
+          -30.000000000000004,
+          -27.999999999999993
+        ],
+        [
+          -8.000000000000002,
+          -9.999999999999998
+        ],
+        [
+          -7.999999999999999,
+          7.000000000000002
+        ],
+        [
+          13,
+          6.999999999999997
+        ],
+        [
+          13,
+          -7.000000000000003
+        ],
+        [
+          30,
+          -7.000000000000005
+        ],
+        [
+          30.000000000000004,
+          24.999999999999993
+        ]
+      ],
+      &quot;targetMatches&quot;: true
+    },
+    {
+      &quot;text&quot;: &quot;次は180°の番。270°から180°進めると90°です。&quot;,
+      &quot;demo&quot;: &quot;transform&quot;,
+      &quot;from&quot;: 5,
+      &quot;to&quot;: &quot;answer&quot;,
+      &quot;transform&quot;: &quot;half&quot;,
+      &quot;focus&quot;: &quot;outer&quot;,
+      &quot;independentTarget&quot;: [
+        [
+          29.999999999999993,
+          -25.00000000000001
+        ],
+        [
+          30.000000000000007,
+          27.99999999999999
+        ],
+        [
+          8.000000000000004,
+          9.999999999999996
+        ],
+        [
+          7.999999999999998,
+          -7.000000000000003
+        ],
+        [
+          -13.000000000000002,
+          -6.999999999999996
+        ],
+        [
+          -12.999999999999998,
+          7.000000000000004
+        ],
+        [
+          -30,
+          7.000000000000009
+        ],
+        [
+          -30.000000000000007,
+          -24.99999999999999
+        ]
+      ],
+      &quot;targetMatches&quot;: true
+    }
+  ],
+  &quot;findings&quot;: [
+    {
+      &quot;type&quot;: &quot;誤答文&quot;,
+      &quot;severity&quot;: &quot;Low&quot;,
+      &quot;detail&quot;: &quot;選択肢3は270°→180°（左90°）だが、文は「向きを逆にしています」。180°の回転方向を逆にしても同じ正解に到達するため、角度違いとの区別が不明確。正解自体は一致。&quot;
+    }
+  ]
+}</pre><p>STEP 1 １→２は時計回り90°です。</p><a href="explanations/Q41-step-01.png"><img loading="lazy" src="explanations/Q41-step-01.png" alt="Q41 STEP 1"></a><p>STEP 2 ２→３は180°。この２つの角度を交互に繰り返します。</p><a href="explanations/Q41-step-02.png"><img loading="lazy" src="explanations/Q41-step-02.png" alt="Q41 STEP 2"></a><p>STEP 3 次は180°の番。270°から180°進めると90°です。</p><a href="explanations/Q41-step-03.png"><img loading="lazy" src="explanations/Q41-step-03.png" alt="Q41 STEP 3"></a><a href="comparisons/Q41.png"><img loading="lazy" src="comparisons/Q41.png" alt="誤答比較"></a><details><summary>アニメーション開始・途中・終了の画像</summary><p><a href="motion/Q41-step-1-chromium-0ms.png">motion/Q41-step-1-chromium-0ms.png</a></p><p><a href="motion/Q41-step-1-chromium-1105ms.png">motion/Q41-step-1-chromium-1105ms.png</a></p><p><a href="motion/Q41-step-1-chromium-2600ms.png">motion/Q41-step-1-chromium-2600ms.png</a></p><p><a href="motion/Q41-step-2-chromium-0ms.png">motion/Q41-step-2-chromium-0ms.png</a></p><p><a href="motion/Q41-step-2-chromium-1105ms.png">motion/Q41-step-2-chromium-1105ms.png</a></p><p><a href="motion/Q41-step-2-chromium-2600ms.png">motion/Q41-step-2-chromium-2600ms.png</a></p><p><a href="motion/Q41-step-3-chromium-0ms.png">motion/Q41-step-3-chromium-0ms.png</a></p><p><a href="motion/Q41-step-3-chromium-1105ms.png">motion/Q41-step-3-chromium-1105ms.png</a></p><p><a href="motion/Q41-step-3-chromium-2600ms.png">motion/Q41-step-3-chromium-2600ms.png</a></p><p><a href="motion/Q41-step-1-webkit-0ms.png">motion/Q41-step-1-webkit-0ms.png</a></p><p><a href="motion/Q41-step-1-webkit-1105ms.png">motion/Q41-step-1-webkit-1105ms.png</a></p><p><a href="motion/Q41-step-1-webkit-2600ms.png">motion/Q41-step-1-webkit-2600ms.png</a></p><p><a href="motion/Q41-step-2-webkit-0ms.png">motion/Q41-step-2-webkit-0ms.png</a></p><p><a href="motion/Q41-step-2-webkit-1105ms.png">motion/Q41-step-2-webkit-1105ms.png</a></p><p><a href="motion/Q41-step-2-webkit-2600ms.png">motion/Q41-step-2-webkit-2600ms.png</a></p><p><a href="motion/Q41-step-3-webkit-0ms.png">motion/Q41-step-3-webkit-0ms.png</a></p><p><a href="motion/Q41-step-3-webkit-1105ms.png">motion/Q41-step-3-webkit-1105ms.png</a></p><p><a href="motion/Q41-step-3-webkit-2600ms.png">motion/Q41-step-3-webkit-2600ms.png</a></p></details></details></article><article id="Q42"><h2>Q42 · 回転・反転</h2><p>A 問題（正解なし）</p><a href="questions/Q42.png"><img loading="lazy" src="questions/Q42.png" alt="Q42 問題"></a><details><summary>B 独立計算・正解・全STEP・誤答比較</summary><p>規則：右135°・左90°を交互に／設定正解：3／独立照合：true</p><pre>{
+  &quot;hypotheses&quot;: [
+    {
+      &quot;name&quot;: &quot;変換周期2&quot;,
+      &quot;parameters&quot;: [
+        &quot;回転135°&quot;,
+        &quot;回転270°&quot;
+      ],
+      &quot;choiceIds&quot;: [
+        &quot;c&quot;
+      ],
+      &quot;prediction&quot;: [
+        [
+          38.890872965260115,
+          3.5355339059327235
+        ],
+        [
+          1.4142135623731105,
+          41.01219330881976
+        ],
+        [
+          -1.4142135623730907,
+          12.727922061357857
+        ],
+        [
+          10.606601717798213,
+          0.7071067811865441
+        ],
+        [
+          -4.24264068711929,
+          -14.142135623730951
+        ],
+        [
+          -14.142135623730951,
+          -4.242640687119281
+        ],
+        [
+          -26.162950903902267,
+          -16.263455967290586
+        ],
+        [
+          -3.535533905932752,
+          -38.890872965260115
+        ]
+      ]
+    }
+  ],
+  &quot;steps&quot;: [
+    {
+      &quot;text&quot;: &quot;１→２は時計回り135°です。&quot;,
+      &quot;demo&quot;: &quot;transform&quot;,
+      &quot;from&quot;: 0,
+      &quot;to&quot;: 1,
+      &quot;transform&quot;: &quot;cw135&quot;,
+      &quot;focus&quot;: &quot;outer&quot;,
+      &quot;independentTarget&quot;: [
+        [
+          38.890872965260115,
+          3.535533905932734
+        ],
+        [
+          1.4142135623730994,
+          41.012193308819754
+        ],
+        [
+          -1.414213562373094,
+          12.727922061357855
+        ],
+        [
+          10.606601717798213,
+          0.707106781186547
+        ],
+        [
+          -4.242640687119287,
+          -14.142135623730951
+        ],
+        [
+          -14.142135623730951,
+          -4.242640687119285
+        ],
+        [
+          -26.162950903902257,
+          -16.26345596729059
+        ],
+        [
+          -3.5355339059327413,
+          -38.890872965260115
+        ]
+      ],
+      &quot;targetMatches&quot;: true
+    },
+    {
+      &quot;text&quot;: &quot;２→３は反時計回り90°。２つの回転を交互に繰り返します。&quot;,
+      &quot;demo&quot;: &quot;transform&quot;,
+      &quot;from&quot;: 1,
+      &quot;to&quot;: 2,
+      &quot;transform&quot;: &quot;ccw&quot;,
+      &quot;focus&quot;: &quot;outer&quot;,
+      &quot;independentTarget&quot;: [
+        [
+          3.5355339059327364,
+          -38.890872965260115
+        ],
+        [
+          41.012193308819754,
+          -1.414213562373097
+        ],
+        [
+          12.727922061357855,
+          1.414213562373095
+        ],
+        [
+          0.7071067811865477,
+          -10.606601717798213
+        ],
+        [
+          -14.142135623730951,
+          4.2426406871192865
+        ],
+        [
+          -4.242640687119286,
+          14.142135623730951
+        ],
+        [
+          -16.26345596729059,
+          26.162950903902257
+        ],
+        [
+          -38.890872965260115,
+          3.535533905932739
+        ]
+      ],
+      &quot;targetMatches&quot;: true
+    },
+    {
+      &quot;text&quot;: &quot;最後から左へ90°回すと、135°の向きになります。&quot;,
+      &quot;demo&quot;: &quot;transform&quot;,
+      &quot;from&quot;: 5,
+      &quot;to&quot;: &quot;answer&quot;,
+      &quot;transform&quot;: &quot;ccw&quot;,
+      &quot;focus&quot;: &quot;outer&quot;,
+      &quot;independentTarget&quot;: [
+        [
+          38.890872965260115,
+          3.535533905932733
+        ],
+        [
+          1.4142135623731005,
+          41.01219330881976
+        ],
+        [
+          -1.414213562373094,
+          12.727922061357857
+        ],
+        [
+          10.606601717798213,
+          0.7071067811865468
+        ],
+        [
+          -4.2426406871192865,
+          -14.142135623730951
+        ],
+        [
+          -14.142135623730951,
+          -4.242640687119285
+        ],
+        [
+          -26.162950903902264,
+          -16.26345596729059
+        ],
+        [
+          -3.5355339059327426,
+          -38.890872965260115
+        ]
+      ],
+      &quot;targetMatches&quot;: true
+    }
+  ],
+  &quot;findings&quot;: []
+}</pre><p>STEP 1 １→２は時計回り135°です。</p><a href="explanations/Q42-step-01.png"><img loading="lazy" src="explanations/Q42-step-01.png" alt="Q42 STEP 1"></a><p>STEP 2 ２→３は反時計回り90°。２つの回転を交互に繰り返します。</p><a href="explanations/Q42-step-02.png"><img loading="lazy" src="explanations/Q42-step-02.png" alt="Q42 STEP 2"></a><p>STEP 3 最後から左へ90°回すと、135°の向きになります。</p><a href="explanations/Q42-step-03.png"><img loading="lazy" src="explanations/Q42-step-03.png" alt="Q42 STEP 3"></a><a href="comparisons/Q42.png"><img loading="lazy" src="comparisons/Q42.png" alt="誤答比較"></a><details><summary>アニメーション開始・途中・終了の画像</summary><p><a href="motion/Q42-step-1-chromium-0ms.png">motion/Q42-step-1-chromium-0ms.png</a></p><p><a href="motion/Q42-step-1-chromium-1105ms.png">motion/Q42-step-1-chromium-1105ms.png</a></p><p><a href="motion/Q42-step-1-chromium-2600ms.png">motion/Q42-step-1-chromium-2600ms.png</a></p><p><a href="motion/Q42-step-2-chromium-0ms.png">motion/Q42-step-2-chromium-0ms.png</a></p><p><a href="motion/Q42-step-2-chromium-1105ms.png">motion/Q42-step-2-chromium-1105ms.png</a></p><p><a href="motion/Q42-step-2-chromium-2600ms.png">motion/Q42-step-2-chromium-2600ms.png</a></p><p><a href="motion/Q42-step-3-chromium-0ms.png">motion/Q42-step-3-chromium-0ms.png</a></p><p><a href="motion/Q42-step-3-chromium-1105ms.png">motion/Q42-step-3-chromium-1105ms.png</a></p><p><a href="motion/Q42-step-3-chromium-2600ms.png">motion/Q42-step-3-chromium-2600ms.png</a></p><p><a href="motion/Q42-step-1-webkit-0ms.png">motion/Q42-step-1-webkit-0ms.png</a></p><p><a href="motion/Q42-step-1-webkit-1105ms.png">motion/Q42-step-1-webkit-1105ms.png</a></p><p><a href="motion/Q42-step-1-webkit-2600ms.png">motion/Q42-step-1-webkit-2600ms.png</a></p><p><a href="motion/Q42-step-2-webkit-0ms.png">motion/Q42-step-2-webkit-0ms.png</a></p><p><a href="motion/Q42-step-2-webkit-1105ms.png">motion/Q42-step-2-webkit-1105ms.png</a></p><p><a href="motion/Q42-step-2-webkit-2600ms.png">motion/Q42-step-2-webkit-2600ms.png</a></p><p><a href="motion/Q42-step-3-webkit-0ms.png">motion/Q42-step-3-webkit-0ms.png</a></p><p><a href="motion/Q42-step-3-webkit-1105ms.png">motion/Q42-step-3-webkit-1105ms.png</a></p><p><a href="motion/Q42-step-3-webkit-2600ms.png">motion/Q42-step-3-webkit-2600ms.png</a></p></details></details></article><article id="Q43"><h2>Q43 · 回転・反転</h2><p>A 問題（正解なし）</p><a href="questions/Q43.png"><img loading="lazy" src="questions/Q43.png" alt="Q43 問題"></a><details><summary>B 独立計算・正解・全STEP・誤答比較</summary><p>規則：左回転と左右反転を交互に／設定正解：3／独立照合：true</p><pre>{
+  &quot;hypotheses&quot;: [
+    {
+      &quot;name&quot;: &quot;変換周期2&quot;,
+      &quot;parameters&quot;: [
+        &quot;回転270°&quot;,
+        &quot;左右反転&quot;
+      ],
+      &quot;choiceIds&quot;: [
+        &quot;c&quot;
+      ],
+      &quot;prediction&quot;: [
+        [
+          29.999999999999996,
+          25.000000000000007
+        ],
+        [
+          30.000000000000004,
+          -27.999999999999993
+        ],
+        [
+          8.000000000000002,
+          -9.999999999999998
+        ],
+        [
+          7.999999999999999,
+          7.000000000000002
+        ],
+        [
+          -13.000000000000002,
+          6.999999999999997
+        ],
+        [
+          -12.999999999999998,
+          -7.000000000000003
+        ],
+        [
+          -30,
+          -7.000000000000005
+        ],
+        [
+          -30.000000000000004,
+          24.999999999999993
+        ]
+      ]
+    }
+  ],
+  &quot;steps&quot;: [
+    {
+      &quot;text&quot;: &quot;１→２と３→４は反時計回り90°です。&quot;,
+      &quot;demo&quot;: &quot;transform&quot;,
+      &quot;from&quot;: 0,
+      &quot;to&quot;: 1,
+      &quot;focus&quot;: &quot;outer&quot;,
+      &quot;animate&quot;: true,
+      &quot;transform&quot;: &quot;ccw&quot;,
+      &quot;independentTarget&quot;: [
+        [
+          -30,
+          24.999999999999996
+        ],
+        [
+          -30,
+          -28.000000000000004
+        ],
+        [
+          -7.999999999999999,
+          -10
+        ],
+        [
+          -8,
+          6.999999999999999
+        ],
+        [
+          13,
+          7.000000000000001
+        ],
+        [
+          13,
+          -6.999999999999999
+        ],
+        [
+          30,
+          -6.999999999999998
+        ],
+        [
+          30,
+          25.000000000000004
+        ]
+      ],
+      &quot;targetMatches&quot;: true
+    },
+    {
+      &quot;text&quot;: &quot;２→３と４→５は左右反転。最後も左右反転の番です。&quot;,
+      &quot;demo&quot;: &quot;transform&quot;,
+      &quot;from&quot;: 5,
+      &quot;to&quot;: &quot;answer&quot;,
+      &quot;focus&quot;: &quot;outer&quot;,
+      &quot;animate&quot;: true,
+      &quot;transform&quot;: &quot;mirror-x&quot;,
+      &quot;independentTarget&quot;: [
+        [
+          29.999999999999996,
+          25.000000000000007
+        ],
+        [
+          30.000000000000004,
+          -27.999999999999993
+        ],
+        [
+          8.000000000000002,
+          -9.999999999999998
+        ],
+        [
+          7.999999999999999,
+          7.000000000000002
+        ],
+        [
+          -13.000000000000002,
+          6.999999999999997
+        ],
+        [
+          -12.999999999999998,
+          -7.000000000000003
+        ],
+        [
+          -30,
+          -7.000000000000005
+        ],
+        [
+          -30.000000000000004,
+          24.999999999999993
+        ]
+      ],
+      &quot;targetMatches&quot;: true
+    }
+  ],
+  &quot;findings&quot;: []
+}</pre><p>STEP 1 １→２と３→４は反時計回り90°です。</p><a href="explanations/Q43-step-01.png"><img loading="lazy" src="explanations/Q43-step-01.png" alt="Q43 STEP 1"></a><p>STEP 2 ２→３と４→５は左右反転。最後も左右反転の番です。</p><a href="explanations/Q43-step-02.png"><img loading="lazy" src="explanations/Q43-step-02.png" alt="Q43 STEP 2"></a><a href="comparisons/Q43.png"><img loading="lazy" src="comparisons/Q43.png" alt="誤答比較"></a><details><summary>アニメーション開始・途中・終了の画像</summary><p><a href="motion/Q43-step-1-chromium-0ms.png">motion/Q43-step-1-chromium-0ms.png</a></p><p><a href="motion/Q43-step-1-chromium-1105ms.png">motion/Q43-step-1-chromium-1105ms.png</a></p><p><a href="motion/Q43-step-1-chromium-2600ms.png">motion/Q43-step-1-chromium-2600ms.png</a></p><p><a href="motion/Q43-step-2-chromium-0ms.png">motion/Q43-step-2-chromium-0ms.png</a></p><p><a href="motion/Q43-step-2-chromium-1105ms.png">motion/Q43-step-2-chromium-1105ms.png</a></p><p><a href="motion/Q43-step-2-chromium-2600ms.png">motion/Q43-step-2-chromium-2600ms.png</a></p><p><a href="motion/Q43-step-1-webkit-0ms.png">motion/Q43-step-1-webkit-0ms.png</a></p><p><a href="motion/Q43-step-1-webkit-1105ms.png">motion/Q43-step-1-webkit-1105ms.png</a></p><p><a href="motion/Q43-step-1-webkit-2600ms.png">motion/Q43-step-1-webkit-2600ms.png</a></p><p><a href="motion/Q43-step-2-webkit-0ms.png">motion/Q43-step-2-webkit-0ms.png</a></p><p><a href="motion/Q43-step-2-webkit-1105ms.png">motion/Q43-step-2-webkit-1105ms.png</a></p><p><a href="motion/Q43-step-2-webkit-2600ms.png">motion/Q43-step-2-webkit-2600ms.png</a></p></details></details></article><article id="Q46"><h2>Q46 · 回転・反転</h2><p>A 問題（正解なし）</p><a href="questions/Q46.png"><img loading="lazy" src="questions/Q46.png" alt="Q46 問題"></a><details><summary>B 独立計算・正解・全STEP・誤答比較</summary><p>規則：３つの向きの周期／設定正解：3／独立照合：true</p><pre>{
+  &quot;hypotheses&quot;: [
+    {
+      &quot;name&quot;: &quot;図形そのものの周期3&quot;,
+      &quot;choiceIds&quot;: [
+        &quot;c&quot;
+      ],
+      &quot;prediction&quot;: [
+        [
+          -25,
+          -30
+        ],
+        [
+          28,
+          -30
+        ],
+        [
+          10,
+          -8
+        ],
+        [
+          -7,
+          -8
+        ],
+        [
+          -7,
+          13
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          7,
+          30
+        ],
+        [
+          -25,
+          30
+        ]
+      ]
+    }
+  ],
+  &quot;steps&quot;: [
+    {
+      &quot;text&quot;: &quot;0°・90°・180°の３つを繰り返します。&quot;,
+      &quot;demo&quot;: &quot;strip&quot;,
+      &quot;samples&quot;: [
+        0,
+        1,
+        2
+      ],
+      &quot;focus&quot;: &quot;outer&quot;,
+      &quot;values&quot;: [
+        {
+          &quot;kind&quot;: &quot;flag&quot;,
+          &quot;direction&quot;: 0,
+          &quot;mirror&quot;: false,
+          &quot;paint&quot;: &quot;outline&quot;,
+          &quot;count&quot;: 0
+        },
+        {
+          &quot;kind&quot;: &quot;flag&quot;,
+          &quot;direction&quot;: 90,
+          &quot;mirror&quot;: false,
+          &quot;paint&quot;: &quot;outline&quot;,
+          &quot;count&quot;: 0
+        },
+        {
+          &quot;kind&quot;: &quot;flag&quot;,
+          &quot;direction&quot;: 180,
+          &quot;mirror&quot;: false,
+          &quot;paint&quot;: &quot;outline&quot;,
+          &quot;count&quot;: 0
+        }
+      ],
+      &quot;target&quot;: null
+    },
+    {
+      &quot;text&quot;: &quot;次の３つも同じ並び。次は組の最初です。&quot;,
+      &quot;demo&quot;: &quot;strip&quot;,
+      &quot;samples&quot;: [
+        3,
+        4,
+        5
+      ],
+      &quot;focus&quot;: &quot;outer&quot;,
+      &quot;values&quot;: [
+        {
+          &quot;kind&quot;: &quot;flag&quot;,
+          &quot;direction&quot;: 0,
+          &quot;mirror&quot;: false,
+          &quot;paint&quot;: &quot;outline&quot;,
+          &quot;count&quot;: 0
+        },
+        {
+          &quot;kind&quot;: &quot;flag&quot;,
+          &quot;direction&quot;: 90,
+          &quot;mirror&quot;: false,
+          &quot;paint&quot;: &quot;outline&quot;,
+          &quot;count&quot;: 0
+        },
+        {
+          &quot;kind&quot;: &quot;flag&quot;,
+          &quot;direction&quot;: 180,
+          &quot;mirror&quot;: false,
+          &quot;paint&quot;: &quot;outline&quot;,
+          &quot;count&quot;: 0
+        }
+      ],
+      &quot;target&quot;: null
+    },
+    {
+      &quot;text&quot;: &quot;180°の次は0°に戻ります。&quot;,
+      &quot;demo&quot;: &quot;pair&quot;,
+      &quot;from&quot;: 5,
+      &quot;to&quot;: &quot;answer&quot;,
+      &quot;focus&quot;: &quot;outer&quot;,
+      &quot;values&quot;: [],
+      &quot;target&quot;: {
+        &quot;kind&quot;: &quot;flag&quot;,
+        &quot;direction&quot;: 0,
+        &quot;mirror&quot;: false,
+        &quot;paint&quot;: &quot;outline&quot;,
+        &quot;count&quot;: 0
+      }
+    }
+  ],
+  &quot;findings&quot;: []
+}</pre><p>STEP 1 0°・90°・180°の３つを繰り返します。</p><a href="explanations/Q46-step-01.png"><img loading="lazy" src="explanations/Q46-step-01.png" alt="Q46 STEP 1"></a><p>STEP 2 次の３つも同じ並び。次は組の最初です。</p><a href="explanations/Q46-step-02.png"><img loading="lazy" src="explanations/Q46-step-02.png" alt="Q46 STEP 2"></a><p>STEP 3 180°の次は0°に戻ります。</p><a href="explanations/Q46-step-03.png"><img loading="lazy" src="explanations/Q46-step-03.png" alt="Q46 STEP 3"></a><a href="comparisons/Q46.png"><img loading="lazy" src="comparisons/Q46.png" alt="誤答比較"></a><details><summary>アニメーション開始・途中・終了の画像</summary></details></details></article><article id="Q47"><h2>Q47 · 移動・個数</h2><p>A 問題（正解なし）</p><a href="questions/Q47.png"><img loading="lazy" src="questions/Q47.png" alt="Q47 問題"></a><details><summary>B 独立計算・正解・全STEP・誤答比較</summary><p>規則：右１・右２・左１の周期／設定正解：3／独立照合：true</p><pre>{
+  &quot;hypotheses&quot;: [
+    {
+      &quot;name&quot;: &quot;非循環増分周期3&quot;,
+      &quot;parameters&quot;: [
+        1,
+        2,
+        -1
+      ],
+      &quot;prediction&quot;: 6,
+      &quot;choiceIds&quot;: [
+        &quot;c&quot;
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;循環増分周期3&quot;,
+      &quot;parameters&quot;: [
+        1,
+        2,
+        6
+      ],
+      &quot;prediction&quot;: 6,
+      &quot;choiceIds&quot;: [
+        &quot;c&quot;
+      ]
+    }
+  ],
+  &quot;steps&quot;: [
+    {
+      &quot;text&quot;: &quot;右１、右２、左１の３つの移動を繰り返します。&quot;,
+      &quot;demo&quot;: &quot;strip&quot;,
+      &quot;samples&quot;: [
+        0,
+        1,
+        2,
+        3
+      ],
+      &quot;focus&quot;: &quot;outer&quot;,
+      &quot;values&quot;: [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    {
+      &quot;text&quot;: &quot;４→５→６→７も同じ３つの動きです。&quot;,
+      &quot;demo&quot;: &quot;strip&quot;,
+      &quot;samples&quot;: [
+        3,
+        4,
+        5,
+        6
+      ],
+      &quot;focus&quot;: &quot;outer&quot;,
+      &quot;values&quot;: [
+        3,
+        4,
+        6,
+        5
+      ]
+    },
+    {
+      &quot;text&quot;: &quot;最後は左１。次は右１マスです。&quot;,
+      &quot;demo&quot;: &quot;pair&quot;,
+      &quot;from&quot;: 6,
+      &quot;to&quot;: &quot;answer&quot;,
+      &quot;focus&quot;: &quot;outer&quot;,
+      &quot;values&quot;: [
+        5,
+        6
+      ]
+    }
+  ],
+  &quot;findings&quot;: []
+}</pre><p>STEP 1 右１、右２、左１の３つの移動を繰り返します。</p><a href="explanations/Q47-step-01.png"><img loading="lazy" src="explanations/Q47-step-01.png" alt="Q47 STEP 1"></a><p>STEP 2 ４→５→６→７も同じ３つの動きです。</p><a href="explanations/Q47-step-02.png"><img loading="lazy" src="explanations/Q47-step-02.png" alt="Q47 STEP 2"></a><p>STEP 3 最後は左１。次は右１マスです。</p><a href="explanations/Q47-step-03.png"><img loading="lazy" src="explanations/Q47-step-03.png" alt="Q47 STEP 3"></a><a href="comparisons/Q47.png"><img loading="lazy" src="comparisons/Q47.png" alt="誤答比較"></a><details><summary>アニメーション開始・途中・終了の画像</summary></details></details></article><article id="Q50"><h2>Q50 · 移動・個数</h2><p>A 問題（正解なし）</p><a href="questions/Q50.png"><img loading="lazy" src="questions/Q50.png" alt="Q50 問題"></a><details><summary>B 独立計算・正解・全STEP・誤答比較</summary><p>規則：減る幅が１ずつ大きくなる／設定正解：4／独立照合：true</p><pre>{
+  &quot;hypotheses&quot;: [
+    {
+      &quot;name&quot;: &quot;増分の等差変化&quot;,
+      &quot;parameters&quot;: {
+        &quot;first&quot;: -1,
+        &quot;difference&quot;: -1
+      },
+      &quot;prediction&quot;: 0,
+      &quot;choiceIds&quot;: [
+        &quot;d&quot;
+      ]
+    }
+  ],
+  &quot;steps&quot;: [
+    {
+      &quot;text&quot;: &quot;減る幅は１、２、３、４と１ずつ増えます。&quot;,
+      &quot;demo&quot;: &quot;strip&quot;,
+      &quot;samples&quot;: [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      &quot;focus&quot;: &quot;inner&quot;,
+      &quot;values&quot;: [
+        15,
+        14,
+        12,
+        9,
+        5
+      ]
+    },
+    {
+      &quot;text&quot;: &quot;次は５つ減るので、印は０個です。&quot;,
+      &quot;demo&quot;: &quot;pair&quot;,
+      &quot;from&quot;: 4,
+      &quot;to&quot;: &quot;answer&quot;,
+      &quot;focus&quot;: &quot;inner&quot;,
+      &quot;values&quot;: [
+        5,
+        0
+      ]
+    }
+  ],
+  &quot;findings&quot;: [
+    {
+      &quot;type&quot;: &quot;可読性・操作理解&quot;,
+      &quot;severity&quot;: &quot;Human Review&quot;,
+      &quot;detail&quot;: &quot;正解は印0個。空の選択肢が表示欠落ではなく0個と理解できるか、人の確認が必要。&quot;
+    }
+  ]
+}</pre><p>STEP 1 減る幅は１、２、３、４と１ずつ増えます。</p><a href="explanations/Q50-step-01.png"><img loading="lazy" src="explanations/Q50-step-01.png" alt="Q50 STEP 1"></a><p>STEP 2 次は５つ減るので、印は０個です。</p><a href="explanations/Q50-step-02.png"><img loading="lazy" src="explanations/Q50-step-02.png" alt="Q50 STEP 2"></a><a href="comparisons/Q50.png"><img loading="lazy" src="comparisons/Q50.png" alt="誤答比較"></a><details><summary>アニメーション開始・途中・終了の画像</summary></details></details></article><article id="Q57"><h2>Q57 · 重ね合わせ</h2><p>A 問題（正解なし）</p><a href="questions/Q57.png"><img loading="lazy" src="questions/Q57.png" alt="Q57 問題"></a><details><summary>B 独立計算・正解・全STEP・誤答比較</summary><p>規則：２番目を回してから重ねる／設定正解：2／独立照合：true</p><pre>{
+  &quot;hypotheses&quot;: [
+    {
+      &quot;name&quot;: &quot;集合演算＋位置変換&quot;,
+      &quot;parameters&quot;: {
+        &quot;operation&quot;: &quot;OR&quot;,
+        &quot;pre&quot;: 90,
+        &quot;preTarget&quot;: 1,
+        &quot;rotation&quot;: 0,
+        &quot;shift&quot;: 0,
+        &quot;keep&quot;: false,
+        &quot;order&quot;: &quot;rotate-shift&quot;
+      },
+      &quot;complexity&quot;: 2,
+      &quot;prediction&quot;: [
+        2,
+        3,
+        6
+      ],
+      &quot;choiceIds&quot;: [
+        &quot;b&quot;
+      ],
+      &quot;minimumComplexity&quot;: true
+    },
+    {
+      &quot;name&quot;: &quot;集合演算＋位置変換&quot;,
+      &quot;parameters&quot;: {
+        &quot;operation&quot;: &quot;OR&quot;,
+        &quot;pre&quot;: 270,
+        &quot;preTarget&quot;: 0,
+        &quot;rotation&quot;: 90,
+        &quot;shift&quot;: 0,
+        &quot;keep&quot;: false,
+        &quot;order&quot;: &quot;rotate-shift&quot;
+      },
+      &quot;complexity&quot;: 3,
+      &quot;prediction&quot;: [
+        2,
+        3,
+        6
+      ],
+      &quot;choiceIds&quot;: [
+        &quot;b&quot;
+      ],
+      &quot;minimumComplexity&quot;: false
+    },
+    {
+      &quot;name&quot;: &quot;集合演算＋位置変換&quot;,
+      &quot;parameters&quot;: {
+        &quot;operation&quot;: &quot;XOR&quot;,
+        &quot;pre&quot;: 90,
+        &quot;preTarget&quot;: 1,
+        &quot;rotation&quot;: 0,
+        &quot;shift&quot;: 0,
+        &quot;keep&quot;: false,
+        &quot;order&quot;: &quot;rotate-shift&quot;
+      },
+      &quot;complexity&quot;: 2,
+      &quot;prediction&quot;: [
+        3,
+        6
+      ],
+      &quot;choiceIds&quot;: [],
+      &quot;minimumComplexity&quot;: true
+    },
+    {
+      &quot;name&quot;: &quot;集合演算＋位置変換&quot;,
+      &quot;parameters&quot;: {
+        &quot;operation&quot;: &quot;XOR&quot;,
+        &quot;pre&quot;: 270,
+        &quot;preTarget&quot;: 0,
+        &quot;rotation&quot;: 90,
+        &quot;shift&quot;: 0,
+        &quot;keep&quot;: false,
+        &quot;order&quot;: &quot;rotate-shift&quot;
+      },
+      &quot;complexity&quot;: 3,
+      &quot;prediction&quot;: [
+        3,
+        6
+      ],
+      &quot;choiceIds&quot;: [],
+      &quot;minimumComplexity&quot;: false
+    }
+  ],
+  &quot;steps&quot;: [
+    {
+      &quot;text&quot;: &quot;先に、２番目の図だけを時計回り90°回します。&quot;,
+      &quot;demo&quot;: &quot;recipe&quot;,
+      &quot;stage&quot;: &quot;pre&quot;,
+      &quot;row&quot;: 1,
+      &quot;expected&quot;: [
+        1,
+        2
+      ],
+      &quot;states&quot;: {
+        &quot;prepared&quot;: [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        &quot;merged&quot;: [
+          0,
+          1,
+          2,
+          4
+        ],
+        &quot;rotated&quot;: [
+          0,
+          1,
+          2,
+          4
+        ],
+        &quot;shifted&quot;: [
+          0,
+          1,
+          2,
+          4
+        ],
+        &quot;result&quot;: [
+          0,
+          1,
+          2,
+          4
+        ]
+      }
+    },
+    {
+      &quot;text&quot;: &quot;どちらかにある印を残します。&quot;,
+      &quot;demo&quot;: &quot;recipe&quot;,
+      &quot;stage&quot;: &quot;merge&quot;,
+      &quot;row&quot;: 1,
+      &quot;expected&quot;: [
+        0,
+        1,
+        2,
+        4
+      ],
+      &quot;states&quot;: {
+        &quot;prepared&quot;: [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        &quot;merged&quot;: [
+          0,
+          1,
+          2,
+          4
+        ],
+        &quot;rotated&quot;: [
+          0,
+          1,
+          2,
+          4
+        ],
+        &quot;shifted&quot;: [
+          0,
+          1,
+          2,
+          4
+        ],
+        &quot;result&quot;: [
+          0,
+          1,
+          2,
+          4
+        ]
+      }
+    },
+    {
+      &quot;text&quot;: &quot;最後の行も同じ順です。先に、２番目の図だけを時計回り90°回します。&quot;,
+      &quot;demo&quot;: &quot;recipe&quot;,
+      &quot;stage&quot;: &quot;pre&quot;,
+      &quot;row&quot;: 3,
+      &quot;expected&quot;: [
+        2,
+        3
+      ],
+      &quot;states&quot;: {
+        &quot;prepared&quot;: [
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        &quot;merged&quot;: [
+          2,
+          3,
+          6
+        ],
+        &quot;rotated&quot;: [
+          2,
+          3,
+          6
+        ],
+        &quot;shifted&quot;: [
+          2,
+          3,
+          6
+        ],
+        &quot;result&quot;: [
+          2,
+          3,
+          6
+        ]
+      }
+    },
+    {
+      &quot;text&quot;: &quot;最後の行も同じ順です。どちらかにある印を残します。&quot;,
+      &quot;demo&quot;: &quot;recipe&quot;,
+      &quot;stage&quot;: &quot;merge&quot;,
+      &quot;row&quot;: 3,
+      &quot;expected&quot;: [
+        2,
+        3,
+        6
+      ],
+      &quot;states&quot;: {
+        &quot;prepared&quot;: [
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        &quot;merged&quot;: [
+          2,
+          3,
+          6
+        ],
+        &quot;rotated&quot;: [
+          2,
+          3,
+          6
+        ],
+        &quot;shifted&quot;: [
+          2,
+          3,
+          6
+        ],
+        &quot;result&quot;: [
+          2,
+          3,
+          6
+        ]
+      }
+    },
+    {
+      &quot;text&quot;: &quot;見本の２行と同じ操作で、右下を埋めます。&quot;,
+      &quot;demo&quot;: &quot;answer&quot;,
+      &quot;stage&quot;: &quot;answer&quot;,
+      &quot;row&quot;: 3,
+      &quot;expected&quot;: [
+        2,
+        3,
+        6
+      ],
+      &quot;states&quot;: {
+        &quot;prepared&quot;: [
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        &quot;merged&quot;: [
+          2,
+          3,
+          6
+        ],
+        &quot;rotated&quot;: [
+          2,
+          3,
+          6
+        ],
+        &quot;shifted&quot;: [
+          2,
+          3,
+          6
+        ],
+        &quot;result&quot;: [
+          2,
+          3,
+          6
+        ]
+      }
+    }
+  ],
+  &quot;findings&quot;: [
+    {
+      &quot;type&quot;: &quot;問題品質・盤面情報不足&quot;,
+      &quot;severity&quot;: &quot;要Human Review（優先）&quot;,
+      &quot;detail&quot;: &quot;同じ最小操作数の候補が上2行の見本をすべて満たすのに、空欄へ異なるセルを予測する。別の予測が選択肢にないことは、盤面からの規則の一意性を保証しない。&quot;,
+      &quot;candidates&quot;: [
+        {
+          &quot;name&quot;: &quot;集合演算＋位置変換&quot;,
+          &quot;parameters&quot;: {
+            &quot;operation&quot;: &quot;XOR&quot;,
+            &quot;pre&quot;: 90,
+            &quot;preTarget&quot;: 1,
+            &quot;rotation&quot;: 0,
+            &quot;shift&quot;: 0,
+            &quot;keep&quot;: false,
+            &quot;order&quot;: &quot;rotate-shift&quot;
+          },
+          &quot;complexity&quot;: 2,
+          &quot;prediction&quot;: [
+            3,
+            6
+          ],
+          &quot;choiceIds&quot;: [],
+          &quot;minimumComplexity&quot;: true
+        }
+      ]
+    },
+    {
+      &quot;type&quot;: &quot;問題品質・複雑な別解候補&quot;,
+      &quot;severity&quot;: &quot;要Human Review・自然さ未判定&quot;,
+      &quot;detail&quot;: &quot;追加の変換を許すと、見本を満たし別の空欄配置を予測する候補あり。選択肢外でも隠さず記録し、自然さは人が判定する。&quot;,
+      &quot;candidates&quot;: [
+        {
+          &quot;name&quot;: &quot;集合演算＋位置変換&quot;,
+          &quot;parameters&quot;: {
+            &quot;operation&quot;: &quot;XOR&quot;,
+            &quot;pre&quot;: 270,
+            &quot;preTarget&quot;: 0,
+            &quot;rotation&quot;: 90,
+            &quot;shift&quot;: 0,
+            &quot;keep&quot;: false,
+            &quot;order&quot;: &quot;rotate-shift&quot;
+          },
+          &quot;complexity&quot;: 3,
+          &quot;prediction&quot;: [
+            3,
+            6
+          ],
+          &quot;choiceIds&quot;: [],
+          &quot;minimumComplexity&quot;: false
+        }
+      ]
+    },
+    {
+      &quot;type&quot;: &quot;レビュー画面とアプリの説明差&quot;,
+      &quot;severity&quot;: &quot;Medium&quot;,
+      &quot;detail&quot;: &quot;統合レビューはinsights-content.jsを読み込まないため、選択肢4の誤答文が通常アプリの改善済み文と異なる。旧レビュー画像だけで評価を確定しない。&quot;,
+      &quot;differences&quot;: [
+        {
+          &quot;choiceId&quot;: &quot;d&quot;,
+          &quot;review&quot;: &quot;回す方向は時計回りです。&quot;,
+          &quot;app&quot;: &quot;左の図の印は含められています。２番目を回した結果と、余分な印を比べます。&quot;
+        }
+      ]
+    }
+  ]
+}</pre><p>STEP 1 先に、２番目の図だけを時計回り90°回します。</p><a href="explanations/Q57-step-01.png"><img loading="lazy" src="explanations/Q57-step-01.png" alt="Q57 STEP 1"></a><p>STEP 2 どちらかにある印を残します。</p><a href="explanations/Q57-step-02.png"><img loading="lazy" src="explanations/Q57-step-02.png" alt="Q57 STEP 2"></a><p>STEP 3 最後の行も同じ順です。先に、２番目の図だけを時計回り90°回します。</p><a href="explanations/Q57-step-03.png"><img loading="lazy" src="explanations/Q57-step-03.png" alt="Q57 STEP 3"></a><p>STEP 4 最後の行も同じ順です。どちらかにある印を残します。</p><a href="explanations/Q57-step-04.png"><img loading="lazy" src="explanations/Q57-step-04.png" alt="Q57 STEP 4"></a><p>STEP 5 見本の２行と同じ操作で、右下を埋めます。</p><a href="explanations/Q57-step-05.png"><img loading="lazy" src="explanations/Q57-step-05.png" alt="Q57 STEP 5"></a><a href="comparisons/Q57.png"><img loading="lazy" src="comparisons/Q57.png" alt="誤答比較"></a><details><summary>アニメーション開始・途中・終了の画像</summary><p><a href="motion/Q57-step-1-chromium-0ms.png">motion/Q57-step-1-chromium-0ms.png</a></p><p><a href="motion/Q57-step-1-chromium-1105ms.png">motion/Q57-step-1-chromium-1105ms.png</a></p><p><a href="motion/Q57-step-1-chromium-2600ms.png">motion/Q57-step-1-chromium-2600ms.png</a></p><p><a href="motion/Q57-step-3-chromium-0ms.png">motion/Q57-step-3-chromium-0ms.png</a></p><p><a href="motion/Q57-step-3-chromium-1105ms.png">motion/Q57-step-3-chromium-1105ms.png</a></p><p><a href="motion/Q57-step-3-chromium-2600ms.png">motion/Q57-step-3-chromium-2600ms.png</a></p><p><a href="motion/Q57-step-1-webkit-0ms.png">motion/Q57-step-1-webkit-0ms.png</a></p><p><a href="motion/Q57-step-1-webkit-1105ms.png">motion/Q57-step-1-webkit-1105ms.png</a></p><p><a href="motion/Q57-step-1-webkit-2600ms.png">motion/Q57-step-1-webkit-2600ms.png</a></p><p><a href="motion/Q57-step-3-webkit-0ms.png">motion/Q57-step-3-webkit-0ms.png</a></p><p><a href="motion/Q57-step-3-webkit-1105ms.png">motion/Q57-step-3-webkit-1105ms.png</a></p><p><a href="motion/Q57-step-3-webkit-2600ms.png">motion/Q57-step-3-webkit-2600ms.png</a></p></details></details></article><article id="Q58"><h2>Q58 · 重ね合わせ</h2><p>A 問題（正解なし）</p><a href="questions/Q58.png"><img loading="lazy" src="questions/Q58.png" alt="Q58 問題"></a><details><summary>B 独立計算・正解・全STEP・誤答比較</summary><p>規則：集めて中央の段だけ残す／設定正解：3／独立照合：true</p><pre>{
+  &quot;hypotheses&quot;: [
+    {
+      &quot;name&quot;: &quot;集合演算＋位置変換&quot;,
+      &quot;parameters&quot;: {
+        &quot;operation&quot;: &quot;OR&quot;,
+        &quot;pre&quot;: 0,
+        &quot;preTarget&quot;: -1,
+        &quot;rotation&quot;: 0,
+        &quot;shift&quot;: 0,
+        &quot;keep&quot;: true,
+        &quot;order&quot;: &quot;rotate-shift&quot;
+      },
+      &quot;complexity&quot;: 2,
+      &quot;prediction&quot;: [
+        4,
+        5
+      ],
+      &quot;choiceIds&quot;: [
+        &quot;c&quot;
+      ],
+      &quot;minimumComplexity&quot;: true
+    },
+    {
+      &quot;name&quot;: &quot;集合演算＋位置変換&quot;,
+      &quot;parameters&quot;: {
+        &quot;operation&quot;: &quot;OR&quot;,
+        &quot;pre&quot;: 0,
+        &quot;preTarget&quot;: -1,
+        &quot;rotation&quot;: 180,
+        &quot;shift&quot;: 1,
+        &quot;keep&quot;: true,
+        &quot;order&quot;: &quot;shift-rotate&quot;
+      },
+      &quot;complexity&quot;: 4,
+      &quot;prediction&quot;: [
+        3,
+        5
+      ],
+      &quot;choiceIds&quot;: [],
+      &quot;minimumComplexity&quot;: false
+    },
+    {
+      &quot;name&quot;: &quot;集合演算＋位置変換&quot;,
+      &quot;parameters&quot;: {
+        &quot;operation&quot;: &quot;OR&quot;,
+        &quot;pre&quot;: 0,
+        &quot;preTarget&quot;: -1,
+        &quot;rotation&quot;: 180,
+        &quot;shift&quot;: 2,
+        &quot;keep&quot;: true,
+        &quot;order&quot;: &quot;rotate-shift&quot;
+      },
+      &quot;complexity&quot;: 4,
+      &quot;prediction&quot;: [
+        3,
+        5
+      ],
+      &quot;choiceIds&quot;: [],
+      &quot;minimumComplexity&quot;: false
+    },
+    {
+      &quot;name&quot;: &quot;集合演算＋位置変換&quot;,
+      &quot;parameters&quot;: {
+        &quot;operation&quot;: &quot;OR&quot;,
+        &quot;pre&quot;: 90,
+        &quot;preTarget&quot;: 1,
+        &quot;rotation&quot;: 0,
+        &quot;shift&quot;: 0,
+        &quot;keep&quot;: true,
+        &quot;order&quot;: &quot;rotate-shift&quot;
+      },
+      &quot;complexity&quot;: 3,
+      &quot;prediction&quot;: [
+        4,
+        5
+      ],
+      &quot;choiceIds&quot;: [
+        &quot;c&quot;
+      ],
+      &quot;minimumComplexity&quot;: false
+    },
+    {
+      &quot;name&quot;: &quot;集合演算＋位置変換&quot;,
+      &quot;parameters&quot;: {
+        &quot;operation&quot;: &quot;OR&quot;,
+        &quot;pre&quot;: 90,
+        &quot;preTarget&quot;: 1,
+        &quot;rotation&quot;: 180,
+        &quot;shift&quot;: 1,
+        &quot;keep&quot;: true,
+        &quot;order&quot;: &quot;shift-rotate&quot;
+      },
+      &quot;complexity&quot;: 5,
+      &quot;prediction&quot;: [
+        3,
+        5
+      ],
+      &quot;choiceIds&quot;: [],
+      &quot;minimumComplexity&quot;: false
+    },
+    {
+      &quot;name&quot;: &quot;集合演算＋位置変換&quot;,
+      &quot;parameters&quot;: {
+        &quot;operation&quot;: &quot;OR&quot;,
+        &quot;pre&quot;: 90,
+        &quot;preTarget&quot;: 1,
+        &quot;rotation&quot;: 180,
+        &quot;shift&quot;: 2,
+        &quot;keep&quot;: true,
+        &quot;order&quot;: &quot;rotate-shift&quot;
+      },
+      &quot;complexity&quot;: 5,
+      &quot;prediction&quot;: [
+        3,
+        5
+      ],
+      &quot;choiceIds&quot;: [],
+      &quot;minimumComplexity&quot;: false
+    },
+    {
+      &quot;name&quot;: &quot;集合演算＋位置変換&quot;,
+      &quot;parameters&quot;: {
+        &quot;operation&quot;: &quot;OR&quot;,
+        &quot;pre&quot;: 270,
+        &quot;preTarget&quot;: 0,
+        &quot;rotation&quot;: 90,
+        &quot;shift&quot;: 0,
+        &quot;keep&quot;: true,
+        &quot;order&quot;: &quot;rotate-shift&quot;
+      },
+      &quot;complexity&quot;: 4,
+      &quot;prediction&quot;: [
+        4,
+        5
+      ],
+      &quot;choiceIds&quot;: [
+        &quot;c&quot;
+      ],
+      &quot;minimumComplexity&quot;: false
+    },
+    {
+      &quot;name&quot;: &quot;集合演算＋位置変換&quot;,
+      &quot;parameters&quot;: {
+        &quot;operation&quot;: &quot;OR&quot;,
+        &quot;pre&quot;: 270,
+        &quot;preTarget&quot;: 0,
+        &quot;rotation&quot;: 270,
+        &quot;shift&quot;: 2,
+        &quot;keep&quot;: true,
+        &quot;order&quot;: &quot;rotate-shift&quot;
+      },
+      &quot;complexity&quot;: 5,
+      &quot;prediction&quot;: [
+        3,
+        5
+      ],
+      &quot;choiceIds&quot;: [],
+      &quot;minimumComplexity&quot;: false
+    }
+  ],
+  &quot;steps&quot;: [
+    {
+      &quot;text&quot;: &quot;どちらかにある印を残します。&quot;,
+      &quot;demo&quot;: &quot;recipe&quot;,
+      &quot;stage&quot;: &quot;merge&quot;,
+      &quot;row&quot;: 1,
+      &quot;expected&quot;: [
+        0,
+        1,
+        3,
+        4,
+        5
+      ],
+      &quot;states&quot;: {
+        &quot;prepared&quot;: [
+          [
+            0,
+            3,
+            4
+          ],
+          [
+            1,
+            4,
+            5
+          ]
+        ],
+        &quot;merged&quot;: [
+          0,
+          1,
+          3,
+          4,
+          5
+        ],
+        &quot;rotated&quot;: [
+          0,
+          1,
+          3,
+          4,
+          5
+        ],
+        &quot;shifted&quot;: [
+          0,
+          1,
+          3,
+          4,
+          5
+        ],
+        &quot;result&quot;: [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      &quot;text&quot;: &quot;そのあと、中央の段にある印だけを残します。&quot;,
+      &quot;demo&quot;: &quot;recipe&quot;,
+      &quot;stage&quot;: &quot;post&quot;,
+      &quot;row&quot;: 1,
+      &quot;expected&quot;: [
+        3,
+        4,
+        5
+      ],
+      &quot;states&quot;: {
+        &quot;prepared&quot;: [
+          [
+            0,
+            3,
+            4
+          ],
+          [
+            1,
+            4,
+            5
+          ]
+        ],
+        &quot;merged&quot;: [
+          0,
+          1,
+          3,
+          4,
+          5
+        ],
+        &quot;rotated&quot;: [
+          0,
+          1,
+          3,
+          4,
+          5
+        ],
+        &quot;shifted&quot;: [
+          0,
+          1,
+          3,
+          4,
+          5
+        ],
+        &quot;result&quot;: [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      &quot;text&quot;: &quot;最後の行も同じ順です。どちらかにある印を残します。&quot;,
+      &quot;demo&quot;: &quot;recipe&quot;,
+      &quot;stage&quot;: &quot;merge&quot;,
+      &quot;row&quot;: 3,
+      &quot;expected&quot;: [
+        0,
+        1,
+        4,
+        5,
+        6
+      ],
+      &quot;states&quot;: {
+        &quot;prepared&quot;: [
+          [
+            0,
+            4,
+            6
+          ],
+          [
+            1,
+            4,
+            5
+          ]
+        ],
+        &quot;merged&quot;: [
+          0,
+          1,
+          4,
+          5,
+          6
+        ],
+        &quot;rotated&quot;: [
+          0,
+          1,
+          4,
+          5,
+          6
+        ],
+        &quot;shifted&quot;: [
+          0,
+          1,
+          4,
+          5,
+          6
+        ],
+        &quot;result&quot;: [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      &quot;text&quot;: &quot;最後の行も同じ順です。そのあと、中央の段にある印だけを残します。&quot;,
+      &quot;demo&quot;: &quot;recipe&quot;,
+      &quot;stage&quot;: &quot;post&quot;,
+      &quot;row&quot;: 3,
+      &quot;expected&quot;: [
+        4,
+        5
+      ],
+      &quot;states&quot;: {
+        &quot;prepared&quot;: [
+          [
+            0,
+            4,
+            6
+          ],
+          [
+            1,
+            4,
+            5
+          ]
+        ],
+        &quot;merged&quot;: [
+          0,
+          1,
+          4,
+          5,
+          6
+        ],
+        &quot;rotated&quot;: [
+          0,
+          1,
+          4,
+          5,
+          6
+        ],
+        &quot;shifted&quot;: [
+          0,
+          1,
+          4,
+          5,
+          6
+        ],
+        &quot;result&quot;: [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      &quot;text&quot;: &quot;見本の２行と同じ操作で、右下を埋めます。&quot;,
+      &quot;demo&quot;: &quot;answer&quot;,
+      &quot;stage&quot;: &quot;answer&quot;,
+      &quot;row&quot;: 3,
+      &quot;expected&quot;: [
+        4,
+        5
+      ],
+      &quot;states&quot;: {
+        &quot;prepared&quot;: [
+          [
+            0,
+            4,
+            6
+          ],
+          [
+            1,
+            4,
+            5
+          ]
+        ],
+        &quot;merged&quot;: [
+          0,
+          1,
+          4,
+          5,
+          6
+        ],
+        &quot;rotated&quot;: [
+          0,
+          1,
+          4,
+          5,
+          6
+        ],
+        &quot;shifted&quot;: [
+          0,
+          1,
+          4,
+          5,
+          6
+        ],
+        &quot;result&quot;: [
+          4,
+          5
+        ]
+      }
+    }
+  ],
+  &quot;findings&quot;: [
+    {
+      &quot;type&quot;: &quot;問題品質・複雑な別解候補&quot;,
+      &quot;severity&quot;: &quot;要Human Review・自然さ未判定&quot;,
+      &quot;detail&quot;: &quot;追加の変換を許すと、見本を満たし別の空欄配置を予測する候補あり。選択肢外でも隠さず記録し、自然さは人が判定する。&quot;,
+      &quot;candidates&quot;: [
+        {
+          &quot;name&quot;: &quot;集合演算＋位置変換&quot;,
+          &quot;parameters&quot;: {
+            &quot;operation&quot;: &quot;OR&quot;,
+            &quot;pre&quot;: 0,
+            &quot;preTarget&quot;: -1,
+            &quot;rotation&quot;: 180,
+            &quot;shift&quot;: 1,
+            &quot;keep&quot;: true,
+            &quot;order&quot;: &quot;shift-rotate&quot;
+          },
+          &quot;complexity&quot;: 4,
+          &quot;prediction&quot;: [
+            3,
+            5
+          ],
+          &quot;choiceIds&quot;: [],
+          &quot;minimumComplexity&quot;: false
+        },
+        {
+          &quot;name&quot;: &quot;集合演算＋位置変換&quot;,
+          &quot;parameters&quot;: {
+            &quot;operation&quot;: &quot;OR&quot;,
+            &quot;pre&quot;: 0,
+            &quot;preTarget&quot;: -1,
+            &quot;rotation&quot;: 180,
+            &quot;shift&quot;: 2,
+            &quot;keep&quot;: true,
+            &quot;order&quot;: &quot;rotate-shift&quot;
+          },
+          &quot;complexity&quot;: 4,
+          &quot;prediction&quot;: [
+            3,
+            5
+          ],
+          &quot;choiceIds&quot;: [],
+          &quot;minimumComplexity&quot;: false
+        },
+        {
+          &quot;name&quot;: &quot;集合演算＋位置変換&quot;,
+          &quot;parameters&quot;: {
+            &quot;operation&quot;: &quot;OR&quot;,
+            &quot;pre&quot;: 90,
+            &quot;preTarget&quot;: 1,
+            &quot;rotation&quot;: 180,
+            &quot;shift&quot;: 1,
+            &quot;keep&quot;: true,
+            &quot;order&quot;: &quot;shift-rotate&quot;
+          },
+          &quot;complexity&quot;: 5,
+          &quot;prediction&quot;: [
+            3,
+            5
+          ],
+          &quot;choiceIds&quot;: [],
+          &quot;minimumComplexity&quot;: false
+        },
+        {
+          &quot;name&quot;: &quot;集合演算＋位置変換&quot;,
+          &quot;parameters&quot;: {
+            &quot;operation&quot;: &quot;OR&quot;,
+            &quot;pre&quot;: 90,
+            &quot;preTarget&quot;: 1,
+            &quot;rotation&quot;: 180,
+            &quot;shift&quot;: 2,
+            &quot;keep&quot;: true,
+            &quot;order&quot;: &quot;rotate-shift&quot;
+          },
+          &quot;complexity&quot;: 5,
+          &quot;prediction&quot;: [
+            3,
+            5
+          ],
+          &quot;choiceIds&quot;: [],
+          &quot;minimumComplexity&quot;: false
+        },
+        {
+          &quot;name&quot;: &quot;集合演算＋位置変換&quot;,
+          &quot;parameters&quot;: {
+            &quot;operation&quot;: &quot;OR&quot;,
+            &quot;pre&quot;: 270,
+            &quot;preTarget&quot;: 0,
+            &quot;rotation&quot;: 270,
+            &quot;shift&quot;: 2,
+            &quot;keep&quot;: true,
+            &quot;order&quot;: &quot;rotate-shift&quot;
+          },
+          &quot;complexity&quot;: 5,
+          &quot;prediction&quot;: [
+            3,
+            5
+          ],
+          &quot;choiceIds&quot;: [],
+          &quot;minimumComplexity&quot;: false
+        }
+      ]
+    }
+  ]
+}</pre><p>STEP 1 どちらかにある印を残します。</p><a href="explanations/Q58-step-01.png"><img loading="lazy" src="explanations/Q58-step-01.png" alt="Q58 STEP 1"></a><p>STEP 2 そのあと、中央の段にある印だけを残します。</p><a href="explanations/Q58-step-02.png"><img loading="lazy" src="explanations/Q58-step-02.png" alt="Q58 STEP 2"></a><p>STEP 3 最後の行も同じ順です。どちらかにある印を残します。</p><a href="explanations/Q58-step-03.png"><img loading="lazy" src="explanations/Q58-step-03.png" alt="Q58 STEP 3"></a><p>STEP 4 最後の行も同じ順です。そのあと、中央の段にある印だけを残します。</p><a href="explanations/Q58-step-04.png"><img loading="lazy" src="explanations/Q58-step-04.png" alt="Q58 STEP 4"></a><p>STEP 5 見本の２行と同じ操作で、右下を埋めます。</p><a href="explanations/Q58-step-05.png"><img loading="lazy" src="explanations/Q58-step-05.png" alt="Q58 STEP 5"></a><a href="comparisons/Q58.png"><img loading="lazy" src="comparisons/Q58.png" alt="誤答比較"></a><details><summary>アニメーション開始・途中・終了の画像</summary><p><a href="motion/Q58-step-2-chromium-0ms.png">motion/Q58-step-2-chromium-0ms.png</a></p><p><a href="motion/Q58-step-2-chromium-1105ms.png">motion/Q58-step-2-chromium-1105ms.png</a></p><p><a href="motion/Q58-step-2-chromium-2600ms.png">motion/Q58-step-2-chromium-2600ms.png</a></p><p><a href="motion/Q58-step-4-chromium-0ms.png">motion/Q58-step-4-chromium-0ms.png</a></p><p><a href="motion/Q58-step-4-chromium-1105ms.png">motion/Q58-step-4-chromium-1105ms.png</a></p><p><a href="motion/Q58-step-4-chromium-2600ms.png">motion/Q58-step-4-chromium-2600ms.png</a></p><p><a href="motion/Q58-step-2-webkit-0ms.png">motion/Q58-step-2-webkit-0ms.png</a></p><p><a href="motion/Q58-step-2-webkit-1105ms.png">motion/Q58-step-2-webkit-1105ms.png</a></p><p><a href="motion/Q58-step-2-webkit-2600ms.png">motion/Q58-step-2-webkit-2600ms.png</a></p><p><a href="motion/Q58-step-4-webkit-0ms.png">motion/Q58-step-4-webkit-0ms.png</a></p><p><a href="motion/Q58-step-4-webkit-1105ms.png">motion/Q58-step-4-webkit-1105ms.png</a></p><p><a href="motion/Q58-step-4-webkit-2600ms.png">motion/Q58-step-4-webkit-2600ms.png</a></p></details></details></article><article id="Q62"><h2>Q62 · 複数ルール</h2><p>A 問題（正解なし）</p><a href="questions/Q62.png"><img loading="lazy" src="questions/Q62.png" alt="Q62 問題"></a><details><summary>B 独立計算・正解・全STEP・誤答比較</summary><p>規則：印を集めて右へ送る／設定正解：2／独立照合：true</p><pre>{
+  &quot;hypotheses&quot;: [
+    {
+      &quot;name&quot;: &quot;集合演算＋位置変換&quot;,
+      &quot;parameters&quot;: {
+        &quot;operation&quot;: &quot;OR&quot;,
+        &quot;pre&quot;: 0,
+        &quot;preTarget&quot;: -1,
+        &quot;rotation&quot;: 0,
+        &quot;shift&quot;: 1,
+        &quot;keep&quot;: false,
+        &quot;order&quot;: &quot;rotate-shift&quot;
+      },
+      &quot;complexity&quot;: 2,
+      &quot;prediction&quot;: [
+        0,
+        1,
+        3,
+        6
+      ],
+      &quot;choiceIds&quot;: [
+        &quot;b&quot;
+      ],
+      &quot;minimumComplexity&quot;: true
+    }
+  ],
+  &quot;steps&quot;: [
+    {
+      &quot;text&quot;: &quot;どちらかにある印を残します。&quot;,
+      &quot;demo&quot;: &quot;recipe&quot;,
+      &quot;stage&quot;: &quot;merge&quot;,
+      &quot;row&quot;: 1,
+      &quot;expected&quot;: [
+        0,
+        3,
+        7
+      ],
+      &quot;states&quot;: {
+        &quot;prepared&quot;: [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        &quot;merged&quot;: [
+          0,
+          3,
+          7
+        ],
+        &quot;rotated&quot;: [
+          0,
+          3,
+          7
+        ],
+        &quot;shifted&quot;: [
+          1,
+          4,
+          8
+        ],
+        &quot;result&quot;: [
+          1,
+          4,
+          8
+        ]
+      }
+    },
+    {
+      &quot;text&quot;: &quot;そのあと、残った印を右へ１マス。端の次は左端です。&quot;,
+      &quot;demo&quot;: &quot;recipe&quot;,
+      &quot;stage&quot;: &quot;shift&quot;,
+      &quot;row&quot;: 1,
+      &quot;expected&quot;: [
+        1,
+        4,
+        8
+      ],
+      &quot;states&quot;: {
+        &quot;prepared&quot;: [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        &quot;merged&quot;: [
+          0,
+          3,
+          7
+        ],
+        &quot;rotated&quot;: [
+          0,
+          3,
+          7
+        ],
+        &quot;shifted&quot;: [
+          1,
+          4,
+          8
+        ],
+        &quot;result&quot;: [
+          1,
+          4,
+          8
+        ]
+      }
+    },
+    {
+      &quot;text&quot;: &quot;最後の行も同じ順です。どちらかにある印を残します。&quot;,
+      &quot;demo&quot;: &quot;recipe&quot;,
+      &quot;stage&quot;: &quot;merge&quot;,
+      &quot;row&quot;: 3,
+      &quot;expected&quot;: [
+        0,
+        2,
+        5,
+        8
+      ],
+      &quot;states&quot;: {
+        &quot;prepared&quot;: [
+          [
+            2,
+            5
+          ],
+          [
+            0,
+            5,
+            8
+          ]
+        ],
+        &quot;merged&quot;: [
+          0,
+          2,
+          5,
+          8
+        ],
+        &quot;rotated&quot;: [
+          0,
+          2,
+          5,
+          8
+        ],
+        &quot;shifted&quot;: [
+          0,
+          1,
+          3,
+          6
+        ],
+        &quot;result&quot;: [
+          0,
+          1,
+          3,
+          6
+        ]
+      }
+    },
+    {
+      &quot;text&quot;: &quot;最後の行も同じ順です。そのあと、残った印を右へ１マス。端の次は左端です。&quot;,
+      &quot;demo&quot;: &quot;recipe&quot;,
+      &quot;stage&quot;: &quot;shift&quot;,
+      &quot;row&quot;: 3,
+      &quot;expected&quot;: [
+        0,
+        1,
+        3,
+        6
+      ],
+      &quot;states&quot;: {
+        &quot;prepared&quot;: [
+          [
+            2,
+            5
+          ],
+          [
+            0,
+            5,
+            8
+          ]
+        ],
+        &quot;merged&quot;: [
+          0,
+          2,
+          5,
+          8
+        ],
+        &quot;rotated&quot;: [
+          0,
+          2,
+          5,
+          8
+        ],
+        &quot;shifted&quot;: [
+          0,
+          1,
+          3,
+          6
+        ],
+        &quot;result&quot;: [
+          0,
+          1,
+          3,
+          6
+        ]
+      }
+    },
+    {
+      &quot;text&quot;: &quot;見本の２行と同じ操作で、右下を埋めます。&quot;,
+      &quot;demo&quot;: &quot;answer&quot;,
+      &quot;stage&quot;: &quot;answer&quot;,
+      &quot;row&quot;: 3,
+      &quot;expected&quot;: [
+        0,
+        1,
+        3,
+        6
+      ],
+      &quot;states&quot;: {
+        &quot;prepared&quot;: [
+          [
+            2,
+            5
+          ],
+          [
+            0,
+            5,
+            8
+          ]
+        ],
+        &quot;merged&quot;: [
+          0,
+          2,
+          5,
+          8
+        ],
+        &quot;rotated&quot;: [
+          0,
+          2,
+          5,
+          8
+        ],
+        &quot;shifted&quot;: [
+          0,
+          1,
+          3,
+          6
+        ],
+        &quot;result&quot;: [
+          0,
+          1,
+          3,
+          6
+        ]
+      }
+    }
+  ],
+  &quot;findings&quot;: [
+    {
+      &quot;type&quot;: &quot;レビュー画面とアプリの説明差&quot;,
+      &quot;severity&quot;: &quot;Medium&quot;,
+      &quot;detail&quot;: &quot;統合レビューはinsights-content.jsを読み込まないため、選択肢4の誤答文が通常アプリの改善済み文と異なる。旧レビュー画像だけで評価を確定しない。&quot;,
+      &quot;differences&quot;: [
+        {
+          &quot;choiceId&quot;: &quot;d&quot;,
+          &quot;review&quot;: &quot;共通部分だけにせず、片方だけの印も残します。&quot;,
+          &quot;app&quot;: &quot;一部の位置は合っています。片方だけの印も残し、右端から戻る位置を確かめます。&quot;
+        }
+      ]
+    }
+  ]
+}</pre><p>STEP 1 どちらかにある印を残します。</p><a href="explanations/Q62-step-01.png"><img loading="lazy" src="explanations/Q62-step-01.png" alt="Q62 STEP 1"></a><p>STEP 2 そのあと、残った印を右へ１マス。端の次は左端です。</p><a href="explanations/Q62-step-02.png"><img loading="lazy" src="explanations/Q62-step-02.png" alt="Q62 STEP 2"></a><p>STEP 3 最後の行も同じ順です。どちらかにある印を残します。</p><a href="explanations/Q62-step-03.png"><img loading="lazy" src="explanations/Q62-step-03.png" alt="Q62 STEP 3"></a><p>STEP 4 最後の行も同じ順です。そのあと、残った印を右へ１マス。端の次は左端です。</p><a href="explanations/Q62-step-04.png"><img loading="lazy" src="explanations/Q62-step-04.png" alt="Q62 STEP 4"></a><p>STEP 5 見本の２行と同じ操作で、右下を埋めます。</p><a href="explanations/Q62-step-05.png"><img loading="lazy" src="explanations/Q62-step-05.png" alt="Q62 STEP 5"></a><a href="comparisons/Q62.png"><img loading="lazy" src="comparisons/Q62.png" alt="誤答比較"></a><details><summary>アニメーション開始・途中・終了の画像</summary><p><a href="motion/Q62-step-2-chromium-0ms.png">motion/Q62-step-2-chromium-0ms.png</a></p><p><a href="motion/Q62-step-2-chromium-1105ms.png">motion/Q62-step-2-chromium-1105ms.png</a></p><p><a href="motion/Q62-step-2-chromium-2600ms.png">motion/Q62-step-2-chromium-2600ms.png</a></p><p><a href="motion/Q62-step-4-chromium-0ms.png">motion/Q62-step-4-chromium-0ms.png</a></p><p><a href="motion/Q62-step-4-chromium-1105ms.png">motion/Q62-step-4-chromium-1105ms.png</a></p><p><a href="motion/Q62-step-4-chromium-2600ms.png">motion/Q62-step-4-chromium-2600ms.png</a></p><p><a href="motion/Q62-step-2-webkit-0ms.png">motion/Q62-step-2-webkit-0ms.png</a></p><p><a href="motion/Q62-step-2-webkit-1105ms.png">motion/Q62-step-2-webkit-1105ms.png</a></p><p><a href="motion/Q62-step-2-webkit-2600ms.png">motion/Q62-step-2-webkit-2600ms.png</a></p><p><a href="motion/Q62-step-4-webkit-0ms.png">motion/Q62-step-4-webkit-0ms.png</a></p><p><a href="motion/Q62-step-4-webkit-1105ms.png">motion/Q62-step-4-webkit-1105ms.png</a></p><p><a href="motion/Q62-step-4-webkit-2600ms.png">motion/Q62-step-4-webkit-2600ms.png</a></p></details></details></article><article id="Q64"><h2>Q64 · 複数ルール</h2><p>A 問題（正解なし）</p><a href="questions/Q64.png"><img loading="lazy" src="questions/Q64.png" alt="Q64 問題"></a><details><summary>B 独立計算・正解・全STEP・誤答比較</summary><p>規則：共通の印を回して送る／設定正解：3／独立照合：true</p><pre>{
+  &quot;hypotheses&quot;: [
+    {
+      &quot;name&quot;: &quot;集合演算＋位置変換&quot;,
+      &quot;parameters&quot;: {
+        &quot;operation&quot;: &quot;AND&quot;,
+        &quot;pre&quot;: 0,
+        &quot;preTarget&quot;: -1,
+        &quot;rotation&quot;: 90,
+        &quot;shift&quot;: 1,
+        &quot;keep&quot;: false,
+        &quot;order&quot;: &quot;rotate-shift&quot;
+      },
+      &quot;complexity&quot;: 3,
+      &quot;prediction&quot;: [
+        1,
+        5
+      ],
+      &quot;choiceIds&quot;: [
+        &quot;c&quot;
+      ],
+      &quot;minimumComplexity&quot;: true
+    }
+  ],
+  &quot;steps&quot;: [
+    {
+      &quot;text&quot;: &quot;すべてに共通する印だけを残します。&quot;,
+      &quot;demo&quot;: &quot;recipe&quot;,
+      &quot;stage&quot;: &quot;merge&quot;,
+      &quot;row&quot;: 1,
+      &quot;expected&quot;: [
+        0,
+        7
+      ],
+      &quot;states&quot;: {
+        &quot;prepared&quot;: [
+          [
+            0,
+            3,
+            7
+          ],
+          [
+            0,
+            5,
+            7
+          ]
+        ],
+        &quot;merged&quot;: [
+          0,
+          7
+        ],
+        &quot;rotated&quot;: [
+          2,
+          3
+        ],
+        &quot;shifted&quot;: [
+          0,
+          4
+        ],
+        &quot;result&quot;: [
+          0,
+          4
+        ]
+      }
+    },
+    {
+      &quot;text&quot;: &quot;重ねた結果を時計回り90°回します。&quot;,
+      &quot;demo&quot;: &quot;recipe&quot;,
+      &quot;stage&quot;: &quot;rotate&quot;,
+      &quot;row&quot;: 1,
+      &quot;expected&quot;: [
+        2,
+        3
+      ],
+      &quot;states&quot;: {
+        &quot;prepared&quot;: [
+          [
+            0,
+            3,
+            7
+          ],
+          [
+            0,
+            5,
+            7
+          ]
+        ],
+        &quot;merged&quot;: [
+          0,
+          7
+        ],
+        &quot;rotated&quot;: [
+          2,
+          3
+        ],
+        &quot;shifted&quot;: [
+          0,
+          4
+        ],
+        &quot;result&quot;: [
+          0,
+          4
+        ]
+      }
+    },
+    {
+      &quot;text&quot;: &quot;そのあと、残った印を右へ１マス。端の次は左端です。&quot;,
+      &quot;demo&quot;: &quot;recipe&quot;,
+      &quot;stage&quot;: &quot;shift&quot;,
+      &quot;row&quot;: 1,
+      &quot;expected&quot;: [
+        0,
+        4
+      ],
+      &quot;states&quot;: {
+        &quot;prepared&quot;: [
+          [
+            0,
+            3,
+            7
+          ],
+          [
+            0,
+            5,
+            7
+          ]
+        ],
+        &quot;merged&quot;: [
+          0,
+          7
+        ],
+        &quot;rotated&quot;: [
+          2,
+          3
+        ],
+        &quot;shifted&quot;: [
+          0,
+          4
+        ],
+        &quot;result&quot;: [
+          0,
+          4
+        ]
+      }
+    },
+    {
+      &quot;text&quot;: &quot;最後の行も同じ順です。すべてに共通する印だけを残します。&quot;,
+      &quot;demo&quot;: &quot;recipe&quot;,
+      &quot;stage&quot;: &quot;merge&quot;,
+      &quot;row&quot;: 3,
+      &quot;expected&quot;: [
+        4,
+        6
+      ],
+      &quot;states&quot;: {
+        &quot;prepared&quot;: [
+          [
+            0,
+            4,
+            6
+          ],
+          [
+            2,
+            4,
+            6
+          ]
+        ],
+        &quot;merged&quot;: [
+          4,
+          6
+        ],
+        &quot;rotated&quot;: [
+          0,
+          4
+        ],
+        &quot;shifted&quot;: [
+          1,
+          5
+        ],
+        &quot;result&quot;: [
+          1,
+          5
+        ]
+      }
+    },
+    {
+      &quot;text&quot;: &quot;最後の行も同じ順です。重ねた結果を時計回り90°回します。&quot;,
+      &quot;demo&quot;: &quot;recipe&quot;,
+      &quot;stage&quot;: &quot;rotate&quot;,
+      &quot;row&quot;: 3,
+      &quot;expected&quot;: [
+        0,
+        4
+      ],
+      &quot;states&quot;: {
+        &quot;prepared&quot;: [
+          [
+            0,
+            4,
+            6
+          ],
+          [
+            2,
+            4,
+            6
+          ]
+        ],
+        &quot;merged&quot;: [
+          4,
+          6
+        ],
+        &quot;rotated&quot;: [
+          0,
+          4
+        ],
+        &quot;shifted&quot;: [
+          1,
+          5
+        ],
+        &quot;result&quot;: [
+          1,
+          5
+        ]
+      }
+    },
+    {
+      &quot;text&quot;: &quot;最後の行も同じ順です。そのあと、残った印を右へ１マス。端の次は左端です。&quot;,
+      &quot;demo&quot;: &quot;recipe&quot;,
+      &quot;stage&quot;: &quot;shift&quot;,
+      &quot;row&quot;: 3,
+      &quot;expected&quot;: [
+        1,
+        5
+      ],
+      &quot;states&quot;: {
+        &quot;prepared&quot;: [
+          [
+            0,
+            4,
+            6
+          ],
+          [
+            2,
+            4,
+            6
+          ]
+        ],
+        &quot;merged&quot;: [
+          4,
+          6
+        ],
+        &quot;rotated&quot;: [
+          0,
+          4
+        ],
+        &quot;shifted&quot;: [
+          1,
+          5
+        ],
+        &quot;result&quot;: [
+          1,
+          5
+        ]
+      }
+    },
+    {
+      &quot;text&quot;: &quot;見本の２行と同じ操作で、右下を埋めます。&quot;,
+      &quot;demo&quot;: &quot;answer&quot;,
+      &quot;stage&quot;: &quot;answer&quot;,
+      &quot;row&quot;: 3,
+      &quot;expected&quot;: [
+        1,
+        5
+      ],
+      &quot;states&quot;: {
+        &quot;prepared&quot;: [
+          [
+            0,
+            4,
+            6
+          ],
+          [
+            2,
+            4,
+            6
+          ]
+        ],
+        &quot;merged&quot;: [
+          4,
+          6
+        ],
+        &quot;rotated&quot;: [
+          0,
+          4
+        ],
+        &quot;shifted&quot;: [
+          1,
+          5
+        ],
+        &quot;result&quot;: [
+          1,
+          5
+        ]
+      }
+    }
+  ],
+  &quot;findings&quot;: [
+    {
+      &quot;type&quot;: &quot;レビュー画面とアプリの説明差&quot;,
+      &quot;severity&quot;: &quot;Medium&quot;,
+      &quot;detail&quot;: &quot;統合レビューはinsights-content.jsを読み込まないため、選択肢1・4の誤答文が通常アプリの改善済み文と異なる。旧レビュー画像だけで評価を確定しない。&quot;,
+      &quot;differences&quot;: [
+        {
+          &quot;choiceId&quot;: &quot;a&quot;,
+          &quot;review&quot;: &quot;共通部分は合っています。回したあと右へ１マス動かします。&quot;,
+          &quot;app&quot;: &quot;印が２つなのは合っています。共通部分から回転と移動を順に確かめます。&quot;
+        },
+        {
+          &quot;choiceId&quot;: &quot;d&quot;,
+          &quot;review&quot;: &quot;片方だけの印は残しません。最初に共通部分に絞ります。&quot;,
+          &quot;app&quot;: &quot;共通の印は２つです。まず共通部分に絞ってから回転と移動を確かめます。&quot;
+        }
+      ]
+    }
+  ]
+}</pre><p>STEP 1 すべてに共通する印だけを残します。</p><a href="explanations/Q64-step-01.png"><img loading="lazy" src="explanations/Q64-step-01.png" alt="Q64 STEP 1"></a><p>STEP 2 重ねた結果を時計回り90°回します。</p><a href="explanations/Q64-step-02.png"><img loading="lazy" src="explanations/Q64-step-02.png" alt="Q64 STEP 2"></a><p>STEP 3 そのあと、残った印を右へ１マス。端の次は左端です。</p><a href="explanations/Q64-step-03.png"><img loading="lazy" src="explanations/Q64-step-03.png" alt="Q64 STEP 3"></a><p>STEP 4 最後の行も同じ順です。すべてに共通する印だけを残します。</p><a href="explanations/Q64-step-04.png"><img loading="lazy" src="explanations/Q64-step-04.png" alt="Q64 STEP 4"></a><p>STEP 5 最後の行も同じ順です。重ねた結果を時計回り90°回します。</p><a href="explanations/Q64-step-05.png"><img loading="lazy" src="explanations/Q64-step-05.png" alt="Q64 STEP 5"></a><p>STEP 6 最後の行も同じ順です。そのあと、残った印を右へ１マス。端の次は左端です。</p><a href="explanations/Q64-step-06.png"><img loading="lazy" src="explanations/Q64-step-06.png" alt="Q64 STEP 6"></a><p>STEP 7 見本の２行と同じ操作で、右下を埋めます。</p><a href="explanations/Q64-step-07.png"><img loading="lazy" src="explanations/Q64-step-07.png" alt="Q64 STEP 7"></a><a href="comparisons/Q64.png"><img loading="lazy" src="comparisons/Q64.png" alt="誤答比較"></a><details><summary>アニメーション開始・途中・終了の画像</summary><p><a href="motion/Q64-step-2-chromium-0ms.png">motion/Q64-step-2-chromium-0ms.png</a></p><p><a href="motion/Q64-step-2-chromium-1105ms.png">motion/Q64-step-2-chromium-1105ms.png</a></p><p><a href="motion/Q64-step-2-chromium-2600ms.png">motion/Q64-step-2-chromium-2600ms.png</a></p><p><a href="motion/Q64-step-3-chromium-0ms.png">motion/Q64-step-3-chromium-0ms.png</a></p><p><a href="motion/Q64-step-3-chromium-1105ms.png">motion/Q64-step-3-chromium-1105ms.png</a></p><p><a href="motion/Q64-step-3-chromium-2600ms.png">motion/Q64-step-3-chromium-2600ms.png</a></p><p><a href="motion/Q64-step-5-chromium-0ms.png">motion/Q64-step-5-chromium-0ms.png</a></p><p><a href="motion/Q64-step-5-chromium-1105ms.png">motion/Q64-step-5-chromium-1105ms.png</a></p><p><a href="motion/Q64-step-5-chromium-2600ms.png">motion/Q64-step-5-chromium-2600ms.png</a></p><p><a href="motion/Q64-step-6-chromium-0ms.png">motion/Q64-step-6-chromium-0ms.png</a></p><p><a href="motion/Q64-step-6-chromium-1105ms.png">motion/Q64-step-6-chromium-1105ms.png</a></p><p><a href="motion/Q64-step-6-chromium-2600ms.png">motion/Q64-step-6-chromium-2600ms.png</a></p><p><a href="motion/Q64-step-2-webkit-0ms.png">motion/Q64-step-2-webkit-0ms.png</a></p><p><a href="motion/Q64-step-2-webkit-1105ms.png">motion/Q64-step-2-webkit-1105ms.png</a></p><p><a href="motion/Q64-step-2-webkit-2600ms.png">motion/Q64-step-2-webkit-2600ms.png</a></p><p><a href="motion/Q64-step-3-webkit-0ms.png">motion/Q64-step-3-webkit-0ms.png</a></p><p><a href="motion/Q64-step-3-webkit-1105ms.png">motion/Q64-step-3-webkit-1105ms.png</a></p><p><a href="motion/Q64-step-3-webkit-2600ms.png">motion/Q64-step-3-webkit-2600ms.png</a></p><p><a href="motion/Q64-step-5-webkit-0ms.png">motion/Q64-step-5-webkit-0ms.png</a></p><p><a href="motion/Q64-step-5-webkit-1105ms.png">motion/Q64-step-5-webkit-1105ms.png</a></p><p><a href="motion/Q64-step-5-webkit-2600ms.png">motion/Q64-step-5-webkit-2600ms.png</a></p><p><a href="motion/Q64-step-6-webkit-0ms.png">motion/Q64-step-6-webkit-0ms.png</a></p><p><a href="motion/Q64-step-6-webkit-1105ms.png">motion/Q64-step-6-webkit-1105ms.png</a></p><p><a href="motion/Q64-step-6-webkit-2600ms.png">motion/Q64-step-6-webkit-2600ms.png</a></p></details></details></article></html>

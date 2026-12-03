@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict');global.window=global;require('./verify-v051.cjs');
 for(const f of ['questions','questions-extra','questions-v02','questions-v03','adaptive','shapes','generator','generator-v07','generator-v071','review-catalog-v072','generator-audit-v072','quality-triage-v073'])require('./'+f+'.js');
 const rawGenerator=LabGenerator;
-for(const f of ['generator-gate-v072','reasoning','history','insights-content','challenge','learning','integration-v080','integration-ui-v080'])require('./'+f+'.js');
+for(const f of ['generator-gate-v072','reasoning','history','insights-content','challenge','learning','integration-v080','explanations','compound-c-explanations','integration-ui-v080'])require('./'+f+'.js');
 const I=LabIntegration,Q=LabQuestions,checks=Object.fromEntries(['natural','unique','choices','visible','explanation','learning'].map(k=>[k,true]));let n=0;const ok=(v,m)=>{assert(v,m);n++;};
 function memory(){const map=new Map();return {getItem:k=>map.get(k)||null,setItem(k,v){if(this.fault?.(k))throw Error('test write interrupted');map.set(k,v);},map};}
 let now=new Date('2026-11-30T03:00:00Z');const date=()=>now;

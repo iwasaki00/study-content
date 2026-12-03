@@ -1,0 +1,14 @@
+{
+  "dateJST": "2026-12-03",
+  "method": "実ユーザーChromeの読み取り専用history.htmlをComputer Useのアクセシビリティ表示で確認",
+  "storageKey": "hirameki-zukei-lab:review:v1",
+  "origins": [
+    {"origin":"http://127.0.0.1:8043","storedReviewPresent":false,"schema":null},
+    {"origin":"http://localhost:8043","storedReviewPresent":false,"schema":null}
+  ],
+  "ids":["Q08","Q14","Q28","Q30","Q31","Q32","Q41","Q42","Q43","Q46","Q47","Q50","Q57","Q58","Q62","Q64"],
+  "knownApprovedIncluded":0,
+  "otherOrigins":"未確認。照合した2オリジンの範囲を超えた未承認の断定はしない。",
+  "storageWrites":false,
+  "humanReviewModified":false
+}

@@ -1,0 +1,5120 @@
+{
+  "version": "0.9.0",
+  "createdDateJST": "2026-12-03",
+  "assessmentType": "AI事前評価・Human Review最終承認ではない",
+  "humanReviewModified": false,
+  "historyEvidence": {
+    "catalog": "review-catalog-v072.js FIXED_IDS",
+    "priorAudit": "QUESTION-AUDIT-v0.5.1.md",
+    "nativeChromeReadOnlyOrigins": [
+      "http://127.0.0.1:8043",
+      "http://localhost:8043"
+    ],
+    "storedReviewPresent": false,
+    "otherOrigins": "未確認。普段の保存URLについて利用者へ照会中。承認なしと断定しない。",
+    "approvedItemsIncluded": 0
+  },
+  "scope": {
+    "flags": "45°単位の回転・左右/上下反転の周期1〜3（各位相2観測以上）と図形周期2〜3",
+    "numeric": "増分周期1〜3（各位相2観測以上）、増分の等差変化、移動の循環あり/なし",
+    "sets": "OR/AND/XOR、片側の0/90/180/270°先行回転、結果の同角回転、右循環0/1/2、中央段抽出、回転/移動順2種類。最小操作数とより複雑な候補を分離"
+  },
+  "sourceHashes": {
+    "questions.js": "8460e8832d3fc738d91957e04d1d42eea62680a56b80b048f496b6bbefc91867",
+    "questions-extra.js": "396c95b05e6fd783464405b92755c6b189398d9626cb49ae15f2f65a5c73fa2b",
+    "questions-v02.js": "a0a3f5bc2d818e18c4d9bffcfbf78ceef72a3d4583f51c05efd63382b4cab133",
+    "questions-v03.js": "53bc162161f84b752429036ce92552ee26766e28bf384d3498d458ba55a7a499",
+    "shapes.js": "26d73fbd766369b24d080792ba3eab25c85829eb3ed14731cf84d41c3331caf5",
+    "explanations.js": "786c12d6f9c76c9bba6a55e1ea17d556de0ca6f3cfc51da310c2ce012226db07",
+    "insights-content.js": "7fe09b8222dbe09347bb13a7b980d5fe580e34ed654db04d531f71d318585127"
+  },
+  "checks": 86,
+  "rows": [
+    {
+      "id": "Q08",
+      "category": "回転・反転",
+      "rule": "回転と反転が交互",
+      "ruleFamily": "alternate-rotate-mirror",
+      "difficulty": 2,
+      "prompt": "次に来る図形はどれ？",
+      "board": [
+        {
+          "kind": "flag",
+          "direction": 0,
+          "mirror": false,
+          "paint": "outline",
+          "count": 0
+        },
+        {
+          "kind": "flag",
+          "direction": 90,
+          "mirror": false,
+          "paint": "outline",
+          "count": 0
+        },
+        {
+          "kind": "flag",
+          "direction": 270,
+          "mirror": true,
+          "paint": "outline",
+          "count": 0
+        },
+        {
+          "kind": "flag",
+          "direction": 0,
+          "mirror": true,
+          "paint": "outline",
+          "count": 0
+        },
+        {
+          "kind": "flag",
+          "direction": 0,
+          "mirror": false,
+          "paint": "outline",
+          "count": 0
+        },
+        {
+          "kind": "flag",
+          "direction": 90,
+          "mirror": false,
+          "paint": "outline",
+          "count": 0
+        },
+        null
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "shape": {
+            "kind": "flag",
+            "direction": 180,
+            "mirror": false,
+            "paint": "outline",
+            "count": 0
+          },
+          "feedback": "続けて回してしまいました。次は左右を反転する番です。"
+        },
+        {
+          "id": "b",
+          "shape": {
+            "kind": "flag",
+            "direction": 270,
+            "mirror": false,
+            "paint": "outline",
+            "count": 0
+          },
+          "feedback": "反転ではなく回転になっています。上下の高さを保って左右を映します。"
+        },
+        {
+          "id": "c",
+          "shape": {
+            "kind": "flag",
+            "direction": 270,
+            "mirror": true,
+            "paint": "outline",
+            "count": 0
+          },
+          "feedback": ""
+        },
+        {
+          "id": "d",
+          "shape": {
+            "kind": "flag",
+            "direction": 90,
+            "mirror": true,
+            "paint": "outline",
+            "count": 0
+          },
+          "feedback": "上下を映しています。今回は左右を映す番です。"
+        }
+      ],
+      "configuredAnswerId": "c",
+      "configuredAnswerNumber": 3,
+      "recomputed": [
+        [
+          -30,
+          -25.000000000000004
+        ],
+        [
+          -30,
+          27.999999999999996
+        ],
+        [
+          -8,
+          10
+        ],
+        [
+          -8,
+          -7.000000000000001
+        ],
+        [
+          13,
+          -6.999999999999999
+        ],
+        [
+          13,
+          7.000000000000001
+        ],
+        [
+          30,
+          7.000000000000002
+        ],
+        [
+          30,
+          -24.999999999999996
+        ]
+      ],
+      "configuredMatches": true,
+      "hypotheses": [
+        {
+          "name": "変換周期2",
+          "parameters": [
+            "回転90°",
+            "左右反転"
+          ],
+          "choiceIds": [
+            "c"
+          ],
+          "prediction": [
+            [
+              -30,
+              -25.000000000000004
+            ],
+            [
+              -30,
+              27.999999999999996
+            ],
+            [
+              -8,
+              10
+            ],
+            [
+              -8,
+              -7.000000000000001
+            ],
+            [
+              13,
+              -6.999999999999999
+            ],
+            [
+              13,
+              7.000000000000001
+            ],
+            [
+              30,
+              7.000000000000002
+            ],
+            [
+              30,
+              -24.999999999999996
+            ]
+          ]
+        }
+      ],
+      "minimumPredictedIds": [
+        "c"
+      ],
+      "steps": [
+        {
+          "text": "１→２、３→４は時計回りに90°回転です。",
+          "demo": "transform",
+          "focus": "outer",
+          "from": 0,
+          "to": 1,
+          "transform": "cw",
+          "independentTarget": [
+            [
+              30,
+              -25.000000000000004
+            ],
+            [
+              30,
+              27.999999999999996
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              8,
+              -7.000000000000001
+            ],
+            [
+              -13,
+              -6.999999999999999
+            ],
+            [
+              -13,
+              7.000000000000001
+            ],
+            [
+              -30,
+              7.000000000000002
+            ],
+            [
+              -30,
+              -24.999999999999996
+            ]
+          ],
+          "targetMatches": true
+        },
+        {
+          "text": "２→３、４→５は左右反転。２種類の変化が交互です。",
+          "demo": "transform",
+          "focus": "outer",
+          "from": 1,
+          "to": 2,
+          "transform": "mirror-x",
+          "independentTarget": [
+            [
+              -30,
+              -25.000000000000004
+            ],
+            [
+              -30,
+              27.999999999999996
+            ],
+            [
+              -8,
+              10
+            ],
+            [
+              -8,
+              -7.000000000000001
+            ],
+            [
+              13,
+              -6.999999999999999
+            ],
+            [
+              13,
+              7.000000000000001
+            ],
+            [
+              30,
+              7.000000000000002
+            ],
+            [
+              30,
+              -24.999999999999996
+            ]
+          ],
+          "targetMatches": true
+        },
+        {
+          "text": "５→６は回転でした。次は左右反転です。",
+          "demo": "transform",
+          "focus": "outer",
+          "from": 5,
+          "to": "answer",
+          "transform": "mirror-x",
+          "independentTarget": [
+            [
+              -30,
+              -25.000000000000004
+            ],
+            [
+              -30,
+              27.999999999999996
+            ],
+            [
+              -8,
+              10
+            ],
+            [
+              -8,
+              -7.000000000000001
+            ],
+            [
+              13,
+              -6.999999999999999
+            ],
+            [
+              13,
+              7.000000000000001
+            ],
+            [
+              30,
+              7.000000000000002
+            ],
+            [
+              30,
+              -24.999999999999996
+            ]
+          ],
+          "targetMatches": true
+        }
+      ],
+      "findings": [],
+      "aiVerdict": "PASS",
+      "humanReviewStatus": "未変更・この資料はAI事前評価",
+      "reason": "盤面から独立計算した結果と設定正解が一致。検査範囲内の候補は同じ選択肢に到達。",
+      "limitations": "有限例による規則は検査候補以外まで一意とは証明できません。人が未知の問題として解き、自然さと読みやすさを確認してください。",
+      "questionImage": "questions/Q08.png",
+      "explanationImages": [
+        "explanations/Q08-step-01.png",
+        "explanations/Q08-step-02.png",
+        "explanations/Q08-step-03.png"
+      ],
+      "motionImages": [
+        "motion/Q08-step-1-chromium-0ms.png",
+        "motion/Q08-step-1-chromium-1105ms.png",
+        "motion/Q08-step-1-chromium-2600ms.png",
+        "motion/Q08-step-2-chromium-0ms.png",
+        "motion/Q08-step-2-chromium-1105ms.png",
+        "motion/Q08-step-2-chromium-2600ms.png",
+        "motion/Q08-step-3-chromium-0ms.png",
+        "motion/Q08-step-3-chromium-1105ms.png",
+        "motion/Q08-step-3-chromium-2600ms.png",
+        "motion/Q08-step-1-webkit-0ms.png",
+        "motion/Q08-step-1-webkit-1105ms.png",
+        "motion/Q08-step-1-webkit-2600ms.png",
+        "motion/Q08-step-2-webkit-0ms.png",
+        "motion/Q08-step-2-webkit-1105ms.png",
+        "motion/Q08-step-2-webkit-2600ms.png",
+        "motion/Q08-step-3-webkit-0ms.png",
+        "motion/Q08-step-3-webkit-1105ms.png",
+        "motion/Q08-step-3-webkit-2600ms.png"
+      ],
+      "comparisonImage": "comparisons/Q08.png",
+      "displayIssues": []
+    },
+    {
+      "id": "Q14",
+      "category": "移動・個数",
+      "rule": "増分が１ずつ大きくなる",
+      "ruleFamily": "count-growing-difference",
+      "difficulty": 2,
+      "prompt": "次に来る図形はどれ？",
+      "board": [
+        {
+          "kind": "beads",
+          "count": 1
+        },
+        {
+          "kind": "beads",
+          "count": 2
+        },
+        {
+          "kind": "beads",
+          "count": 4
+        },
+        {
+          "kind": "beads",
+          "count": 7
+        },
+        {
+          "kind": "beads",
+          "count": 11
+        },
+        null
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "shape": {
+            "kind": "beads",
+            "count": 15
+          },
+          "feedback": "前回の＋４を繰り返しています。増える幅も１つ増やします。"
+        },
+        {
+          "id": "b",
+          "shape": {
+            "kind": "beads",
+            "count": 16
+          },
+          "feedback": ""
+        },
+        {
+          "id": "c",
+          "shape": {
+            "kind": "beads",
+            "count": 12
+          },
+          "feedback": "毎回＋１ではありません。増えた数も比べます。"
+        },
+        {
+          "id": "d",
+          "shape": {
+            "kind": "beads",
+            "count": 14
+          },
+          "feedback": "＋３は前の変化です。次は＋５になります。"
+        }
+      ],
+      "configuredAnswerId": "b",
+      "configuredAnswerNumber": 2,
+      "recomputed": 16,
+      "configuredMatches": true,
+      "hypotheses": [
+        {
+          "name": "増分の等差変化",
+          "parameters": {
+            "first": 1,
+            "difference": 1
+          },
+          "prediction": 16,
+          "choiceIds": [
+            "b"
+          ]
+        }
+      ],
+      "minimumPredictedIds": [
+        "b"
+      ],
+      "steps": [
+        {
+          "text": "数は１、２、４、７、11。増えた数は＋１、＋２、＋３、＋４です。",
+          "demo": "strip",
+          "focus": "inner",
+          "samples": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "captions": [
+            "１",
+            "＋１",
+            "＋２",
+            "＋３",
+            "＋４"
+          ],
+          "values": [
+            1,
+            2,
+            4,
+            7,
+            11
+          ]
+        },
+        {
+          "text": "増える幅が１ずつ大きくなるので、次は＋５。11＋５で16です。",
+          "demo": "pair",
+          "focus": "inner",
+          "from": 4,
+          "to": "answer",
+          "values": [
+            11,
+            16
+          ]
+        }
+      ],
+      "findings": [],
+      "aiVerdict": "PASS",
+      "humanReviewStatus": "未変更・この資料はAI事前評価",
+      "reason": "盤面から独立計算した結果と設定正解が一致。検査範囲内の候補は同じ選択肢に到達。",
+      "limitations": "有限例による規則は検査候補以外まで一意とは証明できません。人が未知の問題として解き、自然さと読みやすさを確認してください。",
+      "questionImage": "questions/Q14.png",
+      "explanationImages": [
+        "explanations/Q14-step-01.png",
+        "explanations/Q14-step-02.png"
+      ],
+      "motionImages": [],
+      "comparisonImage": "comparisons/Q14.png",
+      "displayIssues": []
+    },
+    {
+      "id": "Q28",
+      "category": "回転・反転",
+      "rule": "時計回り90°と反時計回り45°が交互",
+      "ruleFamily": "alternate-plus90-minus45",
+      "difficulty": 2,
+      "prompt": "次に来る図形はどれ？",
+      "board": [
+        {
+          "kind": "flag",
+          "direction": 0,
+          "mirror": false,
+          "paint": "outline",
+          "count": 0
+        },
+        {
+          "kind": "flag",
+          "direction": 90,
+          "mirror": false,
+          "paint": "outline",
+          "count": 0
+        },
+        {
+          "kind": "flag",
+          "direction": 45,
+          "mirror": false,
+          "paint": "outline",
+          "count": 0
+        },
+        {
+          "kind": "flag",
+          "direction": 135,
+          "mirror": false,
+          "paint": "outline",
+          "count": 0
+        },
+        {
+          "kind": "flag",
+          "direction": 90,
+          "mirror": false,
+          "paint": "outline",
+          "count": 0
+        },
+        {
+          "kind": "flag",
+          "direction": 180,
+          "mirror": false,
+          "paint": "outline",
+          "count": 0
+        },
+        null
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "shape": {
+            "kind": "flag",
+            "direction": 270,
+            "mirror": false,
+            "paint": "outline",
+            "count": 0
+          },
+          "feedback": "時計回り90°を続けています。次は反時計回り45°の番です。"
+        },
+        {
+          "id": "b",
+          "shape": {
+            "kind": "flag",
+            "direction": 225,
+            "mirror": false,
+            "paint": "outline",
+            "count": 0
+          },
+          "feedback": "次の45°は時計回りではなく、反時計回りです。"
+        },
+        {
+          "id": "c",
+          "shape": {
+            "kind": "flag",
+            "direction": 135,
+            "mirror": false,
+            "paint": "outline",
+            "count": 0
+          },
+          "feedback": ""
+        },
+        {
+          "id": "d",
+          "shape": {
+            "kind": "flag",
+            "direction": 180,
+            "mirror": false,
+            "paint": "outline",
+            "count": 0
+          },
+          "feedback": "向きを変えずに残しています。次の回転を加えます。"
+        }
+      ],
+      "configuredAnswerId": "c",
+      "configuredAnswerNumber": 3,
+      "recomputed": [
+        [
+          38.890872965260115,
+          3.5355339059327235
+        ],
+        [
+          1.41421356237311,
+          41.01219330881976
+        ],
+        [
+          -1.4142135623730896,
+          12.727922061357855
+        ],
+        [
+          10.606601717798213,
+          0.7071067811865435
+        ],
+        [
+          -4.242640687119289,
+          -14.142135623730947
+        ],
+        [
+          -14.142135623730951,
+          -4.24264068711928
+        ],
+        [
+          -26.162950903902264,
+          -16.263455967290582
+        ],
+        [
+          -3.535533905932752,
+          -38.890872965260115
+        ]
+      ],
+      "configuredMatches": true,
+      "hypotheses": [
+        {
+          "name": "変換周期2",
+          "parameters": [
+            "回転90°",
+            "回転315°"
+          ],
+          "choiceIds": [
+            "c"
+          ],
+          "prediction": [
+            [
+              38.890872965260115,
+              3.5355339059327235
+            ],
+            [
+              1.41421356237311,
+              41.01219330881976
+            ],
+            [
+              -1.4142135623730896,
+              12.727922061357855
+            ],
+            [
+              10.606601717798213,
+              0.7071067811865435
+            ],
+            [
+              -4.242640687119289,
+              -14.142135623730947
+            ],
+            [
+              -14.142135623730951,
+              -4.24264068711928
+            ],
+            [
+              -26.162950903902264,
+              -16.263455967290582
+            ],
+            [
+              -3.535533905932752,
+              -38.890872965260115
+            ]
+          ]
+        }
+      ],
+      "minimumPredictedIds": [
+        "c"
+      ],
+      "steps": [
+        {
+          "text": "１→２、３→４は時計回り90°です。",
+          "demo": "transform",
+          "focus": "outer",
+          "from": 0,
+          "to": 1,
+          "transform": "cw",
+          "independentTarget": [
+            [
+              30,
+              -25.000000000000004
+            ],
+            [
+              30,
+              27.999999999999996
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              8,
+              -7.000000000000001
+            ],
+            [
+              -13,
+              -6.999999999999999
+            ],
+            [
+              -13,
+              7.000000000000001
+            ],
+            [
+              -30,
+              7.000000000000002
+            ],
+            [
+              -30,
+              -24.999999999999996
+            ]
+          ],
+          "targetMatches": true
+        },
+        {
+          "text": "２→３、４→５は反時計回り45°。２つの回転が交互です。",
+          "demo": "transform",
+          "focus": "outer",
+          "from": 1,
+          "to": 2,
+          "transform": "ccw45",
+          "independentTarget": [
+            [
+              3.5355339059327378,
+              -38.890872965260115
+            ],
+            [
+              41.012193308819754,
+              -1.4142135623730923
+            ],
+            [
+              12.727922061357855,
+              1.4142135623730958
+            ],
+            [
+              0.7071067811865479,
+              -10.606601717798213
+            ],
+            [
+              -14.142135623730951,
+              4.242640687119285
+            ],
+            [
+              -4.2426406871192865,
+              14.142135623730951
+            ],
+            [
+              -16.263455967290593,
+              26.162950903902257
+            ],
+            [
+              -38.890872965260115,
+              3.5355339059327378
+            ]
+          ],
+          "targetMatches": true
+        },
+        {
+          "text": "５→６は時計回りでした。次は反時計回り45°です。",
+          "demo": "transform",
+          "focus": "outer",
+          "from": 5,
+          "to": "answer",
+          "transform": "ccw45",
+          "independentTarget": [
+            [
+              38.890872965260115,
+              3.535533905932734
+            ],
+            [
+              1.4142135623730958,
+              41.01219330881976
+            ],
+            [
+              -1.414213562373094,
+              12.727922061357855
+            ],
+            [
+              10.606601717798213,
+              0.707106781186547
+            ],
+            [
+              -4.242640687119286,
+              -14.142135623730951
+            ],
+            [
+              -14.142135623730951,
+              -4.242640687119286
+            ],
+            [
+              -26.162950903902257,
+              -16.263455967290593
+            ],
+            [
+              -3.5355339059327413,
+              -38.890872965260115
+            ]
+          ],
+          "targetMatches": true
+        }
+      ],
+      "findings": [],
+      "aiVerdict": "PASS",
+      "humanReviewStatus": "未変更・この資料はAI事前評価",
+      "reason": "盤面から独立計算した結果と設定正解が一致。検査範囲内の候補は同じ選択肢に到達。",
+      "limitations": "有限例による規則は検査候補以外まで一意とは証明できません。人が未知の問題として解き、自然さと読みやすさを確認してください。",
+      "questionImage": "questions/Q28.png",
+      "explanationImages": [
+        "explanations/Q28-step-01.png",
+        "explanations/Q28-step-02.png",
+        "explanations/Q28-step-03.png"
+      ],
+      "motionImages": [
+        "motion/Q28-step-1-chromium-0ms.png",
+        "motion/Q28-step-1-chromium-1105ms.png",
+        "motion/Q28-step-1-chromium-2600ms.png",
+        "motion/Q28-step-2-chromium-0ms.png",
+        "motion/Q28-step-2-chromium-1105ms.png",
+        "motion/Q28-step-2-chromium-2600ms.png",
+        "motion/Q28-step-3-chromium-0ms.png",
+        "motion/Q28-step-3-chromium-1105ms.png",
+        "motion/Q28-step-3-chromium-2600ms.png",
+        "motion/Q28-step-1-webkit-0ms.png",
+        "motion/Q28-step-1-webkit-1105ms.png",
+        "motion/Q28-step-1-webkit-2600ms.png",
+        "motion/Q28-step-2-webkit-0ms.png",
+        "motion/Q28-step-2-webkit-1105ms.png",
+        "motion/Q28-step-2-webkit-2600ms.png",
+        "motion/Q28-step-3-webkit-0ms.png",
+        "motion/Q28-step-3-webkit-1105ms.png",
+        "motion/Q28-step-3-webkit-2600ms.png"
+      ],
+      "comparisonImage": "comparisons/Q28.png",
+      "displayIssues": []
+    },
+    {
+      "id": "Q30",
+      "category": "移動・個数",
+      "rule": "右へ１・左へ２を交互",
+      "ruleFamily": "move-plus-one-minus-two",
+      "difficulty": 2,
+      "prompt": "次に来る図形はどれ？",
+      "board": [
+        {
+          "kind": "track",
+          "position": 4,
+          "slots": 7,
+          "count": 0
+        },
+        {
+          "kind": "track",
+          "position": 5,
+          "slots": 7,
+          "count": 0
+        },
+        {
+          "kind": "track",
+          "position": 3,
+          "slots": 7,
+          "count": 0
+        },
+        {
+          "kind": "track",
+          "position": 4,
+          "slots": 7,
+          "count": 0
+        },
+        {
+          "kind": "track",
+          "position": 2,
+          "slots": 7,
+          "count": 0
+        },
+        {
+          "kind": "track",
+          "position": 3,
+          "slots": 7,
+          "count": 0
+        },
+        null
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "shape": {
+            "kind": "track",
+            "position": 4,
+            "slots": 7,
+            "count": 0
+          },
+          "feedback": "右への移動を続けています。次は左へ動く番です。"
+        },
+        {
+          "id": "b",
+          "shape": {
+            "kind": "track",
+            "position": 2,
+            "slots": 7,
+            "count": 0
+          },
+          "feedback": "左へ動く向きは合っています。動く幅は２マスです。"
+        },
+        {
+          "id": "c",
+          "shape": {
+            "kind": "track",
+            "position": 1,
+            "slots": 7,
+            "count": 0
+          },
+          "feedback": ""
+        },
+        {
+          "id": "d",
+          "shape": {
+            "kind": "track",
+            "position": 5,
+            "slots": 7,
+            "count": 0
+          },
+          "feedback": "向きと動く幅を分けましょう。次は左へ２マスです。"
+        }
+      ],
+      "configuredAnswerId": "c",
+      "configuredAnswerNumber": 3,
+      "recomputed": 1,
+      "configuredMatches": true,
+      "hypotheses": [
+        {
+          "name": "非循環増分周期2",
+          "parameters": [
+            1,
+            -2
+          ],
+          "prediction": 1,
+          "choiceIds": [
+            "c"
+          ]
+        },
+        {
+          "name": "循環増分周期2",
+          "parameters": [
+            1,
+            5
+          ],
+          "prediction": 1,
+          "choiceIds": [
+            "c"
+          ]
+        }
+      ],
+      "minimumPredictedIds": [
+        "c"
+      ],
+      "steps": [
+        {
+          "text": "右へ１マス、左へ２マス。この２つを繰り返します。",
+          "demo": "strip",
+          "focus": "outer",
+          "samples": [
+            0,
+            1,
+            2
+          ],
+          "captions": [
+            "位置を確認",
+            "右へ１",
+            "左へ２"
+          ],
+          "values": [
+            4,
+            5,
+            3
+          ]
+        },
+        {
+          "text": "最後は右へ１マス動いたところ。次は左へ２マスです。",
+          "demo": "pair",
+          "focus": "outer",
+          "from": 5,
+          "to": "answer",
+          "values": [
+            3,
+            1
+          ]
+        }
+      ],
+      "findings": [],
+      "aiVerdict": "PASS",
+      "humanReviewStatus": "未変更・この資料はAI事前評価",
+      "reason": "盤面から独立計算した結果と設定正解が一致。検査範囲内の候補は同じ選択肢に到達。",
+      "limitations": "有限例による規則は検査候補以外まで一意とは証明できません。人が未知の問題として解き、自然さと読みやすさを確認してください。",
+      "questionImage": "questions/Q30.png",
+      "explanationImages": [
+        "explanations/Q30-step-01.png",
+        "explanations/Q30-step-02.png"
+      ],
+      "motionImages": [],
+      "comparisonImage": "comparisons/Q30.png",
+      "displayIssues": []
+    },
+    {
+      "id": "Q31",
+      "category": "移動・個数",
+      "rule": "３つ増え・１つ減る",
+      "ruleFamily": "count-plus-three-minus-one",
+      "difficulty": 2,
+      "prompt": "次に来る図形はどれ？",
+      "board": [
+        {
+          "kind": "beads",
+          "count": 2
+        },
+        {
+          "kind": "beads",
+          "count": 5
+        },
+        {
+          "kind": "beads",
+          "count": 4
+        },
+        {
+          "kind": "beads",
+          "count": 7
+        },
+        {
+          "kind": "beads",
+          "count": 6
+        },
+        {
+          "kind": "beads",
+          "count": 9
+        },
+        null
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "shape": {
+            "kind": "beads",
+            "count": 12
+          },
+          "feedback": "増える変化を続けています。次は減る番です。"
+        },
+        {
+          "id": "b",
+          "shape": {
+            "kind": "beads",
+            "count": 8
+          },
+          "feedback": ""
+        },
+        {
+          "id": "c",
+          "shape": {
+            "kind": "beads",
+            "count": 6
+          },
+          "feedback": "減らす数が３つです。減る番では１つだけ減ります。"
+        },
+        {
+          "id": "d",
+          "shape": {
+            "kind": "beads",
+            "count": 10
+          },
+          "feedback": "増えるのではなく、１つ減らす番です。"
+        }
+      ],
+      "configuredAnswerId": "b",
+      "configuredAnswerNumber": 2,
+      "recomputed": 8,
+      "configuredMatches": true,
+      "hypotheses": [
+        {
+          "name": "非循環増分周期2",
+          "parameters": [
+            3,
+            -1
+          ],
+          "prediction": 8,
+          "choiceIds": [
+            "b"
+          ]
+        }
+      ],
+      "minimumPredictedIds": [
+        "b"
+      ],
+      "steps": [
+        {
+          "text": "２→５は＋３、５→４は−１。増える番と減る番が交互です。",
+          "demo": "strip",
+          "focus": "inner",
+          "samples": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "captions": [
+            "２",
+            "＋３",
+            "−１",
+            "＋３"
+          ],
+          "values": [
+            2,
+            5,
+            4,
+            7
+          ]
+        },
+        {
+          "text": "最後は９つ。次は１つ減らすので８つです。",
+          "demo": "pair",
+          "focus": "inner",
+          "from": 5,
+          "to": "answer",
+          "values": [
+            9,
+            8
+          ]
+        }
+      ],
+      "findings": [],
+      "aiVerdict": "PASS",
+      "humanReviewStatus": "未変更・この資料はAI事前評価",
+      "reason": "盤面から独立計算した結果と設定正解が一致。検査範囲内の候補は同じ選択肢に到達。",
+      "limitations": "有限例による規則は検査候補以外まで一意とは証明できません。人が未知の問題として解き、自然さと読みやすさを確認してください。",
+      "questionImage": "questions/Q31.png",
+      "explanationImages": [
+        "explanations/Q31-step-01.png",
+        "explanations/Q31-step-02.png"
+      ],
+      "motionImages": [],
+      "comparisonImage": "comparisons/Q31.png",
+      "displayIssues": []
+    },
+    {
+      "id": "Q32",
+      "category": "移動・個数",
+      "rule": "１つ増え・２つ減る",
+      "ruleFamily": "count-plus-one-minus-two",
+      "difficulty": 2,
+      "prompt": "次に来る図形はどれ？",
+      "board": [
+        {
+          "kind": "beads",
+          "count": 9
+        },
+        {
+          "kind": "beads",
+          "count": 10
+        },
+        {
+          "kind": "beads",
+          "count": 8
+        },
+        {
+          "kind": "beads",
+          "count": 9
+        },
+        {
+          "kind": "beads",
+          "count": 7
+        },
+        {
+          "kind": "beads",
+          "count": 8
+        },
+        null
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "shape": {
+            "kind": "beads",
+            "count": 9
+          },
+          "feedback": "増える番を続けています。次は減る番です。"
+        },
+        {
+          "id": "b",
+          "shape": {
+            "kind": "beads",
+            "count": 7
+          },
+          "feedback": "減る向きは合っています。減らす数は２つです。"
+        },
+        {
+          "id": "c",
+          "shape": {
+            "kind": "beads",
+            "count": 10
+          },
+          "feedback": "増える番と減る番を分けましょう。次は２つ減ります。"
+        },
+        {
+          "id": "d",
+          "shape": {
+            "kind": "beads",
+            "count": 6
+          },
+          "feedback": ""
+        }
+      ],
+      "configuredAnswerId": "d",
+      "configuredAnswerNumber": 4,
+      "recomputed": 6,
+      "configuredMatches": true,
+      "hypotheses": [
+        {
+          "name": "非循環増分周期2",
+          "parameters": [
+            1,
+            -2
+          ],
+          "prediction": 6,
+          "choiceIds": [
+            "d"
+          ]
+        }
+      ],
+      "minimumPredictedIds": [
+        "d"
+      ],
+      "steps": [
+        {
+          "text": "９→10は＋１、10→８は−２。この２つの変化を繰り返します。",
+          "demo": "strip",
+          "focus": "inner",
+          "samples": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "captions": [
+            "９",
+            "＋１",
+            "−２",
+            "＋１"
+          ],
+          "values": [
+            9,
+            10,
+            8,
+            9
+          ]
+        },
+        {
+          "text": "最後は８つ。次は２つ減らすので６つです。",
+          "demo": "pair",
+          "focus": "inner",
+          "from": 5,
+          "to": "answer",
+          "values": [
+            8,
+            6
+          ]
+        }
+      ],
+      "findings": [],
+      "aiVerdict": "PASS",
+      "humanReviewStatus": "未変更・この資料はAI事前評価",
+      "reason": "盤面から独立計算した結果と設定正解が一致。検査範囲内の候補は同じ選択肢に到達。",
+      "limitations": "有限例による規則は検査候補以外まで一意とは証明できません。人が未知の問題として解き、自然さと読みやすさを確認してください。",
+      "questionImage": "questions/Q32.png",
+      "explanationImages": [
+        "explanations/Q32-step-01.png",
+        "explanations/Q32-step-02.png"
+      ],
+      "motionImages": [],
+      "comparisonImage": "comparisons/Q32.png",
+      "displayIssues": []
+    },
+    {
+      "id": "Q41",
+      "category": "回転・反転",
+      "rule": "90°と180°を交互に",
+      "ruleFamily": "alternate-plus90-plus180",
+      "difficulty": 2,
+      "prompt": "次に来る図形はどれ？",
+      "board": [
+        {
+          "kind": "flag",
+          "direction": 0,
+          "mirror": false,
+          "paint": "outline",
+          "count": 0
+        },
+        {
+          "kind": "flag",
+          "direction": 90,
+          "mirror": false,
+          "paint": "outline",
+          "count": 0
+        },
+        {
+          "kind": "flag",
+          "direction": 270,
+          "mirror": false,
+          "paint": "outline",
+          "count": 0
+        },
+        {
+          "kind": "flag",
+          "direction": 0,
+          "mirror": false,
+          "paint": "outline",
+          "count": 0
+        },
+        {
+          "kind": "flag",
+          "direction": 180,
+          "mirror": false,
+          "paint": "outline",
+          "count": 0
+        },
+        {
+          "kind": "flag",
+          "direction": 270,
+          "mirror": false,
+          "paint": "outline",
+          "count": 0
+        },
+        null
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "shape": {
+            "kind": "flag",
+            "direction": 0,
+            "mirror": false,
+            "paint": "outline",
+            "count": 0
+          },
+          "feedback": "次は90°ではなく180°回す番です。"
+        },
+        {
+          "id": "b",
+          "shape": {
+            "kind": "flag",
+            "direction": 90,
+            "mirror": false,
+            "paint": "outline",
+            "count": 0
+          },
+          "feedback": ""
+        },
+        {
+          "id": "c",
+          "shape": {
+            "kind": "flag",
+            "direction": 180,
+            "mirror": false,
+            "paint": "outline",
+            "count": 0
+          },
+          "feedback": "向きを逆にしています。次は時計回り180°です。"
+        },
+        {
+          "id": "d",
+          "shape": {
+            "kind": "flag",
+            "direction": 270,
+            "mirror": true,
+            "paint": "outline",
+            "count": 0
+          },
+          "feedback": "反転せず、回転だけを繰り返します。"
+        }
+      ],
+      "configuredAnswerId": "b",
+      "configuredAnswerNumber": 2,
+      "recomputed": [
+        [
+          29.999999999999993,
+          -25.00000000000001
+        ],
+        [
+          30.000000000000007,
+          27.99999999999999
+        ],
+        [
+          8.000000000000004,
+          9.999999999999996
+        ],
+        [
+          7.999999999999998,
+          -7.000000000000003
+        ],
+        [
+          -13.000000000000002,
+          -6.999999999999996
+        ],
+        [
+          -12.999999999999998,
+          7.000000000000004
+        ],
+        [
+          -30,
+          7.000000000000009
+        ],
+        [
+          -30.000000000000007,
+          -24.99999999999999
+        ]
+      ],
+      "configuredMatches": true,
+      "hypotheses": [
+        {
+          "name": "変換周期2",
+          "parameters": [
+            "回転90°",
+            "回転180°"
+          ],
+          "choiceIds": [
+            "b"
+          ],
+          "prediction": [
+            [
+              29.999999999999993,
+              -25.00000000000001
+            ],
+            [
+              30.000000000000007,
+              27.99999999999999
+            ],
+            [
+              8.000000000000004,
+              9.999999999999996
+            ],
+            [
+              7.999999999999998,
+              -7.000000000000003
+            ],
+            [
+              -13.000000000000002,
+              -6.999999999999996
+            ],
+            [
+              -12.999999999999998,
+              7.000000000000004
+            ],
+            [
+              -30,
+              7.000000000000009
+            ],
+            [
+              -30.000000000000007,
+              -24.99999999999999
+            ]
+          ]
+        }
+      ],
+      "minimumPredictedIds": [
+        "b"
+      ],
+      "steps": [
+        {
+          "text": "１→２は時計回り90°です。",
+          "demo": "transform",
+          "from": 0,
+          "to": 1,
+          "transform": "cw",
+          "focus": "outer",
+          "independentTarget": [
+            [
+              30,
+              -25.000000000000004
+            ],
+            [
+              30,
+              27.999999999999996
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              8,
+              -7.000000000000001
+            ],
+            [
+              -13,
+              -6.999999999999999
+            ],
+            [
+              -13,
+              7.000000000000001
+            ],
+            [
+              -30,
+              7.000000000000002
+            ],
+            [
+              -30,
+              -24.999999999999996
+            ]
+          ],
+          "targetMatches": true
+        },
+        {
+          "text": "２→３は180°。この２つの角度を交互に繰り返します。",
+          "demo": "transform",
+          "from": 1,
+          "to": 2,
+          "transform": "half",
+          "focus": "outer",
+          "independentTarget": [
+            [
+              -29.999999999999996,
+              25.000000000000007
+            ],
+            [
+              -30.000000000000004,
+              -27.999999999999993
+            ],
+            [
+              -8.000000000000002,
+              -9.999999999999998
+            ],
+            [
+              -7.999999999999999,
+              7.000000000000002
+            ],
+            [
+              13,
+              6.999999999999997
+            ],
+            [
+              13,
+              -7.000000000000003
+            ],
+            [
+              30,
+              -7.000000000000005
+            ],
+            [
+              30.000000000000004,
+              24.999999999999993
+            ]
+          ],
+          "targetMatches": true
+        },
+        {
+          "text": "次は180°の番。270°から180°進めると90°です。",
+          "demo": "transform",
+          "from": 5,
+          "to": "answer",
+          "transform": "half",
+          "focus": "outer",
+          "independentTarget": [
+            [
+              29.999999999999993,
+              -25.00000000000001
+            ],
+            [
+              30.000000000000007,
+              27.99999999999999
+            ],
+            [
+              8.000000000000004,
+              9.999999999999996
+            ],
+            [
+              7.999999999999998,
+              -7.000000000000003
+            ],
+            [
+              -13.000000000000002,
+              -6.999999999999996
+            ],
+            [
+              -12.999999999999998,
+              7.000000000000004
+            ],
+            [
+              -30,
+              7.000000000000009
+            ],
+            [
+              -30.000000000000007,
+              -24.99999999999999
+            ]
+          ],
+          "targetMatches": true
+        }
+      ],
+      "findings": [
+        {
+          "type": "誤答文",
+          "severity": "Low",
+          "detail": "選択肢3は270°→180°（左90°）だが、文は「向きを逆にしています」。180°の回転方向を逆にしても同じ正解に到達するため、角度違いとの区別が不明確。正解自体は一致。"
+        }
+      ],
+      "aiVerdict": "CONDITIONAL",
+      "humanReviewStatus": "未変更・この資料はAI事前評価",
+      "reason": "選択肢3は270°→180°（左90°）だが、文は「向きを逆にしています」。180°の回転方向を逆にしても同じ正解に到達するため、角度違いとの区別が不明確。正解自体は一致。",
+      "limitations": "有限例による規則は検査候補以外まで一意とは証明できません。人が未知の問題として解き、自然さと読みやすさを確認してください。",
+      "questionImage": "questions/Q41.png",
+      "explanationImages": [
+        "explanations/Q41-step-01.png",
+        "explanations/Q41-step-02.png",
+        "explanations/Q41-step-03.png"
+      ],
+      "motionImages": [
+        "motion/Q41-step-1-chromium-0ms.png",
+        "motion/Q41-step-1-chromium-1105ms.png",
+        "motion/Q41-step-1-chromium-2600ms.png",
+        "motion/Q41-step-2-chromium-0ms.png",
+        "motion/Q41-step-2-chromium-1105ms.png",
+        "motion/Q41-step-2-chromium-2600ms.png",
+        "motion/Q41-step-3-chromium-0ms.png",
+        "motion/Q41-step-3-chromium-1105ms.png",
+        "motion/Q41-step-3-chromium-2600ms.png",
+        "motion/Q41-step-1-webkit-0ms.png",
+        "motion/Q41-step-1-webkit-1105ms.png",
+        "motion/Q41-step-1-webkit-2600ms.png",
+        "motion/Q41-step-2-webkit-0ms.png",
+        "motion/Q41-step-2-webkit-1105ms.png",
+        "motion/Q41-step-2-webkit-2600ms.png",
+        "motion/Q41-step-3-webkit-0ms.png",
+        "motion/Q41-step-3-webkit-1105ms.png",
+        "motion/Q41-step-3-webkit-2600ms.png"
+      ],
+      "comparisonImage": "comparisons/Q41.png",
+      "displayIssues": []
+    },
+    {
+      "id": "Q42",
+      "category": "回転・反転",
+      "rule": "右135°・左90°を交互に",
+      "ruleFamily": "alternate-plus135-minus90",
+      "difficulty": 2,
+      "prompt": "次に来る図形はどれ？",
+      "board": [
+        {
+          "kind": "flag",
+          "direction": 0,
+          "mirror": false,
+          "paint": "outline",
+          "count": 0
+        },
+        {
+          "kind": "flag",
+          "direction": 135,
+          "mirror": false,
+          "paint": "outline",
+          "count": 0
+        },
+        {
+          "kind": "flag",
+          "direction": 45,
+          "mirror": false,
+          "paint": "outline",
+          "count": 0
+        },
+        {
+          "kind": "flag",
+          "direction": 180,
+          "mirror": false,
+          "paint": "outline",
+          "count": 0
+        },
+        {
+          "kind": "flag",
+          "direction": 90,
+          "mirror": false,
+          "paint": "outline",
+          "count": 0
+        },
+        {
+          "kind": "flag",
+          "direction": 225,
+          "mirror": false,
+          "paint": "outline",
+          "count": 0
+        },
+        null
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "shape": {
+            "kind": "flag",
+            "direction": 315,
+            "mirror": false,
+            "paint": "outline",
+            "count": 0
+          },
+          "feedback": "次は反時計回り90°回す番です。"
+        },
+        {
+          "id": "b",
+          "shape": {
+            "kind": "flag",
+            "direction": 0,
+            "mirror": false,
+            "paint": "outline",
+            "count": 0
+          },
+          "feedback": "前の変化を繰り返しています。２つの変化を分けましょう。"
+        },
+        {
+          "id": "c",
+          "shape": {
+            "kind": "flag",
+            "direction": 135,
+            "mirror": false,
+            "paint": "outline",
+            "count": 0
+          },
+          "feedback": ""
+        },
+        {
+          "id": "d",
+          "shape": {
+            "kind": "flag",
+            "direction": 225,
+            "mirror": true,
+            "paint": "outline",
+            "count": 0
+          },
+          "feedback": "回転で角を追います。鏡には映しません。"
+        }
+      ],
+      "configuredAnswerId": "c",
+      "configuredAnswerNumber": 3,
+      "recomputed": [
+        [
+          38.890872965260115,
+          3.5355339059327235
+        ],
+        [
+          1.4142135623731105,
+          41.01219330881976
+        ],
+        [
+          -1.4142135623730907,
+          12.727922061357857
+        ],
+        [
+          10.606601717798213,
+          0.7071067811865441
+        ],
+        [
+          -4.24264068711929,
+          -14.142135623730951
+        ],
+        [
+          -14.142135623730951,
+          -4.242640687119281
+        ],
+        [
+          -26.162950903902267,
+          -16.263455967290586
+        ],
+        [
+          -3.535533905932752,
+          -38.890872965260115
+        ]
+      ],
+      "configuredMatches": true,
+      "hypotheses": [
+        {
+          "name": "変換周期2",
+          "parameters": [
+            "回転135°",
+            "回転270°"
+          ],
+          "choiceIds": [
+            "c"
+          ],
+          "prediction": [
+            [
+              38.890872965260115,
+              3.5355339059327235
+            ],
+            [
+              1.4142135623731105,
+              41.01219330881976
+            ],
+            [
+              -1.4142135623730907,
+              12.727922061357857
+            ],
+            [
+              10.606601717798213,
+              0.7071067811865441
+            ],
+            [
+              -4.24264068711929,
+              -14.142135623730951
+            ],
+            [
+              -14.142135623730951,
+              -4.242640687119281
+            ],
+            [
+              -26.162950903902267,
+              -16.263455967290586
+            ],
+            [
+              -3.535533905932752,
+              -38.890872965260115
+            ]
+          ]
+        }
+      ],
+      "minimumPredictedIds": [
+        "c"
+      ],
+      "steps": [
+        {
+          "text": "１→２は時計回り135°です。",
+          "demo": "transform",
+          "from": 0,
+          "to": 1,
+          "transform": "cw135",
+          "focus": "outer",
+          "independentTarget": [
+            [
+              38.890872965260115,
+              3.535533905932734
+            ],
+            [
+              1.4142135623730994,
+              41.012193308819754
+            ],
+            [
+              -1.414213562373094,
+              12.727922061357855
+            ],
+            [
+              10.606601717798213,
+              0.707106781186547
+            ],
+            [
+              -4.242640687119287,
+              -14.142135623730951
+            ],
+            [
+              -14.142135623730951,
+              -4.242640687119285
+            ],
+            [
+              -26.162950903902257,
+              -16.26345596729059
+            ],
+            [
+              -3.5355339059327413,
+              -38.890872965260115
+            ]
+          ],
+          "targetMatches": true
+        },
+        {
+          "text": "２→３は反時計回り90°。２つの回転を交互に繰り返します。",
+          "demo": "transform",
+          "from": 1,
+          "to": 2,
+          "transform": "ccw",
+          "focus": "outer",
+          "independentTarget": [
+            [
+              3.5355339059327364,
+              -38.890872965260115
+            ],
+            [
+              41.012193308819754,
+              -1.414213562373097
+            ],
+            [
+              12.727922061357855,
+              1.414213562373095
+            ],
+            [
+              0.7071067811865477,
+              -10.606601717798213
+            ],
+            [
+              -14.142135623730951,
+              4.2426406871192865
+            ],
+            [
+              -4.242640687119286,
+              14.142135623730951
+            ],
+            [
+              -16.26345596729059,
+              26.162950903902257
+            ],
+            [
+              -38.890872965260115,
+              3.535533905932739
+            ]
+          ],
+          "targetMatches": true
+        },
+        {
+          "text": "最後から左へ90°回すと、135°の向きになります。",
+          "demo": "transform",
+          "from": 5,
+          "to": "answer",
+          "transform": "ccw",
+          "focus": "outer",
+          "independentTarget": [
+            [
+              38.890872965260115,
+              3.535533905932733
+            ],
+            [
+              1.4142135623731005,
+              41.01219330881976
+            ],
+            [
+              -1.414213562373094,
+              12.727922061357857
+            ],
+            [
+              10.606601717798213,
+              0.7071067811865468
+            ],
+            [
+              -4.2426406871192865,
+              -14.142135623730951
+            ],
+            [
+              -14.142135623730951,
+              -4.242640687119285
+            ],
+            [
+              -26.162950903902264,
+              -16.26345596729059
+            ],
+            [
+              -3.5355339059327426,
+              -38.890872965260115
+            ]
+          ],
+          "targetMatches": true
+        }
+      ],
+      "findings": [],
+      "aiVerdict": "PASS",
+      "humanReviewStatus": "未変更・この資料はAI事前評価",
+      "reason": "盤面から独立計算した結果と設定正解が一致。検査範囲内の候補は同じ選択肢に到達。",
+      "limitations": "有限例による規則は検査候補以外まで一意とは証明できません。人が未知の問題として解き、自然さと読みやすさを確認してください。",
+      "questionImage": "questions/Q42.png",
+      "explanationImages": [
+        "explanations/Q42-step-01.png",
+        "explanations/Q42-step-02.png",
+        "explanations/Q42-step-03.png"
+      ],
+      "motionImages": [
+        "motion/Q42-step-1-chromium-0ms.png",
+        "motion/Q42-step-1-chromium-1105ms.png",
+        "motion/Q42-step-1-chromium-2600ms.png",
+        "motion/Q42-step-2-chromium-0ms.png",
+        "motion/Q42-step-2-chromium-1105ms.png",
+        "motion/Q42-step-2-chromium-2600ms.png",
+        "motion/Q42-step-3-chromium-0ms.png",
+        "motion/Q42-step-3-chromium-1105ms.png",
+        "motion/Q42-step-3-chromium-2600ms.png",
+        "motion/Q42-step-1-webkit-0ms.png",
+        "motion/Q42-step-1-webkit-1105ms.png",
+        "motion/Q42-step-1-webkit-2600ms.png",
+        "motion/Q42-step-2-webkit-0ms.png",
+        "motion/Q42-step-2-webkit-1105ms.png",
+        "motion/Q42-step-2-webkit-2600ms.png",
+        "motion/Q42-step-3-webkit-0ms.png",
+        "motion/Q42-step-3-webkit-1105ms.png",
+        "motion/Q42-step-3-webkit-2600ms.png"
+      ],
+      "comparisonImage": "comparisons/Q42.png",
+      "displayIssues": []
+    },
+    {
+      "id": "Q43",
+      "category": "回転・反転",
+      "rule": "左回転と左右反転を交互に",
+      "ruleFamily": "alternate-rotate-mirror",
+      "difficulty": 3,
+      "prompt": "次に来る図形はどれ？",
+      "board": [
+        {
+          "kind": "flag",
+          "direction": 0,
+          "mirror": false,
+          "paint": "outline",
+          "count": 0
+        },
+        {
+          "kind": "flag",
+          "direction": 270,
+          "mirror": false,
+          "paint": "outline",
+          "count": 0
+        },
+        {
+          "kind": "flag",
+          "direction": 90,
+          "mirror": true,
+          "paint": "outline",
+          "count": 0
+        },
+        {
+          "kind": "flag",
+          "direction": 0,
+          "mirror": true,
+          "paint": "outline",
+          "count": 0
+        },
+        {
+          "kind": "flag",
+          "direction": 0,
+          "mirror": false,
+          "paint": "outline",
+          "count": 0
+        },
+        {
+          "kind": "flag",
+          "direction": 270,
+          "mirror": false,
+          "paint": "outline",
+          "count": 0
+        },
+        null
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "shape": {
+            "kind": "flag",
+            "direction": 180,
+            "mirror": false,
+            "paint": "outline",
+            "count": 0
+          },
+          "feedback": "反転の番です。角だけでなく左右の形も比べます。"
+        },
+        {
+          "id": "b",
+          "shape": {
+            "kind": "flag",
+            "direction": 270,
+            "mirror": true,
+            "paint": "outline",
+            "count": 0
+          },
+          "feedback": "形を鏡に映すと、向きも入れ替わります。"
+        },
+        {
+          "id": "c",
+          "shape": {
+            "kind": "flag",
+            "direction": 90,
+            "mirror": true,
+            "paint": "outline",
+            "count": 0
+          },
+          "feedback": ""
+        },
+        {
+          "id": "d",
+          "shape": {
+            "kind": "flag",
+            "direction": 90,
+            "mirror": false,
+            "paint": "outline",
+            "count": 0
+          },
+          "feedback": "回転ではなく左右反転の番です。"
+        }
+      ],
+      "configuredAnswerId": "c",
+      "configuredAnswerNumber": 3,
+      "recomputed": [
+        [
+          29.999999999999996,
+          25.000000000000007
+        ],
+        [
+          30.000000000000004,
+          -27.999999999999993
+        ],
+        [
+          8.000000000000002,
+          -9.999999999999998
+        ],
+        [
+          7.999999999999999,
+          7.000000000000002
+        ],
+        [
+          -13.000000000000002,
+          6.999999999999997
+        ],
+        [
+          -12.999999999999998,
+          -7.000000000000003
+        ],
+        [
+          -30,
+          -7.000000000000005
+        ],
+        [
+          -30.000000000000004,
+          24.999999999999993
+        ]
+      ],
+      "configuredMatches": true,
+      "hypotheses": [
+        {
+          "name": "変換周期2",
+          "parameters": [
+            "回転270°",
+            "左右反転"
+          ],
+          "choiceIds": [
+            "c"
+          ],
+          "prediction": [
+            [
+              29.999999999999996,
+              25.000000000000007
+            ],
+            [
+              30.000000000000004,
+              -27.999999999999993
+            ],
+            [
+              8.000000000000002,
+              -9.999999999999998
+            ],
+            [
+              7.999999999999999,
+              7.000000000000002
+            ],
+            [
+              -13.000000000000002,
+              6.999999999999997
+            ],
+            [
+              -12.999999999999998,
+              -7.000000000000003
+            ],
+            [
+              -30,
+              -7.000000000000005
+            ],
+            [
+              -30.000000000000004,
+              24.999999999999993
+            ]
+          ]
+        }
+      ],
+      "minimumPredictedIds": [
+        "c"
+      ],
+      "steps": [
+        {
+          "text": "１→２と３→４は反時計回り90°です。",
+          "demo": "transform",
+          "from": 0,
+          "to": 1,
+          "focus": "outer",
+          "animate": true,
+          "transform": "ccw",
+          "independentTarget": [
+            [
+              -30,
+              24.999999999999996
+            ],
+            [
+              -30,
+              -28.000000000000004
+            ],
+            [
+              -7.999999999999999,
+              -10
+            ],
+            [
+              -8,
+              6.999999999999999
+            ],
+            [
+              13,
+              7.000000000000001
+            ],
+            [
+              13,
+              -6.999999999999999
+            ],
+            [
+              30,
+              -6.999999999999998
+            ],
+            [
+              30,
+              25.000000000000004
+            ]
+          ],
+          "targetMatches": true
+        },
+        {
+          "text": "２→３と４→５は左右反転。最後も左右反転の番です。",
+          "demo": "transform",
+          "from": 5,
+          "to": "answer",
+          "focus": "outer",
+          "animate": true,
+          "transform": "mirror-x",
+          "independentTarget": [
+            [
+              29.999999999999996,
+              25.000000000000007
+            ],
+            [
+              30.000000000000004,
+              -27.999999999999993
+            ],
+            [
+              8.000000000000002,
+              -9.999999999999998
+            ],
+            [
+              7.999999999999999,
+              7.000000000000002
+            ],
+            [
+              -13.000000000000002,
+              6.999999999999997
+            ],
+            [
+              -12.999999999999998,
+              -7.000000000000003
+            ],
+            [
+              -30,
+              -7.000000000000005
+            ],
+            [
+              -30.000000000000004,
+              24.999999999999993
+            ]
+          ],
+          "targetMatches": true
+        }
+      ],
+      "findings": [],
+      "aiVerdict": "PASS",
+      "humanReviewStatus": "未変更・この資料はAI事前評価",
+      "reason": "盤面から独立計算した結果と設定正解が一致。検査範囲内の候補は同じ選択肢に到達。",
+      "limitations": "有限例による規則は検査候補以外まで一意とは証明できません。人が未知の問題として解き、自然さと読みやすさを確認してください。",
+      "questionImage": "questions/Q43.png",
+      "explanationImages": [
+        "explanations/Q43-step-01.png",
+        "explanations/Q43-step-02.png"
+      ],
+      "motionImages": [
+        "motion/Q43-step-1-chromium-0ms.png",
+        "motion/Q43-step-1-chromium-1105ms.png",
+        "motion/Q43-step-1-chromium-2600ms.png",
+        "motion/Q43-step-2-chromium-0ms.png",
+        "motion/Q43-step-2-chromium-1105ms.png",
+        "motion/Q43-step-2-chromium-2600ms.png",
+        "motion/Q43-step-1-webkit-0ms.png",
+        "motion/Q43-step-1-webkit-1105ms.png",
+        "motion/Q43-step-1-webkit-2600ms.png",
+        "motion/Q43-step-2-webkit-0ms.png",
+        "motion/Q43-step-2-webkit-1105ms.png",
+        "motion/Q43-step-2-webkit-2600ms.png"
+      ],
+      "comparisonImage": "comparisons/Q43.png",
+      "displayIssues": []
+    },
+    {
+      "id": "Q46",
+      "category": "回転・反転",
+      "rule": "３つの向きの周期",
+      "ruleFamily": "rotation-cycle-three",
+      "difficulty": 2,
+      "prompt": "次に来る図形はどれ？",
+      "board": [
+        {
+          "kind": "flag",
+          "direction": 0,
+          "mirror": false,
+          "paint": "outline",
+          "count": 0
+        },
+        {
+          "kind": "flag",
+          "direction": 90,
+          "mirror": false,
+          "paint": "outline",
+          "count": 0
+        },
+        {
+          "kind": "flag",
+          "direction": 180,
+          "mirror": false,
+          "paint": "outline",
+          "count": 0
+        },
+        {
+          "kind": "flag",
+          "direction": 0,
+          "mirror": false,
+          "paint": "outline",
+          "count": 0
+        },
+        {
+          "kind": "flag",
+          "direction": 90,
+          "mirror": false,
+          "paint": "outline",
+          "count": 0
+        },
+        {
+          "kind": "flag",
+          "direction": 180,
+          "mirror": false,
+          "paint": "outline",
+          "count": 0
+        },
+        null
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "shape": {
+            "kind": "flag",
+            "direction": 270,
+            "mirror": false,
+            "paint": "outline",
+            "count": 0
+          },
+          "feedback": "一定の90°回転ではありません。３つの向きが繰り返されます。"
+        },
+        {
+          "id": "b",
+          "shape": {
+            "kind": "flag",
+            "direction": 90,
+            "mirror": false,
+            "paint": "outline",
+            "count": 0
+          },
+          "feedback": "周期の途中です。３つで１組にして見ましょう。"
+        },
+        {
+          "id": "c",
+          "shape": {
+            "kind": "flag",
+            "direction": 0,
+            "mirror": false,
+            "paint": "outline",
+            "count": 0
+          },
+          "feedback": ""
+        },
+        {
+          "id": "d",
+          "shape": {
+            "kind": "flag",
+            "direction": 180,
+            "mirror": true,
+            "paint": "outline",
+            "count": 0
+          },
+          "feedback": "鏡の形は現れません。向きの３つ組を追います。"
+        }
+      ],
+      "configuredAnswerId": "c",
+      "configuredAnswerNumber": 3,
+      "recomputed": [
+        [
+          -25,
+          -30
+        ],
+        [
+          28,
+          -30
+        ],
+        [
+          10,
+          -8
+        ],
+        [
+          -7,
+          -8
+        ],
+        [
+          -7,
+          13
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          7,
+          30
+        ],
+        [
+          -25,
+          30
+        ]
+      ],
+      "configuredMatches": true,
+      "hypotheses": [
+        {
+          "name": "図形そのものの周期3",
+          "choiceIds": [
+            "c"
+          ],
+          "prediction": [
+            [
+              -25,
+              -30
+            ],
+            [
+              28,
+              -30
+            ],
+            [
+              10,
+              -8
+            ],
+            [
+              -7,
+              -8
+            ],
+            [
+              -7,
+              13
+            ],
+            [
+              7,
+              13
+            ],
+            [
+              7,
+              30
+            ],
+            [
+              -25,
+              30
+            ]
+          ]
+        }
+      ],
+      "minimumPredictedIds": [
+        "c"
+      ],
+      "steps": [
+        {
+          "text": "0°・90°・180°の３つを繰り返します。",
+          "demo": "strip",
+          "samples": [
+            0,
+            1,
+            2
+          ],
+          "focus": "outer",
+          "values": [
+            {
+              "kind": "flag",
+              "direction": 0,
+              "mirror": false,
+              "paint": "outline",
+              "count": 0
+            },
+            {
+              "kind": "flag",
+              "direction": 90,
+              "mirror": false,
+              "paint": "outline",
+              "count": 0
+            },
+            {
+              "kind": "flag",
+              "direction": 180,
+              "mirror": false,
+              "paint": "outline",
+              "count": 0
+            }
+          ],
+          "target": null
+        },
+        {
+          "text": "次の３つも同じ並び。次は組の最初です。",
+          "demo": "strip",
+          "samples": [
+            3,
+            4,
+            5
+          ],
+          "focus": "outer",
+          "values": [
+            {
+              "kind": "flag",
+              "direction": 0,
+              "mirror": false,
+              "paint": "outline",
+              "count": 0
+            },
+            {
+              "kind": "flag",
+              "direction": 90,
+              "mirror": false,
+              "paint": "outline",
+              "count": 0
+            },
+            {
+              "kind": "flag",
+              "direction": 180,
+              "mirror": false,
+              "paint": "outline",
+              "count": 0
+            }
+          ],
+          "target": null
+        },
+        {
+          "text": "180°の次は0°に戻ります。",
+          "demo": "pair",
+          "from": 5,
+          "to": "answer",
+          "focus": "outer",
+          "values": [],
+          "target": {
+            "kind": "flag",
+            "direction": 0,
+            "mirror": false,
+            "paint": "outline",
+            "count": 0
+          }
+        }
+      ],
+      "findings": [],
+      "aiVerdict": "PASS",
+      "humanReviewStatus": "未変更・この資料はAI事前評価",
+      "reason": "盤面から独立計算した結果と設定正解が一致。検査範囲内の候補は同じ選択肢に到達。",
+      "limitations": "有限例による規則は検査候補以外まで一意とは証明できません。人が未知の問題として解き、自然さと読みやすさを確認してください。",
+      "questionImage": "questions/Q46.png",
+      "explanationImages": [
+        "explanations/Q46-step-01.png",
+        "explanations/Q46-step-02.png",
+        "explanations/Q46-step-03.png"
+      ],
+      "motionImages": [],
+      "comparisonImage": "comparisons/Q46.png",
+      "displayIssues": []
+    },
+    {
+      "id": "Q47",
+      "category": "移動・個数",
+      "rule": "右１・右２・左１の周期",
+      "ruleFamily": "move-cycle-three",
+      "difficulty": 2,
+      "prompt": "次に来る図形はどれ？",
+      "board": [
+        {
+          "kind": "track",
+          "position": 1,
+          "slots": 7,
+          "count": 0
+        },
+        {
+          "kind": "track",
+          "position": 2,
+          "slots": 7,
+          "count": 0
+        },
+        {
+          "kind": "track",
+          "position": 4,
+          "slots": 7,
+          "count": 0
+        },
+        {
+          "kind": "track",
+          "position": 3,
+          "slots": 7,
+          "count": 0
+        },
+        {
+          "kind": "track",
+          "position": 4,
+          "slots": 7,
+          "count": 0
+        },
+        {
+          "kind": "track",
+          "position": 6,
+          "slots": 7,
+          "count": 0
+        },
+        {
+          "kind": "track",
+          "position": 5,
+          "slots": 7,
+          "count": 0
+        },
+        null
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "shape": {
+            "kind": "track",
+            "position": 0,
+            "slots": 7,
+            "count": 0
+          },
+          "feedback": "端に戻る規則ではありません。次は右へ１マスです。"
+        },
+        {
+          "id": "b",
+          "shape": {
+            "kind": "track",
+            "position": 4,
+            "slots": 7,
+            "count": 0
+          },
+          "feedback": "左へ動く番を続けています。次は右へ１マスです。"
+        },
+        {
+          "id": "c",
+          "shape": {
+            "kind": "track",
+            "position": 6,
+            "slots": 7,
+            "count": 0
+          },
+          "feedback": ""
+        },
+        {
+          "id": "d",
+          "shape": {
+            "kind": "track",
+            "position": 5,
+            "slots": 7,
+            "count": 0
+          },
+          "feedback": "移動は続きます。３つの動きを繰り返します。"
+        }
+      ],
+      "configuredAnswerId": "c",
+      "configuredAnswerNumber": 3,
+      "recomputed": 6,
+      "configuredMatches": true,
+      "hypotheses": [
+        {
+          "name": "非循環増分周期3",
+          "parameters": [
+            1,
+            2,
+            -1
+          ],
+          "prediction": 6,
+          "choiceIds": [
+            "c"
+          ]
+        },
+        {
+          "name": "循環増分周期3",
+          "parameters": [
+            1,
+            2,
+            6
+          ],
+          "prediction": 6,
+          "choiceIds": [
+            "c"
+          ]
+        }
+      ],
+      "minimumPredictedIds": [
+        "c"
+      ],
+      "steps": [
+        {
+          "text": "右１、右２、左１の３つの移動を繰り返します。",
+          "demo": "strip",
+          "samples": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "focus": "outer",
+          "values": [
+            1,
+            2,
+            4,
+            3
+          ]
+        },
+        {
+          "text": "４→５→６→７も同じ３つの動きです。",
+          "demo": "strip",
+          "samples": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "focus": "outer",
+          "values": [
+            3,
+            4,
+            6,
+            5
+          ]
+        },
+        {
+          "text": "最後は左１。次は右１マスです。",
+          "demo": "pair",
+          "from": 6,
+          "to": "answer",
+          "focus": "outer",
+          "values": [
+            5,
+            6
+          ]
+        }
+      ],
+      "findings": [],
+      "aiVerdict": "PASS",
+      "humanReviewStatus": "未変更・この資料はAI事前評価",
+      "reason": "盤面から独立計算した結果と設定正解が一致。検査範囲内の候補は同じ選択肢に到達。",
+      "limitations": "有限例による規則は検査候補以外まで一意とは証明できません。人が未知の問題として解き、自然さと読みやすさを確認してください。",
+      "questionImage": "questions/Q47.png",
+      "explanationImages": [
+        "explanations/Q47-step-01.png",
+        "explanations/Q47-step-02.png",
+        "explanations/Q47-step-03.png"
+      ],
+      "motionImages": [],
+      "comparisonImage": "comparisons/Q47.png",
+      "displayIssues": []
+    },
+    {
+      "id": "Q50",
+      "category": "移動・個数",
+      "rule": "減る幅が１ずつ大きくなる",
+      "ruleFamily": "count-growing-decrease",
+      "difficulty": 2,
+      "prompt": "次に来る図形はどれ？",
+      "board": [
+        {
+          "kind": "beads",
+          "count": 15
+        },
+        {
+          "kind": "beads",
+          "count": 14
+        },
+        {
+          "kind": "beads",
+          "count": 12
+        },
+        {
+          "kind": "beads",
+          "count": 9
+        },
+        {
+          "kind": "beads",
+          "count": 5
+        },
+        null
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "shape": {
+            "kind": "beads",
+            "count": 2
+          },
+          "feedback": "次に減らす数は３ではなく５です。"
+        },
+        {
+          "id": "b",
+          "shape": {
+            "kind": "beads",
+            "count": 1
+          },
+          "feedback": "次に減らす数は４ではなく５です。"
+        },
+        {
+          "id": "c",
+          "shape": {
+            "kind": "beads",
+            "count": 4
+          },
+          "feedback": "１つずつ減る規則ではありません。"
+        },
+        {
+          "id": "d",
+          "shape": {
+            "kind": "beads",
+            "count": 0
+          },
+          "feedback": ""
+        }
+      ],
+      "configuredAnswerId": "d",
+      "configuredAnswerNumber": 4,
+      "recomputed": 0,
+      "configuredMatches": true,
+      "hypotheses": [
+        {
+          "name": "増分の等差変化",
+          "parameters": {
+            "first": -1,
+            "difference": -1
+          },
+          "prediction": 0,
+          "choiceIds": [
+            "d"
+          ]
+        }
+      ],
+      "minimumPredictedIds": [
+        "d"
+      ],
+      "steps": [
+        {
+          "text": "減る幅は１、２、３、４と１ずつ増えます。",
+          "demo": "strip",
+          "samples": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "focus": "inner",
+          "values": [
+            15,
+            14,
+            12,
+            9,
+            5
+          ]
+        },
+        {
+          "text": "次は５つ減るので、印は０個です。",
+          "demo": "pair",
+          "from": 4,
+          "to": "answer",
+          "focus": "inner",
+          "values": [
+            5,
+            0
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "type": "可読性・操作理解",
+          "severity": "Human Review",
+          "detail": "正解は印0個。空の選択肢が表示欠落ではなく0個と理解できるか、人の確認が必要。"
+        }
+      ],
+      "aiVerdict": "CONDITIONAL",
+      "humanReviewStatus": "未変更・この資料はAI事前評価",
+      "reason": "正解は印0個。空の選択肢が表示欠落ではなく0個と理解できるか、人の確認が必要。",
+      "limitations": "有限例による規則は検査候補以外まで一意とは証明できません。人が未知の問題として解き、自然さと読みやすさを確認してください。",
+      "questionImage": "questions/Q50.png",
+      "explanationImages": [
+        "explanations/Q50-step-01.png",
+        "explanations/Q50-step-02.png"
+      ],
+      "motionImages": [],
+      "comparisonImage": "comparisons/Q50.png",
+      "displayIssues": []
+    },
+    {
+      "id": "Q57",
+      "category": "重ね合わせ",
+      "rule": "２番目を回してから重ねる",
+      "ruleFamily": "rotate-before-union",
+      "difficulty": 3,
+      "prompt": "右下に入る図形はどれ？",
+      "board": [
+        {
+          "kind": "marks",
+          "cells": [
+            0,
+            4
+          ],
+          "mark": "circle"
+        },
+        {
+          "kind": "marks",
+          "cells": [
+            0,
+            3
+          ],
+          "mark": "circle"
+        },
+        {
+          "kind": "marks",
+          "cells": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "mark": "circle"
+        },
+        {
+          "kind": "marks",
+          "cells": [
+            1,
+            6
+          ],
+          "mark": "circle"
+        },
+        {
+          "kind": "marks",
+          "cells": [
+            1,
+            4
+          ],
+          "mark": "circle"
+        },
+        {
+          "kind": "marks",
+          "cells": [
+            1,
+            4,
+            5,
+            6
+          ],
+          "mark": "circle"
+        },
+        {
+          "kind": "marks",
+          "cells": [
+            2,
+            6
+          ],
+          "mark": "circle"
+        },
+        {
+          "kind": "marks",
+          "cells": [
+            0,
+            7
+          ],
+          "mark": "circle"
+        },
+        null
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "shape": {
+            "kind": "marks",
+            "cells": [
+              0,
+              2,
+              6,
+              7
+            ],
+            "mark": "circle"
+          },
+          "feedback": "回す順番を確かめましょう。２番目だけを先に回します。"
+        },
+        {
+          "id": "b",
+          "shape": {
+            "kind": "marks",
+            "cells": [
+              2,
+              3,
+              6
+            ],
+            "mark": "circle"
+          },
+          "feedback": ""
+        },
+        {
+          "id": "c",
+          "shape": {
+            "kind": "marks",
+            "cells": [
+              2,
+              6
+            ],
+            "mark": "circle"
+          },
+          "feedback": "回した図の印も加えます。"
+        },
+        {
+          "id": "d",
+          "shape": {
+            "kind": "marks",
+            "cells": [
+              2,
+              5,
+              6,
+              7
+            ],
+            "mark": "circle"
+          },
+          "feedback": "左の図の印は含められています。２番目を回した結果と、余分な印を比べます。"
+        }
+      ],
+      "configuredAnswerId": "b",
+      "configuredAnswerNumber": 2,
+      "recomputed": [
+        2,
+        3,
+        6
+      ],
+      "configuredMatches": true,
+      "hypotheses": [
+        {
+          "name": "集合演算＋位置変換",
+          "parameters": {
+            "operation": "OR",
+            "pre": 90,
+            "preTarget": 1,
+            "rotation": 0,
+            "shift": 0,
+            "keep": false,
+            "order": "rotate-shift"
+          },
+          "complexity": 2,
+          "prediction": [
+            2,
+            3,
+            6
+          ],
+          "choiceIds": [
+            "b"
+          ],
+          "minimumComplexity": true
+        },
+        {
+          "name": "集合演算＋位置変換",
+          "parameters": {
+            "operation": "OR",
+            "pre": 270,
+            "preTarget": 0,
+            "rotation": 90,
+            "shift": 0,
+            "keep": false,
+            "order": "rotate-shift"
+          },
+          "complexity": 3,
+          "prediction": [
+            2,
+            3,
+            6
+          ],
+          "choiceIds": [
+            "b"
+          ],
+          "minimumComplexity": false
+        },
+        {
+          "name": "集合演算＋位置変換",
+          "parameters": {
+            "operation": "XOR",
+            "pre": 90,
+            "preTarget": 1,
+            "rotation": 0,
+            "shift": 0,
+            "keep": false,
+            "order": "rotate-shift"
+          },
+          "complexity": 2,
+          "prediction": [
+            3,
+            6
+          ],
+          "choiceIds": [],
+          "minimumComplexity": true
+        },
+        {
+          "name": "集合演算＋位置変換",
+          "parameters": {
+            "operation": "XOR",
+            "pre": 270,
+            "preTarget": 0,
+            "rotation": 90,
+            "shift": 0,
+            "keep": false,
+            "order": "rotate-shift"
+          },
+          "complexity": 3,
+          "prediction": [
+            3,
+            6
+          ],
+          "choiceIds": [],
+          "minimumComplexity": false
+        }
+      ],
+      "minimumPredictedIds": [
+        "b"
+      ],
+      "steps": [
+        {
+          "text": "先に、２番目の図だけを時計回り90°回します。",
+          "demo": "recipe",
+          "stage": "pre",
+          "row": 1,
+          "expected": [
+            1,
+            2
+          ],
+          "states": {
+            "prepared": [
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "merged": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "rotated": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "shifted": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "result": [
+              0,
+              1,
+              2,
+              4
+            ]
+          }
+        },
+        {
+          "text": "どちらかにある印を残します。",
+          "demo": "recipe",
+          "stage": "merge",
+          "row": 1,
+          "expected": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "states": {
+            "prepared": [
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "merged": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "rotated": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "shifted": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "result": [
+              0,
+              1,
+              2,
+              4
+            ]
+          }
+        },
+        {
+          "text": "最後の行も同じ順です。先に、２番目の図だけを時計回り90°回します。",
+          "demo": "recipe",
+          "stage": "pre",
+          "row": 3,
+          "expected": [
+            2,
+            3
+          ],
+          "states": {
+            "prepared": [
+              [
+                2,
+                6
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "merged": [
+              2,
+              3,
+              6
+            ],
+            "rotated": [
+              2,
+              3,
+              6
+            ],
+            "shifted": [
+              2,
+              3,
+              6
+            ],
+            "result": [
+              2,
+              3,
+              6
+            ]
+          }
+        },
+        {
+          "text": "最後の行も同じ順です。どちらかにある印を残します。",
+          "demo": "recipe",
+          "stage": "merge",
+          "row": 3,
+          "expected": [
+            2,
+            3,
+            6
+          ],
+          "states": {
+            "prepared": [
+              [
+                2,
+                6
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "merged": [
+              2,
+              3,
+              6
+            ],
+            "rotated": [
+              2,
+              3,
+              6
+            ],
+            "shifted": [
+              2,
+              3,
+              6
+            ],
+            "result": [
+              2,
+              3,
+              6
+            ]
+          }
+        },
+        {
+          "text": "見本の２行と同じ操作で、右下を埋めます。",
+          "demo": "answer",
+          "stage": "answer",
+          "row": 3,
+          "expected": [
+            2,
+            3,
+            6
+          ],
+          "states": {
+            "prepared": [
+              [
+                2,
+                6
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "merged": [
+              2,
+              3,
+              6
+            ],
+            "rotated": [
+              2,
+              3,
+              6
+            ],
+            "shifted": [
+              2,
+              3,
+              6
+            ],
+            "result": [
+              2,
+              3,
+              6
+            ]
+          }
+        }
+      ],
+      "findings": [
+        {
+          "type": "問題品質・盤面情報不足",
+          "severity": "要Human Review（優先）",
+          "detail": "同じ最小操作数の候補が上2行の見本をすべて満たすのに、空欄へ異なるセルを予測する。別の予測が選択肢にないことは、盤面からの規則の一意性を保証しない。",
+          "candidates": [
+            {
+              "name": "集合演算＋位置変換",
+              "parameters": {
+                "operation": "XOR",
+                "pre": 90,
+                "preTarget": 1,
+                "rotation": 0,
+                "shift": 0,
+                "keep": false,
+                "order": "rotate-shift"
+              },
+              "complexity": 2,
+              "prediction": [
+                3,
+                6
+              ],
+              "choiceIds": [],
+              "minimumComplexity": true
+            }
+          ]
+        },
+        {
+          "type": "問題品質・複雑な別解候補",
+          "severity": "要Human Review・自然さ未判定",
+          "detail": "追加の変換を許すと、見本を満たし別の空欄配置を予測する候補あり。選択肢外でも隠さず記録し、自然さは人が判定する。",
+          "candidates": [
+            {
+              "name": "集合演算＋位置変換",
+              "parameters": {
+                "operation": "XOR",
+                "pre": 270,
+                "preTarget": 0,
+                "rotation": 90,
+                "shift": 0,
+                "keep": false,
+                "order": "rotate-shift"
+              },
+              "complexity": 3,
+              "prediction": [
+                3,
+                6
+              ],
+              "choiceIds": [],
+              "minimumComplexity": false
+            }
+          ]
+        },
+        {
+          "type": "レビュー画面とアプリの説明差",
+          "severity": "Medium",
+          "detail": "統合レビューはinsights-content.jsを読み込まないため、選択肢4の誤答文が通常アプリの改善済み文と異なる。旧レビュー画像だけで評価を確定しない。",
+          "differences": [
+            {
+              "choiceId": "d",
+              "review": "回す方向は時計回りです。",
+              "app": "左の図の印は含められています。２番目を回した結果と、余分な印を比べます。"
+            }
+          ]
+        }
+      ],
+      "aiVerdict": "CONDITIONAL",
+      "humanReviewStatus": "未変更・この資料はAI事前評価",
+      "reason": "同じ最小操作数の候補が上2行の見本をすべて満たすのに、空欄へ異なるセルを予測する。別の予測が選択肢にないことは、盤面からの規則の一意性を保証しない。 追加の変換を許すと、見本を満たし別の空欄配置を予測する候補あり。選択肢外でも隠さず記録し、自然さは人が判定する。 統合レビューはinsights-content.jsを読み込まないため、選択肢4の誤答文が通常アプリの改善済み文と異なる。旧レビュー画像だけで評価を確定しない。",
+      "limitations": "有限例による規則は検査候補以外まで一意とは証明できません。人が未知の問題として解き、自然さと読みやすさを確認してください。",
+      "questionImage": "questions/Q57.png",
+      "explanationImages": [
+        "explanations/Q57-step-01.png",
+        "explanations/Q57-step-02.png",
+        "explanations/Q57-step-03.png",
+        "explanations/Q57-step-04.png",
+        "explanations/Q57-step-05.png"
+      ],
+      "motionImages": [
+        "motion/Q57-step-1-chromium-0ms.png",
+        "motion/Q57-step-1-chromium-1105ms.png",
+        "motion/Q57-step-1-chromium-2600ms.png",
+        "motion/Q57-step-3-chromium-0ms.png",
+        "motion/Q57-step-3-chromium-1105ms.png",
+        "motion/Q57-step-3-chromium-2600ms.png",
+        "motion/Q57-step-1-webkit-0ms.png",
+        "motion/Q57-step-1-webkit-1105ms.png",
+        "motion/Q57-step-1-webkit-2600ms.png",
+        "motion/Q57-step-3-webkit-0ms.png",
+        "motion/Q57-step-3-webkit-1105ms.png",
+        "motion/Q57-step-3-webkit-2600ms.png"
+      ],
+      "comparisonImage": "comparisons/Q57.png",
+      "displayIssues": []
+    },
+    {
+      "id": "Q58",
+      "category": "重ね合わせ",
+      "rule": "集めて中央の段だけ残す",
+      "ruleFamily": "union-filter-middle-row",
+      "difficulty": 3,
+      "prompt": "右下に入る図形はどれ？",
+      "board": [
+        {
+          "kind": "marks",
+          "cells": [
+            0,
+            3,
+            4
+          ],
+          "mark": "circle"
+        },
+        {
+          "kind": "marks",
+          "cells": [
+            1,
+            4,
+            5
+          ],
+          "mark": "circle"
+        },
+        {
+          "kind": "marks",
+          "cells": [
+            3,
+            4,
+            5
+          ],
+          "mark": "circle"
+        },
+        {
+          "kind": "marks",
+          "cells": [
+            2,
+            3,
+            7
+          ],
+          "mark": "circle"
+        },
+        {
+          "kind": "marks",
+          "cells": [
+            4,
+            7,
+            8
+          ],
+          "mark": "circle"
+        },
+        {
+          "kind": "marks",
+          "cells": [
+            3,
+            4
+          ],
+          "mark": "circle"
+        },
+        {
+          "kind": "marks",
+          "cells": [
+            0,
+            4,
+            6
+          ],
+          "mark": "circle"
+        },
+        {
+          "kind": "marks",
+          "cells": [
+            1,
+            4,
+            5
+          ],
+          "mark": "circle"
+        },
+        null
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "shape": {
+            "kind": "marks",
+            "cells": [
+              0,
+              1,
+              4,
+              5,
+              6
+            ],
+            "mark": "circle"
+          },
+          "feedback": "集め方は合っています。最後に中央の段だけ残します。"
+        },
+        {
+          "id": "b",
+          "shape": {
+            "kind": "marks",
+            "cells": [
+              4
+            ],
+            "mark": "circle"
+          },
+          "feedback": "共通部分だけではありません。片方だけの印も集めます。"
+        },
+        {
+          "id": "c",
+          "shape": {
+            "kind": "marks",
+            "cells": [
+              4,
+              5
+            ],
+            "mark": "circle"
+          },
+          "feedback": ""
+        },
+        {
+          "id": "d",
+          "shape": {
+            "kind": "marks",
+            "cells": [
+              3,
+              4,
+              5
+            ],
+            "mark": "circle"
+          },
+          "feedback": "元の図にない印は足しません。"
+        }
+      ],
+      "configuredAnswerId": "c",
+      "configuredAnswerNumber": 3,
+      "recomputed": [
+        4,
+        5
+      ],
+      "configuredMatches": true,
+      "hypotheses": [
+        {
+          "name": "集合演算＋位置変換",
+          "parameters": {
+            "operation": "OR",
+            "pre": 0,
+            "preTarget": -1,
+            "rotation": 0,
+            "shift": 0,
+            "keep": true,
+            "order": "rotate-shift"
+          },
+          "complexity": 2,
+          "prediction": [
+            4,
+            5
+          ],
+          "choiceIds": [
+            "c"
+          ],
+          "minimumComplexity": true
+        },
+        {
+          "name": "集合演算＋位置変換",
+          "parameters": {
+            "operation": "OR",
+            "pre": 0,
+            "preTarget": -1,
+            "rotation": 180,
+            "shift": 1,
+            "keep": true,
+            "order": "shift-rotate"
+          },
+          "complexity": 4,
+          "prediction": [
+            3,
+            5
+          ],
+          "choiceIds": [],
+          "minimumComplexity": false
+        },
+        {
+          "name": "集合演算＋位置変換",
+          "parameters": {
+            "operation": "OR",
+            "pre": 0,
+            "preTarget": -1,
+            "rotation": 180,
+            "shift": 2,
+            "keep": true,
+            "order": "rotate-shift"
+          },
+          "complexity": 4,
+          "prediction": [
+            3,
+            5
+          ],
+          "choiceIds": [],
+          "minimumComplexity": false
+        },
+        {
+          "name": "集合演算＋位置変換",
+          "parameters": {
+            "operation": "OR",
+            "pre": 90,
+            "preTarget": 1,
+            "rotation": 0,
+            "shift": 0,
+            "keep": true,
+            "order": "rotate-shift"
+          },
+          "complexity": 3,
+          "prediction": [
+            4,
+            5
+          ],
+          "choiceIds": [
+            "c"
+          ],
+          "minimumComplexity": false
+        },
+        {
+          "name": "集合演算＋位置変換",
+          "parameters": {
+            "operation": "OR",
+            "pre": 90,
+            "preTarget": 1,
+            "rotation": 180,
+            "shift": 1,
+            "keep": true,
+            "order": "shift-rotate"
+          },
+          "complexity": 5,
+          "prediction": [
+            3,
+            5
+          ],
+          "choiceIds": [],
+          "minimumComplexity": false
+        },
+        {
+          "name": "集合演算＋位置変換",
+          "parameters": {
+            "operation": "OR",
+            "pre": 90,
+            "preTarget": 1,
+            "rotation": 180,
+            "shift": 2,
+            "keep": true,
+            "order": "rotate-shift"
+          },
+          "complexity": 5,
+          "prediction": [
+            3,
+            5
+          ],
+          "choiceIds": [],
+          "minimumComplexity": false
+        },
+        {
+          "name": "集合演算＋位置変換",
+          "parameters": {
+            "operation": "OR",
+            "pre": 270,
+            "preTarget": 0,
+            "rotation": 90,
+            "shift": 0,
+            "keep": true,
+            "order": "rotate-shift"
+          },
+          "complexity": 4,
+          "prediction": [
+            4,
+            5
+          ],
+          "choiceIds": [
+            "c"
+          ],
+          "minimumComplexity": false
+        },
+        {
+          "name": "集合演算＋位置変換",
+          "parameters": {
+            "operation": "OR",
+            "pre": 270,
+            "preTarget": 0,
+            "rotation": 270,
+            "shift": 2,
+            "keep": true,
+            "order": "rotate-shift"
+          },
+          "complexity": 5,
+          "prediction": [
+            3,
+            5
+          ],
+          "choiceIds": [],
+          "minimumComplexity": false
+        }
+      ],
+      "minimumPredictedIds": [
+        "c"
+      ],
+      "steps": [
+        {
+          "text": "どちらかにある印を残します。",
+          "demo": "recipe",
+          "stage": "merge",
+          "row": 1,
+          "expected": [
+            0,
+            1,
+            3,
+            4,
+            5
+          ],
+          "states": {
+            "prepared": [
+              [
+                0,
+                3,
+                4
+              ],
+              [
+                1,
+                4,
+                5
+              ]
+            ],
+            "merged": [
+              0,
+              1,
+              3,
+              4,
+              5
+            ],
+            "rotated": [
+              0,
+              1,
+              3,
+              4,
+              5
+            ],
+            "shifted": [
+              0,
+              1,
+              3,
+              4,
+              5
+            ],
+            "result": [
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        {
+          "text": "そのあと、中央の段にある印だけを残します。",
+          "demo": "recipe",
+          "stage": "post",
+          "row": 1,
+          "expected": [
+            3,
+            4,
+            5
+          ],
+          "states": {
+            "prepared": [
+              [
+                0,
+                3,
+                4
+              ],
+              [
+                1,
+                4,
+                5
+              ]
+            ],
+            "merged": [
+              0,
+              1,
+              3,
+              4,
+              5
+            ],
+            "rotated": [
+              0,
+              1,
+              3,
+              4,
+              5
+            ],
+            "shifted": [
+              0,
+              1,
+              3,
+              4,
+              5
+            ],
+            "result": [
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        {
+          "text": "最後の行も同じ順です。どちらかにある印を残します。",
+          "demo": "recipe",
+          "stage": "merge",
+          "row": 3,
+          "expected": [
+            0,
+            1,
+            4,
+            5,
+            6
+          ],
+          "states": {
+            "prepared": [
+              [
+                0,
+                4,
+                6
+              ],
+              [
+                1,
+                4,
+                5
+              ]
+            ],
+            "merged": [
+              0,
+              1,
+              4,
+              5,
+              6
+            ],
+            "rotated": [
+              0,
+              1,
+              4,
+              5,
+              6
+            ],
+            "shifted": [
+              0,
+              1,
+              4,
+              5,
+              6
+            ],
+            "result": [
+              4,
+              5
+            ]
+          }
+        },
+        {
+          "text": "最後の行も同じ順です。そのあと、中央の段にある印だけを残します。",
+          "demo": "recipe",
+          "stage": "post",
+          "row": 3,
+          "expected": [
+            4,
+            5
+          ],
+          "states": {
+            "prepared": [
+              [
+                0,
+                4,
+                6
+              ],
+              [
+                1,
+                4,
+                5
+              ]
+            ],
+            "merged": [
+              0,
+              1,
+              4,
+              5,
+              6
+            ],
+            "rotated": [
+              0,
+              1,
+              4,
+              5,
+              6
+            ],
+            "shifted": [
+              0,
+              1,
+              4,
+              5,
+              6
+            ],
+            "result": [
+              4,
+              5
+            ]
+          }
+        },
+        {
+          "text": "見本の２行と同じ操作で、右下を埋めます。",
+          "demo": "answer",
+          "stage": "answer",
+          "row": 3,
+          "expected": [
+            4,
+            5
+          ],
+          "states": {
+            "prepared": [
+              [
+                0,
+                4,
+                6
+              ],
+              [
+                1,
+                4,
+                5
+              ]
+            ],
+            "merged": [
+              0,
+              1,
+              4,
+              5,
+              6
+            ],
+            "rotated": [
+              0,
+              1,
+              4,
+              5,
+              6
+            ],
+            "shifted": [
+              0,
+              1,
+              4,
+              5,
+              6
+            ],
+            "result": [
+              4,
+              5
+            ]
+          }
+        }
+      ],
+      "findings": [
+        {
+          "type": "問題品質・複雑な別解候補",
+          "severity": "要Human Review・自然さ未判定",
+          "detail": "追加の変換を許すと、見本を満たし別の空欄配置を予測する候補あり。選択肢外でも隠さず記録し、自然さは人が判定する。",
+          "candidates": [
+            {
+              "name": "集合演算＋位置変換",
+              "parameters": {
+                "operation": "OR",
+                "pre": 0,
+                "preTarget": -1,
+                "rotation": 180,
+                "shift": 1,
+                "keep": true,
+                "order": "shift-rotate"
+              },
+              "complexity": 4,
+              "prediction": [
+                3,
+                5
+              ],
+              "choiceIds": [],
+              "minimumComplexity": false
+            },
+            {
+              "name": "集合演算＋位置変換",
+              "parameters": {
+                "operation": "OR",
+                "pre": 0,
+                "preTarget": -1,
+                "rotation": 180,
+                "shift": 2,
+                "keep": true,
+                "order": "rotate-shift"
+              },
+              "complexity": 4,
+              "prediction": [
+                3,
+                5
+              ],
+              "choiceIds": [],
+              "minimumComplexity": false
+            },
+            {
+              "name": "集合演算＋位置変換",
+              "parameters": {
+                "operation": "OR",
+                "pre": 90,
+                "preTarget": 1,
+                "rotation": 180,
+                "shift": 1,
+                "keep": true,
+                "order": "shift-rotate"
+              },
+              "complexity": 5,
+              "prediction": [
+                3,
+                5
+              ],
+              "choiceIds": [],
+              "minimumComplexity": false
+            },
+            {
+              "name": "集合演算＋位置変換",
+              "parameters": {
+                "operation": "OR",
+                "pre": 90,
+                "preTarget": 1,
+                "rotation": 180,
+                "shift": 2,
+                "keep": true,
+                "order": "rotate-shift"
+              },
+              "complexity": 5,
+              "prediction": [
+                3,
+                5
+              ],
+              "choiceIds": [],
+              "minimumComplexity": false
+            },
+            {
+              "name": "集合演算＋位置変換",
+              "parameters": {
+                "operation": "OR",
+                "pre": 270,
+                "preTarget": 0,
+                "rotation": 270,
+                "shift": 2,
+                "keep": true,
+                "order": "rotate-shift"
+              },
+              "complexity": 5,
+              "prediction": [
+                3,
+                5
+              ],
+              "choiceIds": [],
+              "minimumComplexity": false
+            }
+          ]
+        }
+      ],
+      "aiVerdict": "CONDITIONAL",
+      "humanReviewStatus": "未変更・この資料はAI事前評価",
+      "reason": "追加の変換を許すと、見本を満たし別の空欄配置を予測する候補あり。選択肢外でも隠さず記録し、自然さは人が判定する。",
+      "limitations": "有限例による規則は検査候補以外まで一意とは証明できません。人が未知の問題として解き、自然さと読みやすさを確認してください。",
+      "questionImage": "questions/Q58.png",
+      "explanationImages": [
+        "explanations/Q58-step-01.png",
+        "explanations/Q58-step-02.png",
+        "explanations/Q58-step-03.png",
+        "explanations/Q58-step-04.png",
+        "explanations/Q58-step-05.png"
+      ],
+      "motionImages": [
+        "motion/Q58-step-2-chromium-0ms.png",
+        "motion/Q58-step-2-chromium-1105ms.png",
+        "motion/Q58-step-2-chromium-2600ms.png",
+        "motion/Q58-step-4-chromium-0ms.png",
+        "motion/Q58-step-4-chromium-1105ms.png",
+        "motion/Q58-step-4-chromium-2600ms.png",
+        "motion/Q58-step-2-webkit-0ms.png",
+        "motion/Q58-step-2-webkit-1105ms.png",
+        "motion/Q58-step-2-webkit-2600ms.png",
+        "motion/Q58-step-4-webkit-0ms.png",
+        "motion/Q58-step-4-webkit-1105ms.png",
+        "motion/Q58-step-4-webkit-2600ms.png"
+      ],
+      "comparisonImage": "comparisons/Q58.png",
+      "displayIssues": []
+    },
+    {
+      "id": "Q62",
+      "category": "複数ルール",
+      "rule": "印を集めて右へ送る",
+      "ruleFamily": "union-then-shift",
+      "difficulty": 3,
+      "prompt": "右下に入る図形はどれ？",
+      "board": [
+        {
+          "kind": "marks",
+          "cells": [
+            0,
+            3
+          ],
+          "mark": "square"
+        },
+        {
+          "kind": "marks",
+          "cells": [
+            3,
+            7
+          ],
+          "mark": "square"
+        },
+        {
+          "kind": "marks",
+          "cells": [
+            1,
+            4,
+            8
+          ],
+          "mark": "square"
+        },
+        {
+          "kind": "marks",
+          "cells": [
+            1,
+            4
+          ],
+          "mark": "square"
+        },
+        {
+          "kind": "marks",
+          "cells": [
+            4,
+            6
+          ],
+          "mark": "square"
+        },
+        {
+          "kind": "marks",
+          "cells": [
+            2,
+            5,
+            7
+          ],
+          "mark": "square"
+        },
+        {
+          "kind": "marks",
+          "cells": [
+            2,
+            5
+          ],
+          "mark": "square"
+        },
+        {
+          "kind": "marks",
+          "cells": [
+            0,
+            5,
+            8
+          ],
+          "mark": "square"
+        },
+        null
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "shape": {
+            "kind": "marks",
+            "cells": [
+              0,
+              2,
+              5,
+              8
+            ],
+            "mark": "square"
+          },
+          "feedback": "集め方は合っています。最後に右へ１マス動かします。"
+        },
+        {
+          "id": "b",
+          "shape": {
+            "kind": "marks",
+            "cells": [
+              0,
+              1,
+              3,
+              6
+            ],
+            "mark": "square"
+          },
+          "feedback": ""
+        },
+        {
+          "id": "c",
+          "shape": {
+            "kind": "marks",
+            "cells": [
+              0,
+              1,
+              6
+            ],
+            "mark": "square"
+          },
+          "feedback": "片方だけの印も集めてから移動します。"
+        },
+        {
+          "id": "d",
+          "shape": {
+            "kind": "marks",
+            "cells": [
+              0,
+              3
+            ],
+            "mark": "square"
+          },
+          "feedback": "一部の位置は合っています。片方だけの印も残し、右端から戻る位置を確かめます。"
+        }
+      ],
+      "configuredAnswerId": "b",
+      "configuredAnswerNumber": 2,
+      "recomputed": [
+        0,
+        1,
+        3,
+        6
+      ],
+      "configuredMatches": true,
+      "hypotheses": [
+        {
+          "name": "集合演算＋位置変換",
+          "parameters": {
+            "operation": "OR",
+            "pre": 0,
+            "preTarget": -1,
+            "rotation": 0,
+            "shift": 1,
+            "keep": false,
+            "order": "rotate-shift"
+          },
+          "complexity": 2,
+          "prediction": [
+            0,
+            1,
+            3,
+            6
+          ],
+          "choiceIds": [
+            "b"
+          ],
+          "minimumComplexity": true
+        }
+      ],
+      "minimumPredictedIds": [
+        "b"
+      ],
+      "steps": [
+        {
+          "text": "どちらかにある印を残します。",
+          "demo": "recipe",
+          "stage": "merge",
+          "row": 1,
+          "expected": [
+            0,
+            3,
+            7
+          ],
+          "states": {
+            "prepared": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                7
+              ]
+            ],
+            "merged": [
+              0,
+              3,
+              7
+            ],
+            "rotated": [
+              0,
+              3,
+              7
+            ],
+            "shifted": [
+              1,
+              4,
+              8
+            ],
+            "result": [
+              1,
+              4,
+              8
+            ]
+          }
+        },
+        {
+          "text": "そのあと、残った印を右へ１マス。端の次は左端です。",
+          "demo": "recipe",
+          "stage": "shift",
+          "row": 1,
+          "expected": [
+            1,
+            4,
+            8
+          ],
+          "states": {
+            "prepared": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                7
+              ]
+            ],
+            "merged": [
+              0,
+              3,
+              7
+            ],
+            "rotated": [
+              0,
+              3,
+              7
+            ],
+            "shifted": [
+              1,
+              4,
+              8
+            ],
+            "result": [
+              1,
+              4,
+              8
+            ]
+          }
+        },
+        {
+          "text": "最後の行も同じ順です。どちらかにある印を残します。",
+          "demo": "recipe",
+          "stage": "merge",
+          "row": 3,
+          "expected": [
+            0,
+            2,
+            5,
+            8
+          ],
+          "states": {
+            "prepared": [
+              [
+                2,
+                5
+              ],
+              [
+                0,
+                5,
+                8
+              ]
+            ],
+            "merged": [
+              0,
+              2,
+              5,
+              8
+            ],
+            "rotated": [
+              0,
+              2,
+              5,
+              8
+            ],
+            "shifted": [
+              0,
+              1,
+              3,
+              6
+            ],
+            "result": [
+              0,
+              1,
+              3,
+              6
+            ]
+          }
+        },
+        {
+          "text": "最後の行も同じ順です。そのあと、残った印を右へ１マス。端の次は左端です。",
+          "demo": "recipe",
+          "stage": "shift",
+          "row": 3,
+          "expected": [
+            0,
+            1,
+            3,
+            6
+          ],
+          "states": {
+            "prepared": [
+              [
+                2,
+                5
+              ],
+              [
+                0,
+                5,
+                8
+              ]
+            ],
+            "merged": [
+              0,
+              2,
+              5,
+              8
+            ],
+            "rotated": [
+              0,
+              2,
+              5,
+              8
+            ],
+            "shifted": [
+              0,
+              1,
+              3,
+              6
+            ],
+            "result": [
+              0,
+              1,
+              3,
+              6
+            ]
+          }
+        },
+        {
+          "text": "見本の２行と同じ操作で、右下を埋めます。",
+          "demo": "answer",
+          "stage": "answer",
+          "row": 3,
+          "expected": [
+            0,
+            1,
+            3,
+            6
+          ],
+          "states": {
+            "prepared": [
+              [
+                2,
+                5
+              ],
+              [
+                0,
+                5,
+                8
+              ]
+            ],
+            "merged": [
+              0,
+              2,
+              5,
+              8
+            ],
+            "rotated": [
+              0,
+              2,
+              5,
+              8
+            ],
+            "shifted": [
+              0,
+              1,
+              3,
+              6
+            ],
+            "result": [
+              0,
+              1,
+              3,
+              6
+            ]
+          }
+        }
+      ],
+      "findings": [
+        {
+          "type": "レビュー画面とアプリの説明差",
+          "severity": "Medium",
+          "detail": "統合レビューはinsights-content.jsを読み込まないため、選択肢4の誤答文が通常アプリの改善済み文と異なる。旧レビュー画像だけで評価を確定しない。",
+          "differences": [
+            {
+              "choiceId": "d",
+              "review": "共通部分だけにせず、片方だけの印も残します。",
+              "app": "一部の位置は合っています。片方だけの印も残し、右端から戻る位置を確かめます。"
+            }
+          ]
+        }
+      ],
+      "aiVerdict": "CONDITIONAL",
+      "humanReviewStatus": "未変更・この資料はAI事前評価",
+      "reason": "統合レビューはinsights-content.jsを読み込まないため、選択肢4の誤答文が通常アプリの改善済み文と異なる。旧レビュー画像だけで評価を確定しない。",
+      "limitations": "有限例による規則は検査候補以外まで一意とは証明できません。人が未知の問題として解き、自然さと読みやすさを確認してください。",
+      "questionImage": "questions/Q62.png",
+      "explanationImages": [
+        "explanations/Q62-step-01.png",
+        "explanations/Q62-step-02.png",
+        "explanations/Q62-step-03.png",
+        "explanations/Q62-step-04.png",
+        "explanations/Q62-step-05.png"
+      ],
+      "motionImages": [
+        "motion/Q62-step-2-chromium-0ms.png",
+        "motion/Q62-step-2-chromium-1105ms.png",
+        "motion/Q62-step-2-chromium-2600ms.png",
+        "motion/Q62-step-4-chromium-0ms.png",
+        "motion/Q62-step-4-chromium-1105ms.png",
+        "motion/Q62-step-4-chromium-2600ms.png",
+        "motion/Q62-step-2-webkit-0ms.png",
+        "motion/Q62-step-2-webkit-1105ms.png",
+        "motion/Q62-step-2-webkit-2600ms.png",
+        "motion/Q62-step-4-webkit-0ms.png",
+        "motion/Q62-step-4-webkit-1105ms.png",
+        "motion/Q62-step-4-webkit-2600ms.png"
+      ],
+      "comparisonImage": "comparisons/Q62.png",
+      "displayIssues": []
+    },
+    {
+      "id": "Q64",
+      "category": "複数ルール",
+      "rule": "共通の印を回して送る",
+      "ruleFamily": "intersection-rotate-shift",
+      "difficulty": 3,
+      "prompt": "右下に入る図形はどれ？",
+      "board": [
+        {
+          "kind": "marks",
+          "cells": [
+            0,
+            3,
+            7
+          ],
+          "mark": "circle"
+        },
+        {
+          "kind": "marks",
+          "cells": [
+            0,
+            5,
+            7
+          ],
+          "mark": "circle"
+        },
+        {
+          "kind": "marks",
+          "cells": [
+            0,
+            4
+          ],
+          "mark": "circle"
+        },
+        {
+          "kind": "marks",
+          "cells": [
+            1,
+            3,
+            8
+          ],
+          "mark": "circle"
+        },
+        {
+          "kind": "marks",
+          "cells": [
+            1,
+            4,
+            8
+          ],
+          "mark": "circle"
+        },
+        {
+          "kind": "marks",
+          "cells": [
+            3,
+            7
+          ],
+          "mark": "circle"
+        },
+        {
+          "kind": "marks",
+          "cells": [
+            0,
+            4,
+            6
+          ],
+          "mark": "circle"
+        },
+        {
+          "kind": "marks",
+          "cells": [
+            2,
+            4,
+            6
+          ],
+          "mark": "circle"
+        },
+        null
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "shape": {
+            "kind": "marks",
+            "cells": [
+              2,
+              4
+            ],
+            "mark": "circle"
+          },
+          "feedback": "印が２つなのは合っています。共通部分から回転と移動を順に確かめます。"
+        },
+        {
+          "id": "b",
+          "shape": {
+            "kind": "marks",
+            "cells": [
+              0,
+              4
+            ],
+            "mark": "circle"
+          },
+          "feedback": "共通部分は合っています。時計回り90°のあと右へ移動です。"
+        },
+        {
+          "id": "c",
+          "shape": {
+            "kind": "marks",
+            "cells": [
+              1,
+              5
+            ],
+            "mark": "circle"
+          },
+          "feedback": ""
+        },
+        {
+          "id": "d",
+          "shape": {
+            "kind": "marks",
+            "cells": [
+              0,
+              3,
+              4,
+              6
+            ],
+            "mark": "circle"
+          },
+          "feedback": "共通の印は２つです。まず共通部分に絞ってから回転と移動を確かめます。"
+        }
+      ],
+      "configuredAnswerId": "c",
+      "configuredAnswerNumber": 3,
+      "recomputed": [
+        1,
+        5
+      ],
+      "configuredMatches": true,
+      "hypotheses": [
+        {
+          "name": "集合演算＋位置変換",
+          "parameters": {
+            "operation": "AND",
+            "pre": 0,
+            "preTarget": -1,
+            "rotation": 90,
+            "shift": 1,
+            "keep": false,
+            "order": "rotate-shift"
+          },
+          "complexity": 3,
+          "prediction": [
+            1,
+            5
+          ],
+          "choiceIds": [
+            "c"
+          ],
+          "minimumComplexity": true
+        }
+      ],
+      "minimumPredictedIds": [
+        "c"
+      ],
+      "steps": [
+        {
+          "text": "すべてに共通する印だけを残します。",
+          "demo": "recipe",
+          "stage": "merge",
+          "row": 1,
+          "expected": [
+            0,
+            7
+          ],
+          "states": {
+            "prepared": [
+              [
+                0,
+                3,
+                7
+              ],
+              [
+                0,
+                5,
+                7
+              ]
+            ],
+            "merged": [
+              0,
+              7
+            ],
+            "rotated": [
+              2,
+              3
+            ],
+            "shifted": [
+              0,
+              4
+            ],
+            "result": [
+              0,
+              4
+            ]
+          }
+        },
+        {
+          "text": "重ねた結果を時計回り90°回します。",
+          "demo": "recipe",
+          "stage": "rotate",
+          "row": 1,
+          "expected": [
+            2,
+            3
+          ],
+          "states": {
+            "prepared": [
+              [
+                0,
+                3,
+                7
+              ],
+              [
+                0,
+                5,
+                7
+              ]
+            ],
+            "merged": [
+              0,
+              7
+            ],
+            "rotated": [
+              2,
+              3
+            ],
+            "shifted": [
+              0,
+              4
+            ],
+            "result": [
+              0,
+              4
+            ]
+          }
+        },
+        {
+          "text": "そのあと、残った印を右へ１マス。端の次は左端です。",
+          "demo": "recipe",
+          "stage": "shift",
+          "row": 1,
+          "expected": [
+            0,
+            4
+          ],
+          "states": {
+            "prepared": [
+              [
+                0,
+                3,
+                7
+              ],
+              [
+                0,
+                5,
+                7
+              ]
+            ],
+            "merged": [
+              0,
+              7
+            ],
+            "rotated": [
+              2,
+              3
+            ],
+            "shifted": [
+              0,
+              4
+            ],
+            "result": [
+              0,
+              4
+            ]
+          }
+        },
+        {
+          "text": "最後の行も同じ順です。すべてに共通する印だけを残します。",
+          "demo": "recipe",
+          "stage": "merge",
+          "row": 3,
+          "expected": [
+            4,
+            6
+          ],
+          "states": {
+            "prepared": [
+              [
+                0,
+                4,
+                6
+              ],
+              [
+                2,
+                4,
+                6
+              ]
+            ],
+            "merged": [
+              4,
+              6
+            ],
+            "rotated": [
+              0,
+              4
+            ],
+            "shifted": [
+              1,
+              5
+            ],
+            "result": [
+              1,
+              5
+            ]
+          }
+        },
+        {
+          "text": "最後の行も同じ順です。重ねた結果を時計回り90°回します。",
+          "demo": "recipe",
+          "stage": "rotate",
+          "row": 3,
+          "expected": [
+            0,
+            4
+          ],
+          "states": {
+            "prepared": [
+              [
+                0,
+                4,
+                6
+              ],
+              [
+                2,
+                4,
+                6
+              ]
+            ],
+            "merged": [
+              4,
+              6
+            ],
+            "rotated": [
+              0,
+              4
+            ],
+            "shifted": [
+              1,
+              5
+            ],
+            "result": [
+              1,
+              5
+            ]
+          }
+        },
+        {
+          "text": "最後の行も同じ順です。そのあと、残った印を右へ１マス。端の次は左端です。",
+          "demo": "recipe",
+          "stage": "shift",
+          "row": 3,
+          "expected": [
+            1,
+            5
+          ],
+          "states": {
+            "prepared": [
+              [
+                0,
+                4,
+                6
+              ],
+              [
+                2,
+                4,
+                6
+              ]
+            ],
+            "merged": [
+              4,
+              6
+            ],
+            "rotated": [
+              0,
+              4
+            ],
+            "shifted": [
+              1,
+              5
+            ],
+            "result": [
+              1,
+              5
+            ]
+          }
+        },
+        {
+          "text": "見本の２行と同じ操作で、右下を埋めます。",
+          "demo": "answer",
+          "stage": "answer",
+          "row": 3,
+          "expected": [
+            1,
+            5
+          ],
+          "states": {
+            "prepared": [
+              [
+                0,
+                4,
+                6
+              ],
+              [
+                2,
+                4,
+                6
+              ]
+            ],
+            "merged": [
+              4,
+              6
+            ],
+            "rotated": [
+              0,
+              4
+            ],
+            "shifted": [
+              1,
+              5
+            ],
+            "result": [
+              1,
+              5
+            ]
+          }
+        }
+      ],
+      "findings": [
+        {
+          "type": "レビュー画面とアプリの説明差",
+          "severity": "Medium",
+          "detail": "統合レビューはinsights-content.jsを読み込まないため、選択肢1・4の誤答文が通常アプリの改善済み文と異なる。旧レビュー画像だけで評価を確定しない。",
+          "differences": [
+            {
+              "choiceId": "a",
+              "review": "共通部分は合っています。回したあと右へ１マス動かします。",
+              "app": "印が２つなのは合っています。共通部分から回転と移動を順に確かめます。"
+            },
+            {
+              "choiceId": "d",
+              "review": "片方だけの印は残しません。最初に共通部分に絞ります。",
+              "app": "共通の印は２つです。まず共通部分に絞ってから回転と移動を確かめます。"
+            }
+          ]
+        }
+      ],
+      "aiVerdict": "CONDITIONAL",
+      "humanReviewStatus": "未変更・この資料はAI事前評価",
+      "reason": "統合レビューはinsights-content.jsを読み込まないため、選択肢1・4の誤答文が通常アプリの改善済み文と異なる。旧レビュー画像だけで評価を確定しない。",
+      "limitations": "有限例による規則は検査候補以外まで一意とは証明できません。人が未知の問題として解き、自然さと読みやすさを確認してください。",
+      "questionImage": "questions/Q64.png",
+      "explanationImages": [
+        "explanations/Q64-step-01.png",
+        "explanations/Q64-step-02.png",
+        "explanations/Q64-step-03.png",
+        "explanations/Q64-step-04.png",
+        "explanations/Q64-step-05.png",
+        "explanations/Q64-step-06.png",
+        "explanations/Q64-step-07.png"
+      ],
+      "motionImages": [
+        "motion/Q64-step-2-chromium-0ms.png",
+        "motion/Q64-step-2-chromium-1105ms.png",
+        "motion/Q64-step-2-chromium-2600ms.png",
+        "motion/Q64-step-3-chromium-0ms.png",
+        "motion/Q64-step-3-chromium-1105ms.png",
+        "motion/Q64-step-3-chromium-2600ms.png",
+        "motion/Q64-step-5-chromium-0ms.png",
+        "motion/Q64-step-5-chromium-1105ms.png",
+        "motion/Q64-step-5-chromium-2600ms.png",
+        "motion/Q64-step-6-chromium-0ms.png",
+        "motion/Q64-step-6-chromium-1105ms.png",
+        "motion/Q64-step-6-chromium-2600ms.png",
+        "motion/Q64-step-2-webkit-0ms.png",
+        "motion/Q64-step-2-webkit-1105ms.png",
+        "motion/Q64-step-2-webkit-2600ms.png",
+        "motion/Q64-step-3-webkit-0ms.png",
+        "motion/Q64-step-3-webkit-1105ms.png",
+        "motion/Q64-step-3-webkit-2600ms.png",
+        "motion/Q64-step-5-webkit-0ms.png",
+        "motion/Q64-step-5-webkit-1105ms.png",
+        "motion/Q64-step-5-webkit-2600ms.png",
+        "motion/Q64-step-6-webkit-0ms.png",
+        "motion/Q64-step-6-webkit-1105ms.png",
+        "motion/Q64-step-6-webkit-2600ms.png"
+      ],
+      "comparisonImage": "comparisons/Q64.png",
+      "displayIssues": []
+    }
+  ],
+  "browserCases": 1248,
+  "browserIssueCount": 0,
+  "result": "CONDITIONAL"
+}

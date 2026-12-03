@@ -79,5 +79,5 @@ window.LabExplanations = (() => {
     }
     return `<div class="demo answer-demo">${tile(correct,'規則を合わせた図形')}</div>`;
   }
-  return { render };
+  return { render, rotationDemo:turnTile };
 })();

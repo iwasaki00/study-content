@@ -1,5 +1,11 @@
 # v0.9.0 RELEASE READINESS 検証記録
 
+2026-12-03追補：[固定16問のAI事前評価・Human Review資料](fixed-review-package-v0.9.0/REPORT.md)。全16問の独立再計算、限定候補規則、52STEP×3時点×8環境=1,248描画と128問題画面を検証。自動検査はPASS、問題品質はQ57情報不足等を含むCONDITIONAL。Human Review判定は未変更。他オリジンの履歴、iPhone実機、VoiceOverは未確認。
+
+2026-12-03追補：[TYPE Cの印の配置だけを回転する演出](TYPE-C-LAYOUT-ROTATION-v0.9.0.md)。全10問の開始・途中・終了／reduced-motionを両ブラウザ4幅で照合。三角形の向きは固定。問題・正解・保存・Human Review判定は維持。
+
+2026-12-03追補：[TYPE C初回5問・STEP 6誤答図比較の実装と検証](TYPE-C-COMPARISON-v0.9.0.md)。15誤答すべての操作・結果・正解との差分を照合。Chromium／WebKitの4幅、全7段階・開始／中間／終了表示、共通回帰をPASS。レビュー画像184枚とZIPを更新。問題定義・正解・生成器・保存処理・Human Review判定は維持。人の承認と実機未確認のためCONDITIONALを維持します。
+
 追補：[Q64ほかのAND／OR／XORの記号・名称とブラウザ回帰](SET-OPERATORS-FIX-v0.9.0.md)。問題・正解・生成ルール・保存・Human Review判定は変更していません。
 
 追補：[Q41・Q42・Q28ほかの回転前後・角度・アニメーション検証](ROTATION-FIX-v0.9.0.md)。問題・正解・保存データ・Human Review判定は変更していません。

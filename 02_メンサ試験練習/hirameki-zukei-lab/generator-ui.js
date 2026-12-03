@@ -29,7 +29,9 @@ window.LabGeneratorUI=(()=>{
       const e=q.explanationSteps[step],chosen=q.choices.find(c=>c.id===answer.choiceId),correct=q.choices.find(c=>c.id===q.correctChoiceId);
       const group=q.parameters.group;
       let demo;
-      if(group==='overlay'||group==='compound-c'){
+      if(group==='compound-c'){
+        demo=window.LabCompoundCExplanations.renderStep(q,step);
+      }else if(group==='overlay'){
         const offset=step<3?0:6,result=step<3?q.board[2]:correct.shape;
         const first=group==='compound-c'&&step>=1?window.LabShapes.svg({...q.board[offset],cells:window.LabGenerator.transforms.rotateCells(q.board[offset].cells,q.parameters.rotation)}):svg(q.board[offset]);
         const op=window.LabShapes.operationLabel(q.parameters.operation);

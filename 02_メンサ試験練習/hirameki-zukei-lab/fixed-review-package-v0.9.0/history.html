@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>固定16問 レビュー履歴・読み取り専用</title>
+<h1>固定16問の履歴照合（読み取り専用）</h1><p>この画面は保存・移行・承認を行いません。同一オリジンの履歴だけを表示します。他のURLの保存状態は断定しません。</p><pre id="result"></pre>
+<script>
+const ids=['Q08','Q14','Q28','Q30','Q31','Q32','Q41','Q42','Q43','Q46','Q47','Q50','Q57','Q58','Q62','Q64'];
+try{const text=localStorage.getItem('hirameki-zukei-lab:review:v1'),data=text?JSON.parse(text):null;
+document.getElementById('result').textContent=JSON.stringify({origin:location.origin,storedReviewPresent:!!text,schema:data?.version??null,updatedAt:data?.updatedAt??null,items:ids.map(id=>({id,status:data?.reviews?.[id]?.status??'保存なし（承認の有無はこの保存先の範囲のみ）',reviewerConfirmed:data?.reviews?.[id]?.reviewerConfirmed??null,updatedAt:data?.reviews?.[id]?.updatedAt??null}))},null,2);
+}catch(e){document.getElementById('result').textContent='履歴確認不能：'+e.message;}
+</script></html>
