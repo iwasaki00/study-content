@@ -1,7 +1,6 @@
 /* Read-only AI pre-assessment. Independent rules from visible board examples; never sets Human Review. */
 const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto');global.window=global;
-for(const f of ['questions','questions-extra','questions-v02','questions-v03','generator','generator-v07','generator-v071','review-catalog-v072','insights-content'])require('./'+f+'.js');
-LabInsightsContent.enhance(LabQuestions);
+for(const f of ['questions','questions-extra','questions-v02','questions-v03','generator','generator-v07','generator-v071','insights-content','review-catalog-v072'])require('./'+f+'.js');
 const ids=LabReviewCatalog.FIXED_IDS,dir='fixed-review-package-v0.9.0';fs.mkdirSync(dir,{recursive:true});let checks=0;
 const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),ok=(v,m)=>{checks++;assert(v,m);},sort=a=>[...new Set(a)].sort((a,b)=>a-b);
 const R=(cells,d)=>sort(cells.map(i=>{let r=Math.floor(i/3),c=i%3;for(let j=0;j<((d%360+360)%360)/90;j++){const t=r;r=c;c=2-t;}return r*3+c;}));
@@ -86,10 +85,8 @@ for(const id of ids){
  }
  if(predictedIds.some(c=>c!==q.answerId))findings.push({type:'問題品質・代替解候補',severity:'要Human Review',detail:'最小複雑度の候補規則でも別選択肢が成立。',candidates:known.filter(h=>h.choiceIds.some(c=>c!==q.answerId))});
  if(q.recipe&&different.length)findings.push({type:'問題品質・検査範囲の拡張候補',severity:'要Human Review',detail:'より複雑な候補も含めると異なる選択肢に到達。自然さは自動判定しない。',count:different.length});
- if(id==='Q41')findings.push({type:'誤答文',severity:'Low',detail:'選択肢3は270°→180°（左90°）だが、文は「向きを逆にしています」。180°の回転方向を逆にしても同じ正解に到達するため、角度違いとの区別が不明確。正解自体は一致。'});
- if(id==='Q50')findings.push({type:'可読性・操作理解',severity:'Human Review',detail:'正解は印0個。空の選択肢が表示欠落ではなく0個と理解できるか、人の確認が必要。'});
  const review=LabReviewCatalog.get(id),feedbackDrift=q.choices.filter(c=>c.id!==q.answerId&&c.feedback!==review.choices.find(v=>v.id===c.id).feedback);
- if(feedbackDrift.length)findings.push({type:'レビュー画面とアプリの説明差',severity:'Medium',detail:'統合レビューはinsights-content.jsを読み込まないため、選択肢'+feedbackDrift.map(c=>q.choices.indexOf(c)+1).join('・')+'の誤答文が通常アプリの改善済み文と異なる。旧レビュー画像だけで評価を確定しない。',differences:feedbackDrift.map(c=>({choiceId:c.id,review:review.choices.find(v=>v.id===c.id).feedback,app:c.feedback}))});
+ ok(feedbackDrift.length===0,id+' shared distractor feedback');
  const broadNote='有限例による規則は検査候補以外まで一意とは証明できません。人が未知の問題として解き、自然さと読みやすさを確認してください。';
  rows.push({id,category:q.category,rule:q.ruleSummary,ruleFamily:q.ruleFamily,difficulty:q.difficulty,prompt:q.prompt,board:q.board,choices:q.choices,configuredAnswerId:q.answerId,configuredAnswerNumber:q.choices.findIndex(c=>c.id===q.answerId)+1,recomputed,configuredMatches,hypotheses,minimumPredictedIds:predictedIds,steps,findings,aiVerdict:findings.length?'CONDITIONAL':'PASS',humanReviewStatus:'未変更・この資料はAI事前評価',reason:findings.length?findings.map(f=>f.detail).join(' '):'盤面から独立計算した結果と設定正解が一致。検査範囲内の候補は同じ選択肢に到達。',limitations:broadNote});
 }

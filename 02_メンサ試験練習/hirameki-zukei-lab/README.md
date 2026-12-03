@@ -1,5 +1,7 @@
 # ひらめき図形ラボ v0.9.0 — RELEASE READINESS
 
+固定6問の指摘を修正しました。Q57・Q58の盤面を変え、Q41・Q62・Q64の誤答説明とQ50の空の枠を改善しました。[修正と検証の記録](FIXED-CONDITIONAL-FIX-v0.9.0.md) ／ [修正前後の画像を含む固定16問のレビューZIP](fixed-review-package-v0.9.0.zip)。
+
 固定16問の次回Human Review用に、独立再計算・別解候補・問題画像16枚・STEP解説52枚・誤答比較16枚・動き144枚をまとめました。[判定表と検出事項](fixed-review-package-v0.9.0/REPORT.md)、[正解を隠した目次](fixed-review-package-v0.9.0/index.html)、[共有ZIP](fixed-review-package-v0.9.0.zip)。AI事前評価はPASS10／CONDITIONAL6。Q57のOR/XOR情報不足を優先確認し、問題やHuman Review判定は変更していません。
 
 TYPE CのSTEP 2は、印の向きを固定してセル配置だけを回す演出へ修正しました。三角形は途中も上向きです。全10問・Chromium／WebKit・4幅で位置と向きを照合済みです。[回転演出の修正・検証記録](TYPE-C-LAYOUT-ROTATION-v0.9.0.md)。

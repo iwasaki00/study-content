@@ -1,6 +1,6 @@
 /* Independent artifact verification; reads source definitions, never browser storage. */
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),zlib=require('node:zlib'),crypto=require('node:crypto');global.window=global;
-for(const f of ['questions','questions-extra','questions-v02','questions-v03','generator','generator-v07','generator-v071','review-catalog-v072','readiness-v090'])require('./'+f+'.js');
+for(const f of ['questions','questions-extra','questions-v02','questions-v03','generator','generator-v07','generator-v071','insights-content','review-catalog-v072','readiness-v090'])require('./'+f+'.js');
 const dir=path.join(__dirname,'review-package-v0.9.0'),manifest=JSON.parse(fs.readFileSync(path.join(dir,'manifest.json'))),expected=LabReviewCatalog.items.filter(LabReadiness.focus);let checks=0;const ok=(v,m)=>{assert(v,m);checks++;};
 ok(expected.length===26&&manifest.questions.length===26,'26 actual entries');ok(new Set(manifest.questions.map(q=>q.id)).size===26,'unique IDs');
 for(const [file,hash] of Object.entries(manifest.sourceHashes))ok(crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname,file))).digest('hex')===hash,'source hash '+file);

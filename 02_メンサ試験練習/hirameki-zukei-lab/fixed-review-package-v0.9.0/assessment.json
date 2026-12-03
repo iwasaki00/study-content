@@ -23,12 +23,12 @@
     "questions.js": "8460e8832d3fc738d91957e04d1d42eea62680a56b80b048f496b6bbefc91867",
     "questions-extra.js": "396c95b05e6fd783464405b92755c6b189398d9626cb49ae15f2f65a5c73fa2b",
     "questions-v02.js": "a0a3f5bc2d818e18c4d9bffcfbf78ceef72a3d4583f51c05efd63382b4cab133",
-    "questions-v03.js": "53bc162161f84b752429036ce92552ee26766e28bf384d3498d458ba55a7a499",
-    "shapes.js": "26d73fbd766369b24d080792ba3eab25c85829eb3ed14731cf84d41c3331caf5",
+    "questions-v03.js": "f4711a63967fa39794e264d86ab826ca53abb78b705d556f9dbcfe38349ca65f",
+    "shapes.js": "a07c6bfa76c2802e2a3a3efd24dddd2c9e8286f4f035b95770954e42cc5c2b34",
     "explanations.js": "786c12d6f9c76c9bba6a55e1ea17d556de0ca6f3cfc51da310c2ce012226db07",
-    "insights-content.js": "7fe09b8222dbe09347bb13a7b980d5fe580e34ed654db04d531f71d318585127"
+    "insights-content.js": "04cc900bf60b42d4cde8cf9e3e405aca44a0d21b66d3de63c535315a8f723c40"
   },
-  "checks": 86,
+  "checks": 102,
   "rows": [
     {
       "id": "Q08",
@@ -1303,7 +1303,7 @@
             "paint": "outline",
             "count": 0
           },
-          "feedback": "向きを逆にしています。次は時計回り180°です。"
+          "feedback": "この図は反時計回り90°の結果です。今回は180°回します。"
         },
         {
           "id": "d",
@@ -1534,16 +1534,10 @@
           "targetMatches": true
         }
       ],
-      "findings": [
-        {
-          "type": "誤答文",
-          "severity": "Low",
-          "detail": "選択肢3は270°→180°（左90°）だが、文は「向きを逆にしています」。180°の回転方向を逆にしても同じ正解に到達するため、角度違いとの区別が不明確。正解自体は一致。"
-        }
-      ],
-      "aiVerdict": "CONDITIONAL",
+      "findings": [],
+      "aiVerdict": "PASS",
       "humanReviewStatus": "未変更・この資料はAI事前評価",
-      "reason": "選択肢3は270°→180°（左90°）だが、文は「向きを逆にしています」。180°の回転方向を逆にしても同じ正解に到達するため、角度違いとの区別が不明確。正解自体は一致。",
+      "reason": "盤面から独立計算した結果と設定正解が一致。検査範囲内の候補は同じ選択肢に到達。",
       "limitations": "有限例による規則は検査候補以外まで一意とは証明できません。人が未知の問題として解き、自然さと読みやすさを確認してください。"
     },
     {
@@ -2633,7 +2627,8 @@
           "id": "a",
           "shape": {
             "kind": "beads",
-            "count": 2
+            "count": 2,
+            "frame": true
           },
           "feedback": "次に減らす数は３ではなく５です。"
         },
@@ -2641,7 +2636,8 @@
           "id": "b",
           "shape": {
             "kind": "beads",
-            "count": 1
+            "count": 1,
+            "frame": true
           },
           "feedback": "次に減らす数は４ではなく５です。"
         },
@@ -2649,7 +2645,8 @@
           "id": "c",
           "shape": {
             "kind": "beads",
-            "count": 4
+            "count": 4,
+            "frame": true
           },
           "feedback": "１つずつ減る規則ではありません。"
         },
@@ -2657,7 +2654,8 @@
           "id": "d",
           "shape": {
             "kind": "beads",
-            "count": 0
+            "count": 0,
+            "frame": true
           },
           "feedback": ""
         }
@@ -2714,16 +2712,10 @@
           ]
         }
       ],
-      "findings": [
-        {
-          "type": "可読性・操作理解",
-          "severity": "Human Review",
-          "detail": "正解は印0個。空の選択肢が表示欠落ではなく0個と理解できるか、人の確認が必要。"
-        }
-      ],
-      "aiVerdict": "CONDITIONAL",
+      "findings": [],
+      "aiVerdict": "PASS",
       "humanReviewStatus": "未変更・この資料はAI事前評価",
-      "reason": "正解は印0個。空の選択肢が表示欠落ではなく0個と理解できるか、人の確認が必要。",
+      "reason": "盤面から独立計算した結果と設定正解が一致。検査範囲内の候補は同じ選択肢に到達。",
       "limitations": "有限例による規則は検査候補以外まで一意とは証明できません。人が未知の問題として解き、自然さと読みやすさを確認してください。"
     },
     {
@@ -2738,6 +2730,7 @@
           "kind": "marks",
           "cells": [
             0,
+            1,
             4
           ],
           "mark": "circle"
@@ -2856,7 +2849,7 @@
             ],
             "mark": "circle"
           },
-          "feedback": "左の図の印は含められています。２番目を回した結果と、余分な印を比べます。"
+          "feedback": "左の図の印は含まれています。回転後の中央の図を合わせると、中段左が必要で、中段右と下段中央は余分です。"
         }
       ],
       "configuredAnswerId": "b",
@@ -2911,44 +2904,6 @@
             "b"
           ],
           "minimumComplexity": false
-        },
-        {
-          "name": "集合演算＋位置変換",
-          "parameters": {
-            "operation": "XOR",
-            "pre": 90,
-            "preTarget": 1,
-            "rotation": 0,
-            "shift": 0,
-            "keep": false,
-            "order": "rotate-shift"
-          },
-          "complexity": 2,
-          "prediction": [
-            3,
-            6
-          ],
-          "choiceIds": [],
-          "minimumComplexity": true
-        },
-        {
-          "name": "集合演算＋位置変換",
-          "parameters": {
-            "operation": "XOR",
-            "pre": 270,
-            "preTarget": 0,
-            "rotation": 90,
-            "shift": 0,
-            "keep": false,
-            "order": "rotate-shift"
-          },
-          "complexity": 3,
-          "prediction": [
-            3,
-            6
-          ],
-          "choiceIds": [],
-          "minimumComplexity": false
         }
       ],
       "minimumPredictedIds": [
@@ -2968,6 +2923,7 @@
             "prepared": [
               [
                 0,
+                1,
                 4
               ],
               [
@@ -3016,6 +2972,7 @@
             "prepared": [
               [
                 0,
+                1,
                 4
               ],
               [
@@ -3178,75 +3135,10 @@
           }
         }
       ],
-      "findings": [
-        {
-          "type": "問題品質・盤面情報不足",
-          "severity": "要Human Review（優先）",
-          "detail": "同じ最小操作数の候補が上2行の見本をすべて満たすのに、空欄へ異なるセルを予測する。別の予測が選択肢にないことは、盤面からの規則の一意性を保証しない。",
-          "candidates": [
-            {
-              "name": "集合演算＋位置変換",
-              "parameters": {
-                "operation": "XOR",
-                "pre": 90,
-                "preTarget": 1,
-                "rotation": 0,
-                "shift": 0,
-                "keep": false,
-                "order": "rotate-shift"
-              },
-              "complexity": 2,
-              "prediction": [
-                3,
-                6
-              ],
-              "choiceIds": [],
-              "minimumComplexity": true
-            }
-          ]
-        },
-        {
-          "type": "問題品質・複雑な別解候補",
-          "severity": "要Human Review・自然さ未判定",
-          "detail": "追加の変換を許すと、見本を満たし別の空欄配置を予測する候補あり。選択肢外でも隠さず記録し、自然さは人が判定する。",
-          "candidates": [
-            {
-              "name": "集合演算＋位置変換",
-              "parameters": {
-                "operation": "XOR",
-                "pre": 270,
-                "preTarget": 0,
-                "rotation": 90,
-                "shift": 0,
-                "keep": false,
-                "order": "rotate-shift"
-              },
-              "complexity": 3,
-              "prediction": [
-                3,
-                6
-              ],
-              "choiceIds": [],
-              "minimumComplexity": false
-            }
-          ]
-        },
-        {
-          "type": "レビュー画面とアプリの説明差",
-          "severity": "Medium",
-          "detail": "統合レビューはinsights-content.jsを読み込まないため、選択肢4の誤答文が通常アプリの改善済み文と異なる。旧レビュー画像だけで評価を確定しない。",
-          "differences": [
-            {
-              "choiceId": "d",
-              "review": "回す方向は時計回りです。",
-              "app": "左の図の印は含められています。２番目を回した結果と、余分な印を比べます。"
-            }
-          ]
-        }
-      ],
-      "aiVerdict": "CONDITIONAL",
+      "findings": [],
+      "aiVerdict": "PASS",
       "humanReviewStatus": "未変更・この資料はAI事前評価",
-      "reason": "同じ最小操作数の候補が上2行の見本をすべて満たすのに、空欄へ異なるセルを予測する。別の予測が選択肢にないことは、盤面からの規則の一意性を保証しない。 追加の変換を許すと、見本を満たし別の空欄配置を予測する候補あり。選択肢外でも隠さず記録し、自然さは人が判定する。 統合レビューはinsights-content.jsを読み込まないため、選択肢4の誤答文が通常アプリの改善済み文と異なる。旧レビュー画像だけで評価を確定しない。",
+      "reason": "盤面から独立計算した結果と設定正解が一致。検査範囲内の候補は同じ選択肢に到達。",
       "limitations": "有限例による規則は検査候補以外まで一意とは証明できません。人が未知の問題として解き、自然さと読みやすさを確認してください。"
     },
     {
@@ -3261,7 +3153,6 @@
           "kind": "marks",
           "cells": [
             0,
-            3,
             4
           ],
           "mark": "circle"
@@ -3278,7 +3169,6 @@
         {
           "kind": "marks",
           "cells": [
-            3,
             4,
             5
           ],
@@ -3418,36 +3308,19 @@
             "operation": "OR",
             "pre": 0,
             "preTarget": -1,
-            "rotation": 180,
-            "shift": 1,
-            "keep": true,
-            "order": "shift-rotate"
-          },
-          "complexity": 4,
-          "prediction": [
-            3,
-            5
-          ],
-          "choiceIds": [],
-          "minimumComplexity": false
-        },
-        {
-          "name": "集合演算＋位置変換",
-          "parameters": {
-            "operation": "OR",
-            "pre": 0,
-            "preTarget": -1,
-            "rotation": 180,
-            "shift": 2,
+            "rotation": 90,
+            "shift": 0,
             "keep": true,
             "order": "rotate-shift"
           },
-          "complexity": 4,
+          "complexity": 3,
           "prediction": [
-            3,
+            4,
             5
           ],
-          "choiceIds": [],
+          "choiceIds": [
+            "c"
+          ],
           "minimumComplexity": false
         },
         {
@@ -3455,7 +3328,7 @@
           "parameters": {
             "operation": "OR",
             "pre": 90,
-            "preTarget": 1,
+            "preTarget": 0,
             "rotation": 0,
             "shift": 0,
             "keep": true,
@@ -3477,36 +3350,19 @@
             "operation": "OR",
             "pre": 90,
             "preTarget": 1,
-            "rotation": 180,
-            "shift": 1,
-            "keep": true,
-            "order": "shift-rotate"
-          },
-          "complexity": 5,
-          "prediction": [
-            3,
-            5
-          ],
-          "choiceIds": [],
-          "minimumComplexity": false
-        },
-        {
-          "name": "集合演算＋位置変換",
-          "parameters": {
-            "operation": "OR",
-            "pre": 90,
-            "preTarget": 1,
-            "rotation": 180,
-            "shift": 2,
+            "rotation": 0,
+            "shift": 0,
             "keep": true,
             "order": "rotate-shift"
           },
-          "complexity": 5,
+          "complexity": 3,
           "prediction": [
-            3,
+            4,
             5
           ],
-          "choiceIds": [],
+          "choiceIds": [
+            "c"
+          ],
           "minimumComplexity": false
         },
         {
@@ -3535,18 +3391,20 @@
           "parameters": {
             "operation": "OR",
             "pre": 270,
-            "preTarget": 0,
-            "rotation": 270,
-            "shift": 2,
+            "preTarget": 1,
+            "rotation": 90,
+            "shift": 0,
             "keep": true,
             "order": "rotate-shift"
           },
-          "complexity": 5,
+          "complexity": 4,
           "prediction": [
-            3,
+            4,
             5
           ],
-          "choiceIds": [],
+          "choiceIds": [
+            "c"
+          ],
           "minimumComplexity": false
         }
       ],
@@ -3562,7 +3420,6 @@
           "expected": [
             0,
             1,
-            3,
             4,
             5
           ],
@@ -3570,7 +3427,6 @@
             "prepared": [
               [
                 0,
-                3,
                 4
               ],
               [
@@ -3582,26 +3438,22 @@
             "merged": [
               0,
               1,
-              3,
               4,
               5
             ],
             "rotated": [
               0,
               1,
-              3,
               4,
               5
             ],
             "shifted": [
               0,
               1,
-              3,
               4,
               5
             ],
             "result": [
-              3,
               4,
               5
             ]
@@ -3613,7 +3465,6 @@
           "stage": "post",
           "row": 1,
           "expected": [
-            3,
             4,
             5
           ],
@@ -3621,7 +3472,6 @@
             "prepared": [
               [
                 0,
-                3,
                 4
               ],
               [
@@ -3633,26 +3483,22 @@
             "merged": [
               0,
               1,
-              3,
               4,
               5
             ],
             "rotated": [
               0,
               1,
-              3,
               4,
               5
             ],
             "shifted": [
               0,
               1,
-              3,
               4,
               5
             ],
             "result": [
-              3,
               4,
               5
             ]
@@ -3809,113 +3655,10 @@
           }
         }
       ],
-      "findings": [
-        {
-          "type": "問題品質・複雑な別解候補",
-          "severity": "要Human Review・自然さ未判定",
-          "detail": "追加の変換を許すと、見本を満たし別の空欄配置を予測する候補あり。選択肢外でも隠さず記録し、自然さは人が判定する。",
-          "candidates": [
-            {
-              "name": "集合演算＋位置変換",
-              "parameters": {
-                "operation": "OR",
-                "pre": 0,
-                "preTarget": -1,
-                "rotation": 180,
-                "shift": 1,
-                "keep": true,
-                "order": "shift-rotate"
-              },
-              "complexity": 4,
-              "prediction": [
-                3,
-                5
-              ],
-              "choiceIds": [],
-              "minimumComplexity": false
-            },
-            {
-              "name": "集合演算＋位置変換",
-              "parameters": {
-                "operation": "OR",
-                "pre": 0,
-                "preTarget": -1,
-                "rotation": 180,
-                "shift": 2,
-                "keep": true,
-                "order": "rotate-shift"
-              },
-              "complexity": 4,
-              "prediction": [
-                3,
-                5
-              ],
-              "choiceIds": [],
-              "minimumComplexity": false
-            },
-            {
-              "name": "集合演算＋位置変換",
-              "parameters": {
-                "operation": "OR",
-                "pre": 90,
-                "preTarget": 1,
-                "rotation": 180,
-                "shift": 1,
-                "keep": true,
-                "order": "shift-rotate"
-              },
-              "complexity": 5,
-              "prediction": [
-                3,
-                5
-              ],
-              "choiceIds": [],
-              "minimumComplexity": false
-            },
-            {
-              "name": "集合演算＋位置変換",
-              "parameters": {
-                "operation": "OR",
-                "pre": 90,
-                "preTarget": 1,
-                "rotation": 180,
-                "shift": 2,
-                "keep": true,
-                "order": "rotate-shift"
-              },
-              "complexity": 5,
-              "prediction": [
-                3,
-                5
-              ],
-              "choiceIds": [],
-              "minimumComplexity": false
-            },
-            {
-              "name": "集合演算＋位置変換",
-              "parameters": {
-                "operation": "OR",
-                "pre": 270,
-                "preTarget": 0,
-                "rotation": 270,
-                "shift": 2,
-                "keep": true,
-                "order": "rotate-shift"
-              },
-              "complexity": 5,
-              "prediction": [
-                3,
-                5
-              ],
-              "choiceIds": [],
-              "minimumComplexity": false
-            }
-          ]
-        }
-      ],
-      "aiVerdict": "CONDITIONAL",
+      "findings": [],
+      "aiVerdict": "PASS",
       "humanReviewStatus": "未変更・この資料はAI事前評価",
-      "reason": "追加の変換を許すと、見本を満たし別の空欄配置を予測する候補あり。選択肢外でも隠さず記録し、自然さは人が判定する。",
+      "reason": "盤面から独立計算した結果と設定正解が一致。検査範囲内の候補は同じ選択肢に到達。",
       "limitations": "有限例による規則は検査候補以外まで一意とは証明できません。人が未知の問題として解き、自然さと読みやすさを確認してください。"
     },
     {
@@ -4047,7 +3790,7 @@
             ],
             "mark": "square"
           },
-          "feedback": "一部の位置は合っています。片方だけの印も残し、右端から戻る位置を確かめます。"
+          "feedback": "左上と中段左の印は合っています。上段中央（セル1）と下段左（セル6）が不足しています。セル番号は左上から0〜8です。"
         }
       ],
       "configuredAnswerId": "b",
@@ -4322,23 +4065,10 @@
           }
         }
       ],
-      "findings": [
-        {
-          "type": "レビュー画面とアプリの説明差",
-          "severity": "Medium",
-          "detail": "統合レビューはinsights-content.jsを読み込まないため、選択肢4の誤答文が通常アプリの改善済み文と異なる。旧レビュー画像だけで評価を確定しない。",
-          "differences": [
-            {
-              "choiceId": "d",
-              "review": "共通部分だけにせず、片方だけの印も残します。",
-              "app": "一部の位置は合っています。片方だけの印も残し、右端から戻る位置を確かめます。"
-            }
-          ]
-        }
-      ],
-      "aiVerdict": "CONDITIONAL",
+      "findings": [],
+      "aiVerdict": "PASS",
       "humanReviewStatus": "未変更・この資料はAI事前評価",
-      "reason": "統合レビューはinsights-content.jsを読み込まないため、選択肢4の誤答文が通常アプリの改善済み文と異なる。旧レビュー画像だけで評価を確定しない。",
+      "reason": "盤面から独立計算した結果と設定正解が一致。検査範囲内の候補は同じ選択肢に到達。",
       "limitations": "有限例による規則は検査候補以外まで一意とは証明できません。人が未知の問題として解き、自然さと読みやすさを確認してください。"
     },
     {
@@ -4432,7 +4162,7 @@
             ],
             "mark": "circle"
           },
-          "feedback": "印が２つなのは合っています。共通部分から回転と移動を順に確かめます。"
+          "feedback": "印が2つなのは合っています。右へ1マス移した後は、上段中央と中段右に印が残ります。この図にはそのどちらもありません。"
         },
         {
           "id": "b",
@@ -4444,7 +4174,7 @@
             ],
             "mark": "circle"
           },
-          "feedback": "共通部分は合っています。時計回り90°のあと右へ移動です。"
+          "feedback": "共通部分を時計回り90°回した図と一致します。次に右へ1マス移し、右端は左端へ戻します。"
         },
         {
           "id": "c",
@@ -4470,7 +4200,7 @@
             ],
             "mark": "circle"
           },
-          "feedback": "共通の印は２つです。まず共通部分に絞ってから回転と移動を確かめます。"
+          "feedback": "中央と左下の共通の印は含まれています。共通しない左上と中段左にも印があり、回転と移動の後に残る上段中央と中段右が不足しています。"
         }
       ],
       "configuredAnswerId": "c",
@@ -4788,28 +4518,10 @@
           }
         }
       ],
-      "findings": [
-        {
-          "type": "レビュー画面とアプリの説明差",
-          "severity": "Medium",
-          "detail": "統合レビューはinsights-content.jsを読み込まないため、選択肢1・4の誤答文が通常アプリの改善済み文と異なる。旧レビュー画像だけで評価を確定しない。",
-          "differences": [
-            {
-              "choiceId": "a",
-              "review": "共通部分は合っています。回したあと右へ１マス動かします。",
-              "app": "印が２つなのは合っています。共通部分から回転と移動を順に確かめます。"
-            },
-            {
-              "choiceId": "d",
-              "review": "片方だけの印は残しません。最初に共通部分に絞ります。",
-              "app": "共通の印は２つです。まず共通部分に絞ってから回転と移動を確かめます。"
-            }
-          ]
-        }
-      ],
-      "aiVerdict": "CONDITIONAL",
+      "findings": [],
+      "aiVerdict": "PASS",
       "humanReviewStatus": "未変更・この資料はAI事前評価",
-      "reason": "統合レビューはinsights-content.jsを読み込まないため、選択肢1・4の誤答文が通常アプリの改善済み文と異なる。旧レビュー画像だけで評価を確定しない。",
+      "reason": "盤面から独立計算した結果と設定正解が一致。検査範囲内の候補は同じ選択肢に到達。",
       "limitations": "有限例による規則は検査候補以外まで一意とは証明できません。人が未知の問題として解き、自然さと読みやすさを確認してください。"
     }
   ]

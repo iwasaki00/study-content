@@ -1,0 +1,1837 @@
+[
+  {
+    "id": "Q41",
+    "board": [
+      {
+        "kind": "flag",
+        "direction": 0,
+        "mirror": false,
+        "paint": "outline",
+        "count": 0
+      },
+      {
+        "kind": "flag",
+        "direction": 90,
+        "mirror": false,
+        "paint": "outline",
+        "count": 0
+      },
+      {
+        "kind": "flag",
+        "direction": 270,
+        "mirror": false,
+        "paint": "outline",
+        "count": 0
+      },
+      {
+        "kind": "flag",
+        "direction": 0,
+        "mirror": false,
+        "paint": "outline",
+        "count": 0
+      },
+      {
+        "kind": "flag",
+        "direction": 180,
+        "mirror": false,
+        "paint": "outline",
+        "count": 0
+      },
+      {
+        "kind": "flag",
+        "direction": 270,
+        "mirror": false,
+        "paint": "outline",
+        "count": 0
+      },
+      null
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "shape": {
+          "kind": "flag",
+          "direction": 0,
+          "mirror": false,
+          "paint": "outline",
+          "count": 0
+        },
+        "feedback": "次は90°ではなく180°回す番です。"
+      },
+      {
+        "id": "b",
+        "shape": {
+          "kind": "flag",
+          "direction": 90,
+          "mirror": false,
+          "paint": "outline",
+          "count": 0
+        },
+        "feedback": ""
+      },
+      {
+        "id": "c",
+        "shape": {
+          "kind": "flag",
+          "direction": 180,
+          "mirror": false,
+          "paint": "outline",
+          "count": 0
+        },
+        "feedback": "向きを逆にしています。次は時計回り180°です。"
+      },
+      {
+        "id": "d",
+        "shape": {
+          "kind": "flag",
+          "direction": 270,
+          "mirror": true,
+          "paint": "outline",
+          "count": 0
+        },
+        "feedback": "反転せず、回転だけを繰り返します。"
+      }
+    ],
+    "configuredAnswerId": "b",
+    "steps": [
+      {
+        "text": "１→２は時計回り90°です。",
+        "demo": "transform",
+        "from": 0,
+        "to": 1,
+        "transform": "cw",
+        "focus": "outer",
+        "independentTarget": [
+          [
+            30,
+            -25.000000000000004
+          ],
+          [
+            30,
+            27.999999999999996
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            8,
+            -7.000000000000001
+          ],
+          [
+            -13,
+            -6.999999999999999
+          ],
+          [
+            -13,
+            7.000000000000001
+          ],
+          [
+            -30,
+            7.000000000000002
+          ],
+          [
+            -30,
+            -24.999999999999996
+          ]
+        ],
+        "targetMatches": true
+      },
+      {
+        "text": "２→３は180°。この２つの角度を交互に繰り返します。",
+        "demo": "transform",
+        "from": 1,
+        "to": 2,
+        "transform": "half",
+        "focus": "outer",
+        "independentTarget": [
+          [
+            -29.999999999999996,
+            25.000000000000007
+          ],
+          [
+            -30.000000000000004,
+            -27.999999999999993
+          ],
+          [
+            -8.000000000000002,
+            -9.999999999999998
+          ],
+          [
+            -7.999999999999999,
+            7.000000000000002
+          ],
+          [
+            13,
+            6.999999999999997
+          ],
+          [
+            13,
+            -7.000000000000003
+          ],
+          [
+            30,
+            -7.000000000000005
+          ],
+          [
+            30.000000000000004,
+            24.999999999999993
+          ]
+        ],
+        "targetMatches": true
+      },
+      {
+        "text": "次は180°の番。270°から180°進めると90°です。",
+        "demo": "transform",
+        "from": 5,
+        "to": "answer",
+        "transform": "half",
+        "focus": "outer",
+        "independentTarget": [
+          [
+            29.999999999999993,
+            -25.00000000000001
+          ],
+          [
+            30.000000000000007,
+            27.99999999999999
+          ],
+          [
+            8.000000000000004,
+            9.999999999999996
+          ],
+          [
+            7.999999999999998,
+            -7.000000000000003
+          ],
+          [
+            -13.000000000000002,
+            -6.999999999999996
+          ],
+          [
+            -12.999999999999998,
+            7.000000000000004
+          ],
+          [
+            -30,
+            7.000000000000009
+          ],
+          [
+            -30.000000000000007,
+            -24.99999999999999
+          ]
+        ],
+        "targetMatches": true
+      }
+    ]
+  },
+  {
+    "id": "Q50",
+    "board": [
+      {
+        "kind": "beads",
+        "count": 15
+      },
+      {
+        "kind": "beads",
+        "count": 14
+      },
+      {
+        "kind": "beads",
+        "count": 12
+      },
+      {
+        "kind": "beads",
+        "count": 9
+      },
+      {
+        "kind": "beads",
+        "count": 5
+      },
+      null
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "shape": {
+          "kind": "beads",
+          "count": 2
+        },
+        "feedback": "次に減らす数は３ではなく５です。"
+      },
+      {
+        "id": "b",
+        "shape": {
+          "kind": "beads",
+          "count": 1
+        },
+        "feedback": "次に減らす数は４ではなく５です。"
+      },
+      {
+        "id": "c",
+        "shape": {
+          "kind": "beads",
+          "count": 4
+        },
+        "feedback": "１つずつ減る規則ではありません。"
+      },
+      {
+        "id": "d",
+        "shape": {
+          "kind": "beads",
+          "count": 0
+        },
+        "feedback": ""
+      }
+    ],
+    "configuredAnswerId": "d",
+    "steps": [
+      {
+        "text": "減る幅は１、２、３、４と１ずつ増えます。",
+        "demo": "strip",
+        "samples": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "focus": "inner",
+        "values": [
+          15,
+          14,
+          12,
+          9,
+          5
+        ]
+      },
+      {
+        "text": "次は５つ減るので、印は０個です。",
+        "demo": "pair",
+        "from": 4,
+        "to": "answer",
+        "focus": "inner",
+        "values": [
+          5,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Q57",
+    "board": [
+      {
+        "kind": "marks",
+        "cells": [
+          0,
+          4
+        ],
+        "mark": "circle"
+      },
+      {
+        "kind": "marks",
+        "cells": [
+          0,
+          3
+        ],
+        "mark": "circle"
+      },
+      {
+        "kind": "marks",
+        "cells": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "mark": "circle"
+      },
+      {
+        "kind": "marks",
+        "cells": [
+          1,
+          6
+        ],
+        "mark": "circle"
+      },
+      {
+        "kind": "marks",
+        "cells": [
+          1,
+          4
+        ],
+        "mark": "circle"
+      },
+      {
+        "kind": "marks",
+        "cells": [
+          1,
+          4,
+          5,
+          6
+        ],
+        "mark": "circle"
+      },
+      {
+        "kind": "marks",
+        "cells": [
+          2,
+          6
+        ],
+        "mark": "circle"
+      },
+      {
+        "kind": "marks",
+        "cells": [
+          0,
+          7
+        ],
+        "mark": "circle"
+      },
+      null
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "shape": {
+          "kind": "marks",
+          "cells": [
+            0,
+            2,
+            6,
+            7
+          ],
+          "mark": "circle"
+        },
+        "feedback": "回す順番を確かめましょう。２番目だけを先に回します。"
+      },
+      {
+        "id": "b",
+        "shape": {
+          "kind": "marks",
+          "cells": [
+            2,
+            3,
+            6
+          ],
+          "mark": "circle"
+        },
+        "feedback": ""
+      },
+      {
+        "id": "c",
+        "shape": {
+          "kind": "marks",
+          "cells": [
+            2,
+            6
+          ],
+          "mark": "circle"
+        },
+        "feedback": "回した図の印も加えます。"
+      },
+      {
+        "id": "d",
+        "shape": {
+          "kind": "marks",
+          "cells": [
+            2,
+            5,
+            6,
+            7
+          ],
+          "mark": "circle"
+        },
+        "feedback": "左の図の印は含められています。２番目を回した結果と、余分な印を比べます。"
+      }
+    ],
+    "configuredAnswerId": "b",
+    "steps": [
+      {
+        "text": "先に、２番目の図だけを時計回り90°回します。",
+        "demo": "recipe",
+        "stage": "pre",
+        "row": 1,
+        "expected": [
+          1,
+          2
+        ],
+        "states": {
+          "prepared": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "merged": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "rotated": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "shifted": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "result": [
+            0,
+            1,
+            2,
+            4
+          ]
+        }
+      },
+      {
+        "text": "どちらかにある印を残します。",
+        "demo": "recipe",
+        "stage": "merge",
+        "row": 1,
+        "expected": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "states": {
+          "prepared": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "merged": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "rotated": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "shifted": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "result": [
+            0,
+            1,
+            2,
+            4
+          ]
+        }
+      },
+      {
+        "text": "最後の行も同じ順です。先に、２番目の図だけを時計回り90°回します。",
+        "demo": "recipe",
+        "stage": "pre",
+        "row": 3,
+        "expected": [
+          2,
+          3
+        ],
+        "states": {
+          "prepared": [
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "merged": [
+            2,
+            3,
+            6
+          ],
+          "rotated": [
+            2,
+            3,
+            6
+          ],
+          "shifted": [
+            2,
+            3,
+            6
+          ],
+          "result": [
+            2,
+            3,
+            6
+          ]
+        }
+      },
+      {
+        "text": "最後の行も同じ順です。どちらかにある印を残します。",
+        "demo": "recipe",
+        "stage": "merge",
+        "row": 3,
+        "expected": [
+          2,
+          3,
+          6
+        ],
+        "states": {
+          "prepared": [
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "merged": [
+            2,
+            3,
+            6
+          ],
+          "rotated": [
+            2,
+            3,
+            6
+          ],
+          "shifted": [
+            2,
+            3,
+            6
+          ],
+          "result": [
+            2,
+            3,
+            6
+          ]
+        }
+      },
+      {
+        "text": "見本の２行と同じ操作で、右下を埋めます。",
+        "demo": "answer",
+        "stage": "answer",
+        "row": 3,
+        "expected": [
+          2,
+          3,
+          6
+        ],
+        "states": {
+          "prepared": [
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "merged": [
+            2,
+            3,
+            6
+          ],
+          "rotated": [
+            2,
+            3,
+            6
+          ],
+          "shifted": [
+            2,
+            3,
+            6
+          ],
+          "result": [
+            2,
+            3,
+            6
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "Q58",
+    "board": [
+      {
+        "kind": "marks",
+        "cells": [
+          0,
+          3,
+          4
+        ],
+        "mark": "circle"
+      },
+      {
+        "kind": "marks",
+        "cells": [
+          1,
+          4,
+          5
+        ],
+        "mark": "circle"
+      },
+      {
+        "kind": "marks",
+        "cells": [
+          3,
+          4,
+          5
+        ],
+        "mark": "circle"
+      },
+      {
+        "kind": "marks",
+        "cells": [
+          2,
+          3,
+          7
+        ],
+        "mark": "circle"
+      },
+      {
+        "kind": "marks",
+        "cells": [
+          4,
+          7,
+          8
+        ],
+        "mark": "circle"
+      },
+      {
+        "kind": "marks",
+        "cells": [
+          3,
+          4
+        ],
+        "mark": "circle"
+      },
+      {
+        "kind": "marks",
+        "cells": [
+          0,
+          4,
+          6
+        ],
+        "mark": "circle"
+      },
+      {
+        "kind": "marks",
+        "cells": [
+          1,
+          4,
+          5
+        ],
+        "mark": "circle"
+      },
+      null
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "shape": {
+          "kind": "marks",
+          "cells": [
+            0,
+            1,
+            4,
+            5,
+            6
+          ],
+          "mark": "circle"
+        },
+        "feedback": "集め方は合っています。最後に中央の段だけ残します。"
+      },
+      {
+        "id": "b",
+        "shape": {
+          "kind": "marks",
+          "cells": [
+            4
+          ],
+          "mark": "circle"
+        },
+        "feedback": "共通部分だけではありません。片方だけの印も集めます。"
+      },
+      {
+        "id": "c",
+        "shape": {
+          "kind": "marks",
+          "cells": [
+            4,
+            5
+          ],
+          "mark": "circle"
+        },
+        "feedback": ""
+      },
+      {
+        "id": "d",
+        "shape": {
+          "kind": "marks",
+          "cells": [
+            3,
+            4,
+            5
+          ],
+          "mark": "circle"
+        },
+        "feedback": "元の図にない印は足しません。"
+      }
+    ],
+    "configuredAnswerId": "c",
+    "steps": [
+      {
+        "text": "どちらかにある印を残します。",
+        "demo": "recipe",
+        "stage": "merge",
+        "row": 1,
+        "expected": [
+          0,
+          1,
+          3,
+          4,
+          5
+        ],
+        "states": {
+          "prepared": [
+            [
+              0,
+              3,
+              4
+            ],
+            [
+              1,
+              4,
+              5
+            ]
+          ],
+          "merged": [
+            0,
+            1,
+            3,
+            4,
+            5
+          ],
+          "rotated": [
+            0,
+            1,
+            3,
+            4,
+            5
+          ],
+          "shifted": [
+            0,
+            1,
+            3,
+            4,
+            5
+          ],
+          "result": [
+            3,
+            4,
+            5
+          ]
+        }
+      },
+      {
+        "text": "そのあと、中央の段にある印だけを残します。",
+        "demo": "recipe",
+        "stage": "post",
+        "row": 1,
+        "expected": [
+          3,
+          4,
+          5
+        ],
+        "states": {
+          "prepared": [
+            [
+              0,
+              3,
+              4
+            ],
+            [
+              1,
+              4,
+              5
+            ]
+          ],
+          "merged": [
+            0,
+            1,
+            3,
+            4,
+            5
+          ],
+          "rotated": [
+            0,
+            1,
+            3,
+            4,
+            5
+          ],
+          "shifted": [
+            0,
+            1,
+            3,
+            4,
+            5
+          ],
+          "result": [
+            3,
+            4,
+            5
+          ]
+        }
+      },
+      {
+        "text": "最後の行も同じ順です。どちらかにある印を残します。",
+        "demo": "recipe",
+        "stage": "merge",
+        "row": 3,
+        "expected": [
+          0,
+          1,
+          4,
+          5,
+          6
+        ],
+        "states": {
+          "prepared": [
+            [
+              0,
+              4,
+              6
+            ],
+            [
+              1,
+              4,
+              5
+            ]
+          ],
+          "merged": [
+            0,
+            1,
+            4,
+            5,
+            6
+          ],
+          "rotated": [
+            0,
+            1,
+            4,
+            5,
+            6
+          ],
+          "shifted": [
+            0,
+            1,
+            4,
+            5,
+            6
+          ],
+          "result": [
+            4,
+            5
+          ]
+        }
+      },
+      {
+        "text": "最後の行も同じ順です。そのあと、中央の段にある印だけを残します。",
+        "demo": "recipe",
+        "stage": "post",
+        "row": 3,
+        "expected": [
+          4,
+          5
+        ],
+        "states": {
+          "prepared": [
+            [
+              0,
+              4,
+              6
+            ],
+            [
+              1,
+              4,
+              5
+            ]
+          ],
+          "merged": [
+            0,
+            1,
+            4,
+            5,
+            6
+          ],
+          "rotated": [
+            0,
+            1,
+            4,
+            5,
+            6
+          ],
+          "shifted": [
+            0,
+            1,
+            4,
+            5,
+            6
+          ],
+          "result": [
+            4,
+            5
+          ]
+        }
+      },
+      {
+        "text": "見本の２行と同じ操作で、右下を埋めます。",
+        "demo": "answer",
+        "stage": "answer",
+        "row": 3,
+        "expected": [
+          4,
+          5
+        ],
+        "states": {
+          "prepared": [
+            [
+              0,
+              4,
+              6
+            ],
+            [
+              1,
+              4,
+              5
+            ]
+          ],
+          "merged": [
+            0,
+            1,
+            4,
+            5,
+            6
+          ],
+          "rotated": [
+            0,
+            1,
+            4,
+            5,
+            6
+          ],
+          "shifted": [
+            0,
+            1,
+            4,
+            5,
+            6
+          ],
+          "result": [
+            4,
+            5
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "Q62",
+    "board": [
+      {
+        "kind": "marks",
+        "cells": [
+          0,
+          3
+        ],
+        "mark": "square"
+      },
+      {
+        "kind": "marks",
+        "cells": [
+          3,
+          7
+        ],
+        "mark": "square"
+      },
+      {
+        "kind": "marks",
+        "cells": [
+          1,
+          4,
+          8
+        ],
+        "mark": "square"
+      },
+      {
+        "kind": "marks",
+        "cells": [
+          1,
+          4
+        ],
+        "mark": "square"
+      },
+      {
+        "kind": "marks",
+        "cells": [
+          4,
+          6
+        ],
+        "mark": "square"
+      },
+      {
+        "kind": "marks",
+        "cells": [
+          2,
+          5,
+          7
+        ],
+        "mark": "square"
+      },
+      {
+        "kind": "marks",
+        "cells": [
+          2,
+          5
+        ],
+        "mark": "square"
+      },
+      {
+        "kind": "marks",
+        "cells": [
+          0,
+          5,
+          8
+        ],
+        "mark": "square"
+      },
+      null
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "shape": {
+          "kind": "marks",
+          "cells": [
+            0,
+            2,
+            5,
+            8
+          ],
+          "mark": "square"
+        },
+        "feedback": "集め方は合っています。最後に右へ１マス動かします。"
+      },
+      {
+        "id": "b",
+        "shape": {
+          "kind": "marks",
+          "cells": [
+            0,
+            1,
+            3,
+            6
+          ],
+          "mark": "square"
+        },
+        "feedback": ""
+      },
+      {
+        "id": "c",
+        "shape": {
+          "kind": "marks",
+          "cells": [
+            0,
+            1,
+            6
+          ],
+          "mark": "square"
+        },
+        "feedback": "片方だけの印も集めてから移動します。"
+      },
+      {
+        "id": "d",
+        "shape": {
+          "kind": "marks",
+          "cells": [
+            0,
+            3
+          ],
+          "mark": "square"
+        },
+        "feedback": "一部の位置は合っています。片方だけの印も残し、右端から戻る位置を確かめます。"
+      }
+    ],
+    "configuredAnswerId": "b",
+    "steps": [
+      {
+        "text": "どちらかにある印を残します。",
+        "demo": "recipe",
+        "stage": "merge",
+        "row": 1,
+        "expected": [
+          0,
+          3,
+          7
+        ],
+        "states": {
+          "prepared": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "merged": [
+            0,
+            3,
+            7
+          ],
+          "rotated": [
+            0,
+            3,
+            7
+          ],
+          "shifted": [
+            1,
+            4,
+            8
+          ],
+          "result": [
+            1,
+            4,
+            8
+          ]
+        }
+      },
+      {
+        "text": "そのあと、残った印を右へ１マス。端の次は左端です。",
+        "demo": "recipe",
+        "stage": "shift",
+        "row": 1,
+        "expected": [
+          1,
+          4,
+          8
+        ],
+        "states": {
+          "prepared": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "merged": [
+            0,
+            3,
+            7
+          ],
+          "rotated": [
+            0,
+            3,
+            7
+          ],
+          "shifted": [
+            1,
+            4,
+            8
+          ],
+          "result": [
+            1,
+            4,
+            8
+          ]
+        }
+      },
+      {
+        "text": "最後の行も同じ順です。どちらかにある印を残します。",
+        "demo": "recipe",
+        "stage": "merge",
+        "row": 3,
+        "expected": [
+          0,
+          2,
+          5,
+          8
+        ],
+        "states": {
+          "prepared": [
+            [
+              2,
+              5
+            ],
+            [
+              0,
+              5,
+              8
+            ]
+          ],
+          "merged": [
+            0,
+            2,
+            5,
+            8
+          ],
+          "rotated": [
+            0,
+            2,
+            5,
+            8
+          ],
+          "shifted": [
+            0,
+            1,
+            3,
+            6
+          ],
+          "result": [
+            0,
+            1,
+            3,
+            6
+          ]
+        }
+      },
+      {
+        "text": "最後の行も同じ順です。そのあと、残った印を右へ１マス。端の次は左端です。",
+        "demo": "recipe",
+        "stage": "shift",
+        "row": 3,
+        "expected": [
+          0,
+          1,
+          3,
+          6
+        ],
+        "states": {
+          "prepared": [
+            [
+              2,
+              5
+            ],
+            [
+              0,
+              5,
+              8
+            ]
+          ],
+          "merged": [
+            0,
+            2,
+            5,
+            8
+          ],
+          "rotated": [
+            0,
+            2,
+            5,
+            8
+          ],
+          "shifted": [
+            0,
+            1,
+            3,
+            6
+          ],
+          "result": [
+            0,
+            1,
+            3,
+            6
+          ]
+        }
+      },
+      {
+        "text": "見本の２行と同じ操作で、右下を埋めます。",
+        "demo": "answer",
+        "stage": "answer",
+        "row": 3,
+        "expected": [
+          0,
+          1,
+          3,
+          6
+        ],
+        "states": {
+          "prepared": [
+            [
+              2,
+              5
+            ],
+            [
+              0,
+              5,
+              8
+            ]
+          ],
+          "merged": [
+            0,
+            2,
+            5,
+            8
+          ],
+          "rotated": [
+            0,
+            2,
+            5,
+            8
+          ],
+          "shifted": [
+            0,
+            1,
+            3,
+            6
+          ],
+          "result": [
+            0,
+            1,
+            3,
+            6
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "Q64",
+    "board": [
+      {
+        "kind": "marks",
+        "cells": [
+          0,
+          3,
+          7
+        ],
+        "mark": "circle"
+      },
+      {
+        "kind": "marks",
+        "cells": [
+          0,
+          5,
+          7
+        ],
+        "mark": "circle"
+      },
+      {
+        "kind": "marks",
+        "cells": [
+          0,
+          4
+        ],
+        "mark": "circle"
+      },
+      {
+        "kind": "marks",
+        "cells": [
+          1,
+          3,
+          8
+        ],
+        "mark": "circle"
+      },
+      {
+        "kind": "marks",
+        "cells": [
+          1,
+          4,
+          8
+        ],
+        "mark": "circle"
+      },
+      {
+        "kind": "marks",
+        "cells": [
+          3,
+          7
+        ],
+        "mark": "circle"
+      },
+      {
+        "kind": "marks",
+        "cells": [
+          0,
+          4,
+          6
+        ],
+        "mark": "circle"
+      },
+      {
+        "kind": "marks",
+        "cells": [
+          2,
+          4,
+          6
+        ],
+        "mark": "circle"
+      },
+      null
+    ],
+    "choices": [
+      {
+        "id": "a",
+        "shape": {
+          "kind": "marks",
+          "cells": [
+            2,
+            4
+          ],
+          "mark": "circle"
+        },
+        "feedback": "印が２つなのは合っています。共通部分から回転と移動を順に確かめます。"
+      },
+      {
+        "id": "b",
+        "shape": {
+          "kind": "marks",
+          "cells": [
+            0,
+            4
+          ],
+          "mark": "circle"
+        },
+        "feedback": "共通部分は合っています。時計回り90°のあと右へ移動です。"
+      },
+      {
+        "id": "c",
+        "shape": {
+          "kind": "marks",
+          "cells": [
+            1,
+            5
+          ],
+          "mark": "circle"
+        },
+        "feedback": ""
+      },
+      {
+        "id": "d",
+        "shape": {
+          "kind": "marks",
+          "cells": [
+            0,
+            3,
+            4,
+            6
+          ],
+          "mark": "circle"
+        },
+        "feedback": "共通の印は２つです。まず共通部分に絞ってから回転と移動を確かめます。"
+      }
+    ],
+    "configuredAnswerId": "c",
+    "steps": [
+      {
+        "text": "すべてに共通する印だけを残します。",
+        "demo": "recipe",
+        "stage": "merge",
+        "row": 1,
+        "expected": [
+          0,
+          7
+        ],
+        "states": {
+          "prepared": [
+            [
+              0,
+              3,
+              7
+            ],
+            [
+              0,
+              5,
+              7
+            ]
+          ],
+          "merged": [
+            0,
+            7
+          ],
+          "rotated": [
+            2,
+            3
+          ],
+          "shifted": [
+            0,
+            4
+          ],
+          "result": [
+            0,
+            4
+          ]
+        }
+      },
+      {
+        "text": "重ねた結果を時計回り90°回します。",
+        "demo": "recipe",
+        "stage": "rotate",
+        "row": 1,
+        "expected": [
+          2,
+          3
+        ],
+        "states": {
+          "prepared": [
+            [
+              0,
+              3,
+              7
+            ],
+            [
+              0,
+              5,
+              7
+            ]
+          ],
+          "merged": [
+            0,
+            7
+          ],
+          "rotated": [
+            2,
+            3
+          ],
+          "shifted": [
+            0,
+            4
+          ],
+          "result": [
+            0,
+            4
+          ]
+        }
+      },
+      {
+        "text": "そのあと、残った印を右へ１マス。端の次は左端です。",
+        "demo": "recipe",
+        "stage": "shift",
+        "row": 1,
+        "expected": [
+          0,
+          4
+        ],
+        "states": {
+          "prepared": [
+            [
+              0,
+              3,
+              7
+            ],
+            [
+              0,
+              5,
+              7
+            ]
+          ],
+          "merged": [
+            0,
+            7
+          ],
+          "rotated": [
+            2,
+            3
+          ],
+          "shifted": [
+            0,
+            4
+          ],
+          "result": [
+            0,
+            4
+          ]
+        }
+      },
+      {
+        "text": "最後の行も同じ順です。すべてに共通する印だけを残します。",
+        "demo": "recipe",
+        "stage": "merge",
+        "row": 3,
+        "expected": [
+          4,
+          6
+        ],
+        "states": {
+          "prepared": [
+            [
+              0,
+              4,
+              6
+            ],
+            [
+              2,
+              4,
+              6
+            ]
+          ],
+          "merged": [
+            4,
+            6
+          ],
+          "rotated": [
+            0,
+            4
+          ],
+          "shifted": [
+            1,
+            5
+          ],
+          "result": [
+            1,
+            5
+          ]
+        }
+      },
+      {
+        "text": "最後の行も同じ順です。重ねた結果を時計回り90°回します。",
+        "demo": "recipe",
+        "stage": "rotate",
+        "row": 3,
+        "expected": [
+          0,
+          4
+        ],
+        "states": {
+          "prepared": [
+            [
+              0,
+              4,
+              6
+            ],
+            [
+              2,
+              4,
+              6
+            ]
+          ],
+          "merged": [
+            4,
+            6
+          ],
+          "rotated": [
+            0,
+            4
+          ],
+          "shifted": [
+            1,
+            5
+          ],
+          "result": [
+            1,
+            5
+          ]
+        }
+      },
+      {
+        "text": "最後の行も同じ順です。そのあと、残った印を右へ１マス。端の次は左端です。",
+        "demo": "recipe",
+        "stage": "shift",
+        "row": 3,
+        "expected": [
+          1,
+          5
+        ],
+        "states": {
+          "prepared": [
+            [
+              0,
+              4,
+              6
+            ],
+            [
+              2,
+              4,
+              6
+            ]
+          ],
+          "merged": [
+            4,
+            6
+          ],
+          "rotated": [
+            0,
+            4
+          ],
+          "shifted": [
+            1,
+            5
+          ],
+          "result": [
+            1,
+            5
+          ]
+        }
+      },
+      {
+        "text": "見本の２行と同じ操作で、右下を埋めます。",
+        "demo": "answer",
+        "stage": "answer",
+        "row": 3,
+        "expected": [
+          1,
+          5
+        ],
+        "states": {
+          "prepared": [
+            [
+              0,
+              4,
+              6
+            ],
+            [
+              2,
+              4,
+              6
+            ]
+          ],
+          "merged": [
+            4,
+            6
+          ],
+          "rotated": [
+            0,
+            4
+          ],
+          "shifted": [
+            1,
+            5
+          ],
+          "result": [
+            1,
+            5
+          ]
+        }
+      }
+    ]
+  }
+]

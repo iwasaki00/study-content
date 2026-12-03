@@ -1,0 +1,2376 @@
+{
+  "cellIndex": "0-based, row-major",
+  "testedRulesPerBoard": 756,
+  "matrix": {
+    "Q57": [
+      {
+        "rule": {
+          "op": "OR",
+          "pre": 1,
+          "input": 1,
+          "turn": 0,
+          "delta": 0,
+          "keep": false,
+          "shiftFirst": false,
+          "cost": 2
+        },
+        "rows": [
+          {
+            "preparedA": [
+              0,
+              4
+            ],
+            "preparedB": [
+              1,
+              2
+            ],
+            "common": [],
+            "combined": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "result": [
+              0,
+              1,
+              2,
+              4
+            ]
+          },
+          {
+            "preparedA": [
+              1,
+              6
+            ],
+            "preparedB": [
+              4,
+              5
+            ],
+            "common": [],
+            "combined": [
+              1,
+              4,
+              5,
+              6
+            ],
+            "result": [
+              1,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "preparedA": [
+              2,
+              6
+            ],
+            "preparedB": [
+              2,
+              3
+            ],
+            "common": [
+              2
+            ],
+            "combined": [
+              2,
+              3,
+              6
+            ],
+            "result": [
+              2,
+              3,
+              6
+            ]
+          }
+        ],
+        "prediction": [
+          2,
+          3,
+          6
+        ],
+        "choiceIds": [
+          "b"
+        ]
+      },
+      {
+        "rule": {
+          "op": "OR",
+          "pre": 3,
+          "input": 0,
+          "turn": 1,
+          "delta": 0,
+          "keep": false,
+          "shiftFirst": false,
+          "cost": 3
+        },
+        "rows": [
+          {
+            "preparedA": [
+              4,
+              6
+            ],
+            "preparedB": [
+              0,
+              3
+            ],
+            "common": [],
+            "combined": [
+              0,
+              3,
+              4,
+              6
+            ],
+            "result": [
+              0,
+              1,
+              2,
+              4
+            ]
+          },
+          {
+            "preparedA": [
+              3,
+              8
+            ],
+            "preparedB": [
+              1,
+              4
+            ],
+            "common": [],
+            "combined": [
+              1,
+              3,
+              4,
+              8
+            ],
+            "result": [
+              1,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "preparedA": [
+              0,
+              8
+            ],
+            "preparedB": [
+              0,
+              7
+            ],
+            "common": [
+              0
+            ],
+            "combined": [
+              0,
+              7,
+              8
+            ],
+            "result": [
+              2,
+              3,
+              6
+            ]
+          }
+        ],
+        "prediction": [
+          2,
+          3,
+          6
+        ],
+        "choiceIds": [
+          "b"
+        ]
+      },
+      {
+        "rule": {
+          "op": "XOR",
+          "pre": 1,
+          "input": 1,
+          "turn": 0,
+          "delta": 0,
+          "keep": false,
+          "shiftFirst": false,
+          "cost": 2
+        },
+        "rows": [
+          {
+            "preparedA": [
+              0,
+              4
+            ],
+            "preparedB": [
+              1,
+              2
+            ],
+            "common": [],
+            "combined": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "result": [
+              0,
+              1,
+              2,
+              4
+            ]
+          },
+          {
+            "preparedA": [
+              1,
+              6
+            ],
+            "preparedB": [
+              4,
+              5
+            ],
+            "common": [],
+            "combined": [
+              1,
+              4,
+              5,
+              6
+            ],
+            "result": [
+              1,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "preparedA": [
+              2,
+              6
+            ],
+            "preparedB": [
+              2,
+              3
+            ],
+            "common": [
+              2
+            ],
+            "combined": [
+              3,
+              6
+            ],
+            "result": [
+              3,
+              6
+            ]
+          }
+        ],
+        "prediction": [
+          3,
+          6
+        ],
+        "choiceIds": []
+      },
+      {
+        "rule": {
+          "op": "XOR",
+          "pre": 3,
+          "input": 0,
+          "turn": 1,
+          "delta": 0,
+          "keep": false,
+          "shiftFirst": false,
+          "cost": 3
+        },
+        "rows": [
+          {
+            "preparedA": [
+              4,
+              6
+            ],
+            "preparedB": [
+              0,
+              3
+            ],
+            "common": [],
+            "combined": [
+              0,
+              3,
+              4,
+              6
+            ],
+            "result": [
+              0,
+              1,
+              2,
+              4
+            ]
+          },
+          {
+            "preparedA": [
+              3,
+              8
+            ],
+            "preparedB": [
+              1,
+              4
+            ],
+            "common": [],
+            "combined": [
+              1,
+              3,
+              4,
+              8
+            ],
+            "result": [
+              1,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "preparedA": [
+              0,
+              8
+            ],
+            "preparedB": [
+              0,
+              7
+            ],
+            "common": [
+              0
+            ],
+            "combined": [
+              7,
+              8
+            ],
+            "result": [
+              3,
+              6
+            ]
+          }
+        ],
+        "prediction": [
+          3,
+          6
+        ],
+        "choiceIds": []
+      }
+    ],
+    "Q58": [
+      {
+        "rule": {
+          "op": "OR",
+          "pre": 0,
+          "input": -1,
+          "turn": 0,
+          "delta": 0,
+          "keep": true,
+          "shiftFirst": false,
+          "cost": 2
+        },
+        "rows": [
+          {
+            "preparedA": [
+              0,
+              3,
+              4
+            ],
+            "preparedB": [
+              1,
+              4,
+              5
+            ],
+            "common": [
+              4
+            ],
+            "combined": [
+              0,
+              1,
+              3,
+              4,
+              5
+            ],
+            "result": [
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "preparedA": [
+              2,
+              3,
+              7
+            ],
+            "preparedB": [
+              4,
+              7,
+              8
+            ],
+            "common": [
+              7
+            ],
+            "combined": [
+              2,
+              3,
+              4,
+              7,
+              8
+            ],
+            "result": [
+              3,
+              4
+            ]
+          },
+          {
+            "preparedA": [
+              0,
+              4,
+              6
+            ],
+            "preparedB": [
+              1,
+              4,
+              5
+            ],
+            "common": [
+              4
+            ],
+            "combined": [
+              0,
+              1,
+              4,
+              5,
+              6
+            ],
+            "result": [
+              4,
+              5
+            ]
+          }
+        ],
+        "prediction": [
+          4,
+          5
+        ],
+        "choiceIds": [
+          "c"
+        ]
+      },
+      {
+        "rule": {
+          "op": "OR",
+          "pre": 0,
+          "input": -1,
+          "turn": 2,
+          "delta": 1,
+          "keep": true,
+          "shiftFirst": true,
+          "cost": 4
+        },
+        "rows": [
+          {
+            "preparedA": [
+              0,
+              3,
+              4
+            ],
+            "preparedB": [
+              1,
+              4,
+              5
+            ],
+            "common": [
+              4
+            ],
+            "combined": [
+              0,
+              1,
+              3,
+              4,
+              5
+            ],
+            "result": [
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "preparedA": [
+              2,
+              3,
+              7
+            ],
+            "preparedB": [
+              4,
+              7,
+              8
+            ],
+            "common": [
+              7
+            ],
+            "combined": [
+              2,
+              3,
+              4,
+              7,
+              8
+            ],
+            "result": [
+              3,
+              4
+            ]
+          },
+          {
+            "preparedA": [
+              0,
+              4,
+              6
+            ],
+            "preparedB": [
+              1,
+              4,
+              5
+            ],
+            "common": [
+              4
+            ],
+            "combined": [
+              0,
+              1,
+              4,
+              5,
+              6
+            ],
+            "result": [
+              3,
+              5
+            ]
+          }
+        ],
+        "prediction": [
+          3,
+          5
+        ],
+        "choiceIds": []
+      },
+      {
+        "rule": {
+          "op": "OR",
+          "pre": 0,
+          "input": -1,
+          "turn": 2,
+          "delta": 2,
+          "keep": true,
+          "shiftFirst": false,
+          "cost": 4
+        },
+        "rows": [
+          {
+            "preparedA": [
+              0,
+              3,
+              4
+            ],
+            "preparedB": [
+              1,
+              4,
+              5
+            ],
+            "common": [
+              4
+            ],
+            "combined": [
+              0,
+              1,
+              3,
+              4,
+              5
+            ],
+            "result": [
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "preparedA": [
+              2,
+              3,
+              7
+            ],
+            "preparedB": [
+              4,
+              7,
+              8
+            ],
+            "common": [
+              7
+            ],
+            "combined": [
+              2,
+              3,
+              4,
+              7,
+              8
+            ],
+            "result": [
+              3,
+              4
+            ]
+          },
+          {
+            "preparedA": [
+              0,
+              4,
+              6
+            ],
+            "preparedB": [
+              1,
+              4,
+              5
+            ],
+            "common": [
+              4
+            ],
+            "combined": [
+              0,
+              1,
+              4,
+              5,
+              6
+            ],
+            "result": [
+              3,
+              5
+            ]
+          }
+        ],
+        "prediction": [
+          3,
+          5
+        ],
+        "choiceIds": []
+      },
+      {
+        "rule": {
+          "op": "OR",
+          "pre": 1,
+          "input": 1,
+          "turn": 0,
+          "delta": 0,
+          "keep": true,
+          "shiftFirst": false,
+          "cost": 3
+        },
+        "rows": [
+          {
+            "preparedA": [
+              0,
+              3,
+              4
+            ],
+            "preparedB": [
+              4,
+              5,
+              7
+            ],
+            "common": [
+              4
+            ],
+            "combined": [
+              0,
+              3,
+              4,
+              5,
+              7
+            ],
+            "result": [
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "preparedA": [
+              2,
+              3,
+              7
+            ],
+            "preparedB": [
+              3,
+              4,
+              6
+            ],
+            "common": [
+              3
+            ],
+            "combined": [
+              2,
+              3,
+              4,
+              6,
+              7
+            ],
+            "result": [
+              3,
+              4
+            ]
+          },
+          {
+            "preparedA": [
+              0,
+              4,
+              6
+            ],
+            "preparedB": [
+              4,
+              5,
+              7
+            ],
+            "common": [
+              4
+            ],
+            "combined": [
+              0,
+              4,
+              5,
+              6,
+              7
+            ],
+            "result": [
+              4,
+              5
+            ]
+          }
+        ],
+        "prediction": [
+          4,
+          5
+        ],
+        "choiceIds": [
+          "c"
+        ]
+      },
+      {
+        "rule": {
+          "op": "OR",
+          "pre": 1,
+          "input": 1,
+          "turn": 2,
+          "delta": 1,
+          "keep": true,
+          "shiftFirst": true,
+          "cost": 5
+        },
+        "rows": [
+          {
+            "preparedA": [
+              0,
+              3,
+              4
+            ],
+            "preparedB": [
+              4,
+              5,
+              7
+            ],
+            "common": [
+              4
+            ],
+            "combined": [
+              0,
+              3,
+              4,
+              5,
+              7
+            ],
+            "result": [
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "preparedA": [
+              2,
+              3,
+              7
+            ],
+            "preparedB": [
+              3,
+              4,
+              6
+            ],
+            "common": [
+              3
+            ],
+            "combined": [
+              2,
+              3,
+              4,
+              6,
+              7
+            ],
+            "result": [
+              3,
+              4
+            ]
+          },
+          {
+            "preparedA": [
+              0,
+              4,
+              6
+            ],
+            "preparedB": [
+              4,
+              5,
+              7
+            ],
+            "common": [
+              4
+            ],
+            "combined": [
+              0,
+              4,
+              5,
+              6,
+              7
+            ],
+            "result": [
+              3,
+              5
+            ]
+          }
+        ],
+        "prediction": [
+          3,
+          5
+        ],
+        "choiceIds": []
+      },
+      {
+        "rule": {
+          "op": "OR",
+          "pre": 1,
+          "input": 1,
+          "turn": 2,
+          "delta": 2,
+          "keep": true,
+          "shiftFirst": false,
+          "cost": 5
+        },
+        "rows": [
+          {
+            "preparedA": [
+              0,
+              3,
+              4
+            ],
+            "preparedB": [
+              4,
+              5,
+              7
+            ],
+            "common": [
+              4
+            ],
+            "combined": [
+              0,
+              3,
+              4,
+              5,
+              7
+            ],
+            "result": [
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "preparedA": [
+              2,
+              3,
+              7
+            ],
+            "preparedB": [
+              3,
+              4,
+              6
+            ],
+            "common": [
+              3
+            ],
+            "combined": [
+              2,
+              3,
+              4,
+              6,
+              7
+            ],
+            "result": [
+              3,
+              4
+            ]
+          },
+          {
+            "preparedA": [
+              0,
+              4,
+              6
+            ],
+            "preparedB": [
+              4,
+              5,
+              7
+            ],
+            "common": [
+              4
+            ],
+            "combined": [
+              0,
+              4,
+              5,
+              6,
+              7
+            ],
+            "result": [
+              3,
+              5
+            ]
+          }
+        ],
+        "prediction": [
+          3,
+          5
+        ],
+        "choiceIds": []
+      },
+      {
+        "rule": {
+          "op": "OR",
+          "pre": 3,
+          "input": 0,
+          "turn": 1,
+          "delta": 0,
+          "keep": true,
+          "shiftFirst": false,
+          "cost": 4
+        },
+        "rows": [
+          {
+            "preparedA": [
+              4,
+              6,
+              7
+            ],
+            "preparedB": [
+              1,
+              4,
+              5
+            ],
+            "common": [
+              4
+            ],
+            "combined": [
+              1,
+              4,
+              5,
+              6,
+              7
+            ],
+            "result": [
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "preparedA": [
+              0,
+              5,
+              7
+            ],
+            "preparedB": [
+              4,
+              7,
+              8
+            ],
+            "common": [
+              7
+            ],
+            "combined": [
+              0,
+              4,
+              5,
+              7,
+              8
+            ],
+            "result": [
+              3,
+              4
+            ]
+          },
+          {
+            "preparedA": [
+              4,
+              6,
+              8
+            ],
+            "preparedB": [
+              1,
+              4,
+              5
+            ],
+            "common": [
+              4
+            ],
+            "combined": [
+              1,
+              4,
+              5,
+              6,
+              8
+            ],
+            "result": [
+              4,
+              5
+            ]
+          }
+        ],
+        "prediction": [
+          4,
+          5
+        ],
+        "choiceIds": [
+          "c"
+        ]
+      },
+      {
+        "rule": {
+          "op": "OR",
+          "pre": 3,
+          "input": 0,
+          "turn": 3,
+          "delta": 2,
+          "keep": true,
+          "shiftFirst": false,
+          "cost": 5
+        },
+        "rows": [
+          {
+            "preparedA": [
+              4,
+              6,
+              7
+            ],
+            "preparedB": [
+              1,
+              4,
+              5
+            ],
+            "common": [
+              4
+            ],
+            "combined": [
+              1,
+              4,
+              5,
+              6,
+              7
+            ],
+            "result": [
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "preparedA": [
+              0,
+              5,
+              7
+            ],
+            "preparedB": [
+              4,
+              7,
+              8
+            ],
+            "common": [
+              7
+            ],
+            "combined": [
+              0,
+              4,
+              5,
+              7,
+              8
+            ],
+            "result": [
+              3,
+              4
+            ]
+          },
+          {
+            "preparedA": [
+              4,
+              6,
+              8
+            ],
+            "preparedB": [
+              1,
+              4,
+              5
+            ],
+            "common": [
+              4
+            ],
+            "combined": [
+              1,
+              4,
+              5,
+              6,
+              8
+            ],
+            "result": [
+              3,
+              5
+            ]
+          }
+        ],
+        "prediction": [
+          3,
+          5
+        ],
+        "choiceIds": []
+      }
+    ],
+    "Q62": [
+      {
+        "rule": {
+          "op": "OR",
+          "pre": 0,
+          "input": -1,
+          "turn": 0,
+          "delta": 1,
+          "keep": false,
+          "shiftFirst": false,
+          "cost": 2
+        },
+        "rows": [
+          {
+            "preparedA": [
+              0,
+              3
+            ],
+            "preparedB": [
+              3,
+              7
+            ],
+            "common": [
+              3
+            ],
+            "combined": [
+              0,
+              3,
+              7
+            ],
+            "result": [
+              1,
+              4,
+              8
+            ]
+          },
+          {
+            "preparedA": [
+              1,
+              4
+            ],
+            "preparedB": [
+              4,
+              6
+            ],
+            "common": [
+              4
+            ],
+            "combined": [
+              1,
+              4,
+              6
+            ],
+            "result": [
+              2,
+              5,
+              7
+            ]
+          },
+          {
+            "preparedA": [
+              2,
+              5
+            ],
+            "preparedB": [
+              0,
+              5,
+              8
+            ],
+            "common": [
+              5
+            ],
+            "combined": [
+              0,
+              2,
+              5,
+              8
+            ],
+            "result": [
+              0,
+              1,
+              3,
+              6
+            ]
+          }
+        ],
+        "prediction": [
+          0,
+          1,
+          3,
+          6
+        ],
+        "choiceIds": [
+          "b"
+        ]
+      }
+    ],
+    "Q64": [
+      {
+        "rule": {
+          "op": "AND",
+          "pre": 0,
+          "input": -1,
+          "turn": 1,
+          "delta": 1,
+          "keep": false,
+          "shiftFirst": false,
+          "cost": 3
+        },
+        "rows": [
+          {
+            "preparedA": [
+              0,
+              3,
+              7
+            ],
+            "preparedB": [
+              0,
+              5,
+              7
+            ],
+            "common": [
+              0,
+              7
+            ],
+            "combined": [
+              0,
+              7
+            ],
+            "result": [
+              0,
+              4
+            ]
+          },
+          {
+            "preparedA": [
+              1,
+              3,
+              8
+            ],
+            "preparedB": [
+              1,
+              4,
+              8
+            ],
+            "common": [
+              1,
+              8
+            ],
+            "combined": [
+              1,
+              8
+            ],
+            "result": [
+              3,
+              7
+            ]
+          },
+          {
+            "preparedA": [
+              0,
+              4,
+              6
+            ],
+            "preparedB": [
+              2,
+              4,
+              6
+            ],
+            "common": [
+              4,
+              6
+            ],
+            "combined": [
+              4,
+              6
+            ],
+            "result": [
+              1,
+              5
+            ]
+          }
+        ],
+        "prediction": [
+          1,
+          5
+        ],
+        "choiceIds": [
+          "c"
+        ]
+      }
+    ]
+  },
+  "proposal57": [
+    [
+      0,
+      1,
+      4
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      0,
+      1,
+      2,
+      4
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      1,
+      4,
+      5,
+      6
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      0,
+      7
+    ],
+    null
+  ],
+  "proposalMatches": [
+    {
+      "rule": {
+        "op": "OR",
+        "pre": 1,
+        "input": 1,
+        "turn": 0,
+        "delta": 0,
+        "keep": false,
+        "shiftFirst": false,
+        "cost": 2
+      },
+      "rows": [
+        {
+          "preparedA": [
+            0,
+            1,
+            4
+          ],
+          "preparedB": [
+            1,
+            2
+          ],
+          "common": [
+            1
+          ],
+          "combined": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "result": [
+            0,
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "preparedA": [
+            1,
+            6
+          ],
+          "preparedB": [
+            4,
+            5
+          ],
+          "common": [],
+          "combined": [
+            1,
+            4,
+            5,
+            6
+          ],
+          "result": [
+            1,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "preparedA": [
+            2,
+            6
+          ],
+          "preparedB": [
+            2,
+            3
+          ],
+          "common": [
+            2
+          ],
+          "combined": [
+            2,
+            3,
+            6
+          ],
+          "result": [
+            2,
+            3,
+            6
+          ]
+        }
+      ],
+      "prediction": [
+        2,
+        3,
+        6
+      ],
+      "choiceIds": [
+        "b"
+      ]
+    },
+    {
+      "rule": {
+        "op": "OR",
+        "pre": 3,
+        "input": 0,
+        "turn": 1,
+        "delta": 0,
+        "keep": false,
+        "shiftFirst": false,
+        "cost": 3
+      },
+      "rows": [
+        {
+          "preparedA": [
+            3,
+            4,
+            6
+          ],
+          "preparedB": [
+            0,
+            3
+          ],
+          "common": [
+            3
+          ],
+          "combined": [
+            0,
+            3,
+            4,
+            6
+          ],
+          "result": [
+            0,
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "preparedA": [
+            3,
+            8
+          ],
+          "preparedB": [
+            1,
+            4
+          ],
+          "common": [],
+          "combined": [
+            1,
+            3,
+            4,
+            8
+          ],
+          "result": [
+            1,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "preparedA": [
+            0,
+            8
+          ],
+          "preparedB": [
+            0,
+            7
+          ],
+          "common": [
+            0
+          ],
+          "combined": [
+            0,
+            7,
+            8
+          ],
+          "result": [
+            2,
+            3,
+            6
+          ]
+        }
+      ],
+      "prediction": [
+        2,
+        3,
+        6
+      ],
+      "choiceIds": [
+        "b"
+      ]
+    }
+  ],
+  "proposal58": [
+    [
+      0,
+      4
+    ],
+    [
+      1,
+      4,
+      5
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      2,
+      3,
+      7
+    ],
+    [
+      4,
+      7,
+      8
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      0,
+      4,
+      6
+    ],
+    [
+      1,
+      4,
+      5
+    ],
+    null
+  ],
+  "proposal58Matches": [
+    {
+      "rule": {
+        "op": "OR",
+        "pre": 0,
+        "input": -1,
+        "turn": 0,
+        "delta": 0,
+        "keep": true,
+        "shiftFirst": false,
+        "cost": 2
+      },
+      "rows": [
+        {
+          "preparedA": [
+            0,
+            4
+          ],
+          "preparedB": [
+            1,
+            4,
+            5
+          ],
+          "common": [
+            4
+          ],
+          "combined": [
+            0,
+            1,
+            4,
+            5
+          ],
+          "result": [
+            4,
+            5
+          ]
+        },
+        {
+          "preparedA": [
+            2,
+            3,
+            7
+          ],
+          "preparedB": [
+            4,
+            7,
+            8
+          ],
+          "common": [
+            7
+          ],
+          "combined": [
+            2,
+            3,
+            4,
+            7,
+            8
+          ],
+          "result": [
+            3,
+            4
+          ]
+        },
+        {
+          "preparedA": [
+            0,
+            4,
+            6
+          ],
+          "preparedB": [
+            1,
+            4,
+            5
+          ],
+          "common": [
+            4
+          ],
+          "combined": [
+            0,
+            1,
+            4,
+            5,
+            6
+          ],
+          "result": [
+            4,
+            5
+          ]
+        }
+      ],
+      "prediction": [
+        4,
+        5
+      ],
+      "choiceIds": [
+        "c"
+      ]
+    },
+    {
+      "rule": {
+        "op": "OR",
+        "pre": 0,
+        "input": -1,
+        "turn": 1,
+        "delta": 0,
+        "keep": true,
+        "shiftFirst": false,
+        "cost": 3
+      },
+      "rows": [
+        {
+          "preparedA": [
+            0,
+            4
+          ],
+          "preparedB": [
+            1,
+            4,
+            5
+          ],
+          "common": [
+            4
+          ],
+          "combined": [
+            0,
+            1,
+            4,
+            5
+          ],
+          "result": [
+            4,
+            5
+          ]
+        },
+        {
+          "preparedA": [
+            2,
+            3,
+            7
+          ],
+          "preparedB": [
+            4,
+            7,
+            8
+          ],
+          "common": [
+            7
+          ],
+          "combined": [
+            2,
+            3,
+            4,
+            7,
+            8
+          ],
+          "result": [
+            3,
+            4
+          ]
+        },
+        {
+          "preparedA": [
+            0,
+            4,
+            6
+          ],
+          "preparedB": [
+            1,
+            4,
+            5
+          ],
+          "common": [
+            4
+          ],
+          "combined": [
+            0,
+            1,
+            4,
+            5,
+            6
+          ],
+          "result": [
+            4,
+            5
+          ]
+        }
+      ],
+      "prediction": [
+        4,
+        5
+      ],
+      "choiceIds": [
+        "c"
+      ]
+    },
+    {
+      "rule": {
+        "op": "OR",
+        "pre": 1,
+        "input": 0,
+        "turn": 0,
+        "delta": 0,
+        "keep": true,
+        "shiftFirst": false,
+        "cost": 3
+      },
+      "rows": [
+        {
+          "preparedA": [
+            2,
+            4
+          ],
+          "preparedB": [
+            1,
+            4,
+            5
+          ],
+          "common": [
+            4
+          ],
+          "combined": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "result": [
+            4,
+            5
+          ]
+        },
+        {
+          "preparedA": [
+            1,
+            3,
+            8
+          ],
+          "preparedB": [
+            4,
+            7,
+            8
+          ],
+          "common": [
+            8
+          ],
+          "combined": [
+            1,
+            3,
+            4,
+            7,
+            8
+          ],
+          "result": [
+            3,
+            4
+          ]
+        },
+        {
+          "preparedA": [
+            0,
+            2,
+            4
+          ],
+          "preparedB": [
+            1,
+            4,
+            5
+          ],
+          "common": [
+            4
+          ],
+          "combined": [
+            0,
+            1,
+            2,
+            4,
+            5
+          ],
+          "result": [
+            4,
+            5
+          ]
+        }
+      ],
+      "prediction": [
+        4,
+        5
+      ],
+      "choiceIds": [
+        "c"
+      ]
+    },
+    {
+      "rule": {
+        "op": "OR",
+        "pre": 1,
+        "input": 1,
+        "turn": 0,
+        "delta": 0,
+        "keep": true,
+        "shiftFirst": false,
+        "cost": 3
+      },
+      "rows": [
+        {
+          "preparedA": [
+            0,
+            4
+          ],
+          "preparedB": [
+            4,
+            5,
+            7
+          ],
+          "common": [
+            4
+          ],
+          "combined": [
+            0,
+            4,
+            5,
+            7
+          ],
+          "result": [
+            4,
+            5
+          ]
+        },
+        {
+          "preparedA": [
+            2,
+            3,
+            7
+          ],
+          "preparedB": [
+            3,
+            4,
+            6
+          ],
+          "common": [
+            3
+          ],
+          "combined": [
+            2,
+            3,
+            4,
+            6,
+            7
+          ],
+          "result": [
+            3,
+            4
+          ]
+        },
+        {
+          "preparedA": [
+            0,
+            4,
+            6
+          ],
+          "preparedB": [
+            4,
+            5,
+            7
+          ],
+          "common": [
+            4
+          ],
+          "combined": [
+            0,
+            4,
+            5,
+            6,
+            7
+          ],
+          "result": [
+            4,
+            5
+          ]
+        }
+      ],
+      "prediction": [
+        4,
+        5
+      ],
+      "choiceIds": [
+        "c"
+      ]
+    },
+    {
+      "rule": {
+        "op": "OR",
+        "pre": 3,
+        "input": 0,
+        "turn": 1,
+        "delta": 0,
+        "keep": true,
+        "shiftFirst": false,
+        "cost": 4
+      },
+      "rows": [
+        {
+          "preparedA": [
+            4,
+            6
+          ],
+          "preparedB": [
+            1,
+            4,
+            5
+          ],
+          "common": [
+            4
+          ],
+          "combined": [
+            1,
+            4,
+            5,
+            6
+          ],
+          "result": [
+            4,
+            5
+          ]
+        },
+        {
+          "preparedA": [
+            0,
+            5,
+            7
+          ],
+          "preparedB": [
+            4,
+            7,
+            8
+          ],
+          "common": [
+            7
+          ],
+          "combined": [
+            0,
+            4,
+            5,
+            7,
+            8
+          ],
+          "result": [
+            3,
+            4
+          ]
+        },
+        {
+          "preparedA": [
+            4,
+            6,
+            8
+          ],
+          "preparedB": [
+            1,
+            4,
+            5
+          ],
+          "common": [
+            4
+          ],
+          "combined": [
+            1,
+            4,
+            5,
+            6,
+            8
+          ],
+          "result": [
+            4,
+            5
+          ]
+        }
+      ],
+      "prediction": [
+        4,
+        5
+      ],
+      "choiceIds": [
+        "c"
+      ]
+    },
+    {
+      "rule": {
+        "op": "OR",
+        "pre": 3,
+        "input": 1,
+        "turn": 1,
+        "delta": 0,
+        "keep": true,
+        "shiftFirst": false,
+        "cost": 4
+      },
+      "rows": [
+        {
+          "preparedA": [
+            0,
+            4
+          ],
+          "preparedB": [
+            1,
+            3,
+            4
+          ],
+          "common": [
+            4
+          ],
+          "combined": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "result": [
+            4,
+            5
+          ]
+        },
+        {
+          "preparedA": [
+            2,
+            3,
+            7
+          ],
+          "preparedB": [
+            2,
+            4,
+            5
+          ],
+          "common": [
+            2
+          ],
+          "combined": [
+            2,
+            3,
+            4,
+            5,
+            7
+          ],
+          "result": [
+            3,
+            4
+          ]
+        },
+        {
+          "preparedA": [
+            0,
+            4,
+            6
+          ],
+          "preparedB": [
+            1,
+            3,
+            4
+          ],
+          "common": [
+            4
+          ],
+          "combined": [
+            0,
+            1,
+            3,
+            4,
+            6
+          ],
+          "result": [
+            4,
+            5
+          ]
+        }
+      ],
+      "prediction": [
+        4,
+        5
+      ],
+      "choiceIds": [
+        "c"
+      ]
+    }
+  ],
+  "feedback": {
+    "Q57": [
+      {
+        "id": "a",
+        "review": "回す順番を確かめましょう。２番目だけを先に回します。",
+        "shape": {
+          "kind": "marks",
+          "cells": [
+            0,
+            2,
+            6,
+            7
+          ],
+          "mark": "circle"
+        },
+        "app": "回す順番を確かめましょう。２番目だけを先に回します。"
+      },
+      {
+        "id": "b",
+        "review": "",
+        "shape": {
+          "kind": "marks",
+          "cells": [
+            2,
+            3,
+            6
+          ],
+          "mark": "circle"
+        },
+        "app": ""
+      },
+      {
+        "id": "c",
+        "review": "回した図の印も加えます。",
+        "shape": {
+          "kind": "marks",
+          "cells": [
+            2,
+            6
+          ],
+          "mark": "circle"
+        },
+        "app": "回した図の印も加えます。"
+      },
+      {
+        "id": "d",
+        "review": "回す方向は時計回りです。",
+        "shape": {
+          "kind": "marks",
+          "cells": [
+            2,
+            5,
+            6,
+            7
+          ],
+          "mark": "circle"
+        },
+        "app": "左の図の印は含められています。２番目を回した結果と、余分な印を比べます。"
+      }
+    ],
+    "Q62": [
+      {
+        "id": "a",
+        "review": "集め方は合っています。最後に右へ１マス動かします。",
+        "shape": {
+          "kind": "marks",
+          "cells": [
+            0,
+            2,
+            5,
+            8
+          ],
+          "mark": "square"
+        },
+        "app": "集め方は合っています。最後に右へ１マス動かします。"
+      },
+      {
+        "id": "b",
+        "review": "",
+        "shape": {
+          "kind": "marks",
+          "cells": [
+            0,
+            1,
+            3,
+            6
+          ],
+          "mark": "square"
+        },
+        "app": ""
+      },
+      {
+        "id": "c",
+        "review": "片方だけの印も集めてから移動します。",
+        "shape": {
+          "kind": "marks",
+          "cells": [
+            0,
+            1,
+            6
+          ],
+          "mark": "square"
+        },
+        "app": "片方だけの印も集めてから移動します。"
+      },
+      {
+        "id": "d",
+        "review": "共通部分だけにせず、片方だけの印も残します。",
+        "shape": {
+          "kind": "marks",
+          "cells": [
+            0,
+            3
+          ],
+          "mark": "square"
+        },
+        "app": "一部の位置は合っています。片方だけの印も残し、右端から戻る位置を確かめます。"
+      }
+    ],
+    "Q64": [
+      {
+        "id": "a",
+        "review": "共通部分は合っています。回したあと右へ１マス動かします。",
+        "shape": {
+          "kind": "marks",
+          "cells": [
+            2,
+            4
+          ],
+          "mark": "circle"
+        },
+        "app": "印が２つなのは合っています。共通部分から回転と移動を順に確かめます。"
+      },
+      {
+        "id": "b",
+        "review": "共通部分は合っています。時計回り90°のあと右へ移動です。",
+        "shape": {
+          "kind": "marks",
+          "cells": [
+            0,
+            4
+          ],
+          "mark": "circle"
+        },
+        "app": "共通部分は合っています。時計回り90°のあと右へ移動です。"
+      },
+      {
+        "id": "c",
+        "review": "",
+        "shape": {
+          "kind": "marks",
+          "cells": [
+            1,
+            5
+          ],
+          "mark": "circle"
+        },
+        "app": ""
+      },
+      {
+        "id": "d",
+        "review": "片方だけの印は残しません。最初に共通部分に絞ります。",
+        "shape": {
+          "kind": "marks",
+          "cells": [
+            0,
+            3,
+            4,
+            6
+          ],
+          "mark": "circle"
+        },
+        "app": "共通の印は２つです。まず共通部分に絞ってから回転と移動を確かめます。"
+      }
+    ]
+  }
+}

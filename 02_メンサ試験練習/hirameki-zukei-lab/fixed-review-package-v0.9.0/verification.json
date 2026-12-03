@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "assertions": 4121,
+  "assertions": 4130,
   "questions": 16,
   "questionImages": 16,
   "explanationImages": 52,
@@ -1301,7 +1301,7 @@
     },
     {
       "file": "comparisons/Q41.png",
-      "sha256": "52c7bdfe6605422e9e940d32947804efea03c2f62918c9b3424aabb7fee031c9"
+      "sha256": "61a7e93cf40b92af69a913b7af0c4584a19580de94ceb50acb7cbd35d660947c"
     },
     {
       "file": "motion/Q41-step-1-chromium-0ms.png",
@@ -1573,7 +1573,7 @@
     },
     {
       "file": "questions/Q50.png",
-      "sha256": "43feb4333c424cf0215bb46ec511c1c11cdb0cddea3e9eaa479618349b49f8cf"
+      "sha256": "eb285214ed320598b03d3409716db8df155ace9341fb2287ab9d6e6a36a98b52"
     },
     {
       "file": "explanations/Q50-step-01.png",
@@ -1581,15 +1581,15 @@
     },
     {
       "file": "explanations/Q50-step-02.png",
-      "sha256": "5fc85d01c27d93ac9acc13af4c983383d35b55b073b61a249f6431bf45f96131"
+      "sha256": "9bce9d8bc71cf7658d2a55fe17bbdb45ed3f25c3f629fafb173521c49f9f4e44"
     },
     {
       "file": "comparisons/Q50.png",
-      "sha256": "2024da5a802dd1c633d5572490c1d4ed662db265bb3ef776847fedbb7003385a"
+      "sha256": "d14f06e0d48541eb95a027c24b21e1d6cc86206dbd2b622702becdb972eccfa5"
     },
     {
       "file": "questions/Q57.png",
-      "sha256": "6bf63555fc069dd2bb290ee6e9136b4864b1f1d5a90bf20ac2ffd510b9236a2d"
+      "sha256": "6606fed64050916932b20101593f385241d9e49759fc7e46d5a6c15d9450653c"
     },
     {
       "file": "explanations/Q57-step-01.png",
@@ -1597,7 +1597,7 @@
     },
     {
       "file": "explanations/Q57-step-02.png",
-      "sha256": "986fbbc8385766e848b0fd43d7acc80cfae33af358c2c48036f1262a9e08aa21"
+      "sha256": "26f43f4d62e22d876b87ab25dde6125a3cb8c9c144e3ef9e8915c14d26120ebe"
     },
     {
       "file": "explanations/Q57-step-03.png",
@@ -1613,7 +1613,7 @@
     },
     {
       "file": "comparisons/Q57.png",
-      "sha256": "de4b46d3dfcef8d9837fc829e55487ca3b823609a55c4e5e7d989c473c9b951a"
+      "sha256": "970563ea511d65a68dbaf47000301ec3242f842ba651236cc4cb491188436190"
     },
     {
       "file": "motion/Q57-step-1-chromium-0ms.png",
@@ -1665,15 +1665,15 @@
     },
     {
       "file": "questions/Q58.png",
-      "sha256": "79509e7f83a3556c7286ee3d3170caa42117af3c07bc8e93694146367ab64022"
+      "sha256": "991a95edaf79fbebb691fd20035f24f9a0fafd73970c4c3416bdd36c1573fc41"
     },
     {
       "file": "explanations/Q58-step-01.png",
-      "sha256": "6346f0411e084e24805fc5a9b43a1aafeb66431a0c86f24a00c25c4a46035343"
+      "sha256": "a7a6b664fc65058a9bb7242c3f9d985268c9837b19423aa770a114e97374ed2d"
     },
     {
       "file": "explanations/Q58-step-02.png",
-      "sha256": "63de68a840efa84ddbdde53526e29084e92d934841c1b8dde6d0cc027b0e33d4"
+      "sha256": "3a532f4b5b2362224aee17c7693d2e8efe964d35693978444c025ce88bcc0760"
     },
     {
       "file": "explanations/Q58-step-03.png",
@@ -1693,15 +1693,15 @@
     },
     {
       "file": "motion/Q58-step-2-chromium-0ms.png",
-      "sha256": "9a88b1c4a7d8232523368199271bd097186e982227b8cbc6caf430887c4b79a4"
+      "sha256": "0106f7ce6d0698a3e38c19209f8beea8439de14bb5a18770a1b97f6e2f8ef1d2"
     },
     {
       "file": "motion/Q58-step-2-chromium-1105ms.png",
-      "sha256": "1157b9535a37f51885408878a8961579c91813934699afeedf583bf1c0fc8517"
+      "sha256": "164df10f19da8d25eddb839b4ac6b557719ade66fbfa6c14c2c8d70bf5ba5a84"
     },
     {
       "file": "motion/Q58-step-2-chromium-2600ms.png",
-      "sha256": "3e0f68f44d8401d86fa234f41c71bc1bc2a6b961cfb1f2736d5fbd7d4d03db18"
+      "sha256": "3c9750fcc5a51ebedeb6f9d27183b6133748f8ce698779ced4e41cd04eb327f4"
     },
     {
       "file": "motion/Q58-step-4-chromium-0ms.png",
@@ -1717,15 +1717,15 @@
     },
     {
       "file": "motion/Q58-step-2-webkit-0ms.png",
-      "sha256": "47a43b3414c6baeda59de56d1da917fbdda2c2ca3320b7e00430439317679e2f"
+      "sha256": "e3d15f23440d19e416b8616894847ba4d86397a1e6aebf5e737451d8426babed"
     },
     {
       "file": "motion/Q58-step-2-webkit-1105ms.png",
-      "sha256": "6d819d5fb13b61c611f2300614dd76d361d8bf86852b3cbc7e67db5b58c62cff"
+      "sha256": "9ec906320674373b0474291a238787ab42be209bbcb2b138fa37fa7a84dc4d5c"
     },
     {
       "file": "motion/Q58-step-2-webkit-2600ms.png",
-      "sha256": "6fb9358fd53f1dec72c9a60aa8741697c0d62c70e8610cc8a1831388299b7b4b"
+      "sha256": "e3838481e1a0015aa4d614fa9ec67cadeb3291e33ac2b8441e49da0c394ff7dd"
     },
     {
       "file": "motion/Q58-step-4-webkit-0ms.png",
@@ -1765,7 +1765,7 @@
     },
     {
       "file": "comparisons/Q62.png",
-      "sha256": "fe1afd797ab7e9dd859ae73148fe0892897b7a982b942906ba6ec52cc47dcb61"
+      "sha256": "dab4f5bdeb89945b3d8bf1626bebb2f3d722d04a6bbcdb84eb3b90b2bfd423da"
     },
     {
       "file": "motion/Q62-step-2-chromium-0ms.png",
@@ -1849,7 +1849,7 @@
     },
     {
       "file": "comparisons/Q64.png",
-      "sha256": "32f1c677480ac9e15ea446307e37885cdd8729c2034b1c62bbaf193425c892d8"
+      "sha256": "860436bee038c0fa59d77649ba1eaaa4629e24ecb2c8e86d1ee2436bbbae1632"
     },
     {
       "file": "motion/Q64-step-2-chromium-0ms.png",

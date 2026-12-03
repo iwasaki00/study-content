@@ -51,8 +51,6 @@ window.LabInsightsContent=(()=>{
     q('Q56').explanations=[...[0,2].flatMap(row=>[0,1].map(part=>({text:part?'途中の結果を３番目とも比べ、共通の印だけに絞ります。':'まず１番目と２番目に共通する印を残します。',demo:'three-intersection',row,part,focus:'marks',animate:true}))),{text:'３つすべてに共通する印だけが残ります。',demo:'answer',focus:'combine'}];
     const titles={Q43:'角と鏡の形',Q56:'３つの図の関係',Q57:'２図と出力の関係',Q58:'残る印の関係',Q62:'２図と出力の関係',Q63:'枠の中の３つの特徴',Q64:'図形をつなぐ手順'};
     for(const [id,title] of Object.entries(titles))q(id).title=title;
-    const feedback={Q57:{d:'左の図の印は含められています。２番目を回した結果と、余分な印を比べます。'},Q62:{d:'一部の位置は合っています。片方だけの印も残し、右端から戻る位置を確かめます。'},Q64:{a:'印が２つなのは合っています。共通部分から回転と移動を順に確かめます。',d:'共通の印は２つです。まず共通部分に絞ってから回転と移動を確かめます。'}};
-    for(const [id,items] of Object.entries(feedback))for(const [choice,text] of Object.entries(items))q(id).choices.find(c=>c.id===choice).feedback=text;
   }
   const value=(s,key)=>key==='cells'?[...s.cells].sort((a,b)=>a-b).join(','):s[key];
   function matches(q,chosen){const correct=q.choices.find(c=>c.id===q.answerId).shape;return (q.insight?.features||[]).map(([key,label])=>({key,label,match:value(chosen.shape,key)===value(correct,key)}));}

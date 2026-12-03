@@ -1,5 +1,7 @@
 # v0.9.0 RELEASE READINESS 検証記録
 
+2026-12-04追補：[固定6問の修正・総合再検証](FIXED-CONDITIONAL-FIX-v0.9.0.md)。6問の指摘を修正し、正解と選択肢IDの維持、両画面の一致、固定64問・生成8,000問の回帰を確認。総合判定はCONDITIONAL。Human Review・実機Safari・VoiceOverの確認は残っています。
+
 2026-12-03追補：[固定16問のAI事前評価・Human Review資料](fixed-review-package-v0.9.0/REPORT.md)。全16問の独立再計算、限定候補規則、52STEP×3時点×8環境=1,248描画と128問題画面を検証。自動検査はPASS、問題品質はQ57情報不足等を含むCONDITIONAL。Human Review判定は未変更。他オリジンの履歴、iPhone実機、VoiceOverは未確認。
 
 2026-12-03追補：[TYPE Cの印の配置だけを回転する演出](TYPE-C-LAYOUT-ROTATION-v0.9.0.md)。全10問の開始・途中・終了／reduced-motionを両ブラウザ4幅で照合。三角形の向きは固定。問題・正解・保存・Human Review判定は維持。

@@ -14,7 +14,11 @@ window.LabReviewStorage=(()=>{
     const base=meta(item),incoming={problemId:String(value.problemId||base.problemId),generatorVersion:String(value.generatorVersion||base.generatorVersion),seed:value.seed==null?base.seed:String(value.seed),ruleId:String(value.ruleId||base.ruleId)};
     if(!sameMeta(base,incoming))return null;
     const status=value.status,checks=Object.fromEntries(CHECKS.map(key=>[key,Boolean(value.checks?.[key])]));
-    return {...base,status,checks,legacyChecks:object(value.legacyChecks)?value.legacyChecks:null,comment:String(value.comment||'').slice(0,4000),failReasons:FAIL_REASONS.filter(key=>value.failReasons?.includes?.(key)),quarantineScope:['question','rule'].includes(value.quarantineScope)?value.quarantineScope:'question',updatedAt:Number.isFinite(value.updatedAt)?value.updatedAt:null,reviewerConfirmed:Boolean(value.reviewerConfirmed&&status!=='unreviewed')};
+    const entry={...base,status,checks,legacyChecks:object(value.legacyChecks)?value.legacyChecks:null,comment:String(value.comment||'').slice(0,4000),failReasons:FAIL_REASONS.filter(key=>value.failReasons?.includes?.(key)),quarantineScope:['question','rule'].includes(value.quarantineScope)?value.quarantineScope:'question',updatedAt:Number.isFinite(value.updatedAt)?value.updatedAt:null,reviewerConfirmed:Boolean(value.reviewerConfirmed&&status!=='unreviewed')};
+    if (object(value.hold) && Number.isFinite(value.hold.updatedAt)) {
+      entry.hold = {comment:String(value.hold.comment||'').slice(0,4000),updatedAt:value.hold.updatedAt};
+    }
+    return entry;
   }
   function sanitize(raw,catalog){
     const out=blank(),source=object(raw)&&object(raw.reviews)?raw.reviews:{};
@@ -40,16 +44,27 @@ window.LabReviewStorage=(()=>{
     }
     function update(id,patch){
       const item=catalog.get(id);if(!item)return false;const current=entry(id),next=sanitizeEntry({...current,...patch,updatedAt:now()},item);if(!next)return false;
-      if(next.status==='pass'&&!CHECKS.every(key=>next.checks[key]))return false;
+      if(next.status==='pass'&&(!CHECKS.every(key=>next.checks[key])||next.failReasons.includes('ambiguous')))return false;
       if(next.status==='fail'&&!next.failReasons.length&&!next.comment.trim())return false;
+      delete next.hold;
       next.reviewerConfirmed=next.status!=='unreviewed';const before=JSON.stringify(data);data.reviews[id]=next;data.resumeId=id;if(save())return true;data=JSON.parse(before);return false;
+    }
+    function hold(id, comment) {
+      const item=catalog.get(id);
+      if(!item)return false;
+      const before=JSON.stringify(data);
+      data.reviews[id]=sanitizeEntry({...entry(id),hold:{comment,updatedAt:now()}},item);
+      data.resumeId=id;
+      if(save())return true;
+      data=JSON.parse(before);
+      return false;
     }
     function progress(list=catalog.items){const counts={pass:0,fail:0,unreviewed:0,total:list.length};for(const item of list)counts[entry(item.reviewId).status]++;return counts;}
     function exportData(){return JSON.stringify(data,null,2);}
     function exportCSV(){
       const quote=value=>`"${String(value??'').replaceAll('"','""')}"`;
-      const rows=[['problemId','generatorVersion','seed','ruleId','status','failReasons','comment','updatedAt']];
-      for(const item of catalog.items){const value=entry(item.reviewId);rows.push([item.reviewId,item.generatorVersion,item.seed??'',item.ruleId,value.status,value.failReasons.join(';'),value.comment,value.updatedAt??'']);}
+      const rows=[['problemId','generatorVersion','seed','ruleId','status','failReasons','comment','updatedAt','holdComment','holdUpdatedAt']];
+      for(const item of catalog.items){const value=entry(item.reviewId);rows.push([item.reviewId,item.generatorVersion,item.seed??'',item.ruleId,value.status,value.failReasons.join(';'),value.comment,value.updatedAt??'',value.hold?.comment??'',value.hold?.updatedAt??'']);}
       return rows.map(row=>row.map(quote).join(',')).join('\r\n');
     }
     function previewImport(raw){
@@ -70,7 +85,7 @@ window.LabReviewStorage=(()=>{
       for(const row of preview.conflicts)if(choices[row.id]==='import')data.reviews[row.id]=row.imported;
       if(save())return true;data=JSON.parse(before);return false;
     }
-    return {KEY,VERSION,CHECKS,FAIL_REASONS,get data(){return data;},get persistent(){return persistent;},get recovered(){return recovered;},get conflict(){return conflict;},entry,update,progress,save,exportData,exportCSV,previewImport,applyImport,rebuildQuarantine:()=>rebuildQuarantine(data,catalog)};
+    return {KEY,VERSION,CHECKS,FAIL_REASONS,get data(){return data;},get persistent(){return persistent;},get recovered(){return recovered;},get conflict(){return conflict;},entry,update,hold,progress,save,exportData,exportCSV,previewImport,applyImport,rebuildQuarantine:()=>rebuildQuarantine(data,catalog)};
   }
   return {KEY,VERSION,CHECKS,STATUSES,FAIL_REASONS,blank,sanitize,create,sameMeta};
 })();

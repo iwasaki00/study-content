@@ -14,13 +14,14 @@
     "questions.js": "8460e8832d3fc738d91957e04d1d42eea62680a56b80b048f496b6bbefc91867",
     "questions-extra.js": "396c95b05e6fd783464405b92755c6b189398d9626cb49ae15f2f65a5c73fa2b",
     "questions-v02.js": "a0a3f5bc2d818e18c4d9bffcfbf78ceef72a3d4583f51c05efd63382b4cab133",
-    "questions-v03.js": "53bc162161f84b752429036ce92552ee26766e28bf384d3498d458ba55a7a499",
+    "questions-v03.js": "f4711a63967fa39794e264d86ab826ca53abb78b705d556f9dbcfe38349ca65f",
     "generator.js": "949890e5f3f87526f93f1661d0da4d001493d587fe4e9ce922b82b68d8a7eb89",
     "generator-v07.js": "b33443985fad81cf9d2280c1d2423905c1e9a3655ff3caa27cb23f4662769fd3",
     "generator-v071.js": "73cfa513b55df47871ba79b23061a9cebb746a0e3a6e1339915b861cd2cd38ed",
+    "insights-content.js": "04cc900bf60b42d4cde8cf9e3e405aca44a0d21b66d3de63c535315a8f723c40",
     "review-catalog-v072.js": "10baaeb101dd75e2bacadeb9cdef7da6b54ed2ffb10ab9843db89ca5582af377",
-    "review-ui-v072.js": "e2fed14bff304525f2e766445167509d334a762cfbb3012dd12a935d3956129d",
-    "shapes.js": "26d73fbd766369b24d080792ba3eab25c85829eb3ed14731cf84d41c3331caf5",
+    "review-ui-v072.js": "75d95e7209b4e518bb9f6b0e592607f6afdc4468d593ddf4b1db63dbffdb4c15",
+    "shapes.js": "a07c6bfa76c2802e2a3a3efd24dddd2c9e8286f4f035b95770954e42cc5c2b34",
     "explanations.js": "786c12d6f9c76c9bba6a55e1ea17d556de0ca6f3cfc51da310c2ce012226db07",
     "compound-c-explanations.js": "e12fc2cdc2c90886a079b93f0f62104dca32365a320e635b3af20b44dc01a39b",
     "integration-ui-v080.js": "86e798c19cc6e3f0065fc427e5d22ca4d48fd447c4b7f10bb6e1d77cab5daf4f",
@@ -855,7 +856,7 @@
             "paint": "outline",
             "count": 0
           },
-          "feedback": "向きを逆にしています。次は時計回り180°です。"
+          "feedback": "この図は反時計回り90°の結果です。今回は180°回します。"
         },
         {
           "id": "d",
@@ -1487,7 +1488,8 @@
           "id": "a",
           "shape": {
             "kind": "beads",
-            "count": 2
+            "count": 2,
+            "frame": true
           },
           "feedback": "次に減らす数は３ではなく５です。"
         },
@@ -1495,7 +1497,8 @@
           "id": "b",
           "shape": {
             "kind": "beads",
-            "count": 1
+            "count": 1,
+            "frame": true
           },
           "feedback": "次に減らす数は４ではなく５です。"
         },
@@ -1503,7 +1506,8 @@
           "id": "c",
           "shape": {
             "kind": "beads",
-            "count": 4
+            "count": 4,
+            "frame": true
           },
           "feedback": "１つずつ減る規則ではありません。"
         },
@@ -1511,7 +1515,8 @@
           "id": "d",
           "shape": {
             "kind": "beads",
-            "count": 0
+            "count": 0,
+            "frame": true
           },
           "feedback": "この選択肢では、すべての規則がそろいません。"
         }
@@ -1579,6 +1584,7 @@
           "kind": "marks",
           "cells": [
             0,
+            1,
             4
           ],
           "mark": "circle"
@@ -1697,7 +1703,7 @@
             ],
             "mark": "circle"
           },
-          "feedback": "回す方向は時計回りです。"
+          "feedback": "左の図の印は含まれています。回転後の中央の図を合わせると、中段左が必要で、中段右と下段中央は余分です。"
         }
       ],
       "validation": {
@@ -1763,7 +1769,6 @@
           "kind": "marks",
           "cells": [
             0,
-            3,
             4
           ],
           "mark": "circle"
@@ -1780,7 +1785,6 @@
         {
           "kind": "marks",
           "cells": [
-            3,
             4,
             5
           ],
@@ -2065,7 +2069,7 @@
             ],
             "mark": "square"
           },
-          "feedback": "共通部分だけにせず、片方だけの印も残します。"
+          "feedback": "左上と中段左の印は合っています。上段中央（セル1）と下段左（セル6）が不足しています。セル番号は左上から0〜8です。"
         }
       ],
       "validation": {
@@ -2220,7 +2224,7 @@
             ],
             "mark": "circle"
           },
-          "feedback": "共通部分は合っています。回したあと右へ１マス動かします。"
+          "feedback": "印が2つなのは合っています。右へ1マス移した後は、上段中央と中段右に印が残ります。この図にはそのどちらもありません。"
         },
         {
           "id": "b",
@@ -2232,7 +2236,7 @@
             ],
             "mark": "circle"
           },
-          "feedback": "共通部分は合っています。時計回り90°のあと右へ移動です。"
+          "feedback": "共通部分を時計回り90°回した図と一致します。次に右へ1マス移し、右端は左端へ戻します。"
         },
         {
           "id": "c",
@@ -2258,7 +2262,7 @@
             ],
             "mark": "circle"
           },
-          "feedback": "片方だけの印は残しません。最初に共通部分に絞ります。"
+          "feedback": "中央と左下の共通の印は含まれています。共通しない左上と中段左にも印があり、回転と移動の後に残る上段中央と中段右が不足しています。"
         }
       ],
       "validation": {

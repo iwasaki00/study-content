@@ -94,6 +94,9 @@ window.LabShapes = (() => {
         return s.mark === 'square' ? `<rect ${attr} x="${x-7}" y="${y-7}" width="14" height="14" rx="1"/>` : `<circle ${attr} cx="${x}" cy="${y}" r="7"/>`;
       }).join('')}</g>`;
     }
+    if (s.kind === 'beads' && s.frame) {
+      content = '<rect class="bead-frame" x="10" y="16" width="80" height="68" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>' + content;
+    }
     // Four rows of beads extend below y=100. Reserve their real bounds so captions never cover them.
     const viewHeight=s.kind==='beads'&&!['line','arc'].includes(s.layout)?Math.max(100,Math.ceil((32+Math.floor((s.count-1)/4)*25+12)/10)*10):100;
     return `<svg class="shape kind-${s.kind} ${extra}" viewBox="0 0 100 ${viewHeight}" role="img" aria-label="${label(s)}">${content}</svg>`;

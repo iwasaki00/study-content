@@ -1,66 +1,41 @@
-# 固定16問 AI事前評価・Human Review資料 v0.9.0
+# 固定6問の修正・総合再検証 v0.9.0
 
-2026-12-03 JST。資料作成・自動検査完了。総合判定CONDITIONAL。Human Review最終承認ではありません。
+2026-12-04 JST。実装と自動検証は完了。総合判定は **CONDITIONAL**。人による承認、iPhone Safari実機の表示・操作、VoiceOver実機の確認は未実施。
 
-## 対象と履歴
+| 問題 | 修正前の問題 | 今回の修正と判定根拠 | 正解 |
+|---|---|---|---|
+| Q57 | 上2行は回転後の共通セルがなく、ORとXORを区別できなかった | 上段左にセル1を追加。上段はORで {0,1,2,4}、XORで {0,2,4} となる。盤面の上段出力は {0,1,2,4} | ② |
+| Q58 | 余分な回転・循環を含む候補も見本に合い、選択肢外を予測した | 上段の左図と出力からセル3を除去。OR→中央段抽出の各行の結果は {4,5}、{3,4}、{4,5}。別配置を予測した候補は除外された | ③ |
+| Q41 | 「向きを逆に」では③の角度を説明できなかった | ③は反時計回り90°。必要な180°との差を明記 | ② |
+| Q50 | ④の空白が表示欠落に見え得た | 全4択に同じ枠。④は印のない枠で、回答確定前に表示する文章は他と同じ選択肢番号のみ。読み上げ用の個数は各図形に設定 | ④ |
+| Q62 | ④が共通部分だけの結果だという説明を再現できなかった | 左上と中段左の印は一致。上段中央（セル1）と下段左（セル6）の不足を記述 | ② |
+| Q64 | ①を共通部分と誤認する説明があった | 下段はANDで {4,6}、回転で {0,4}、移動で {1,5}。①は個数、②は回転後の配置、④は共通セルを含む点が一致。各誤答に実際の差を説明 | ③ |
 
-review-catalog-v072.jsのFIXED_IDSとQUESTION-AUDIT-v0.5.1.mdのHuman Review16問を照合。実ユーザーChromeのhttp://127.0.0.1:8043 と http://localhost:8043 の review:v1 を読み取り専用ページで確認し、どちらも保存なし。直近の関連チャットも固定16問の次回レビュー予定と一致。既知の承認済み問題を追加していません。他オリジン・他端末・他ブラウザの保存は未確認であり、世界全体の未承認を断定しません。通常使用URLはユーザーへ照会しましたが回答未受領です。保存状態・履歴・判定・移行処理は変更していません。
+セル番号は左上から0〜8。Q57の④も逆回転とは断定せず、不足と余分な印で説明する。
 
-## 判定表
+OR／AND／XOR、先行回転、結果の回転・循環・中央段抽出と適用順を含む756候補を各盤面で再検査。Q57はORの同値な2表現のみ適合し、両方が②を予測。Q58の適合6候補はすべて③を予測。任意の規則まで一意とは証明しない。修正前の資料と比較し、対象6問の正解ID、4択のIDと図形の意味が一致。Q50の枠は表示用。既存の回答は問題ID・選択肢IDで引き続き読み込める。
 
-以下はAIによる検査範囲内の判定です。PASSもHuman Review件数に加えません。
+固定問題の誤答文は `questions-v03.js` に集約。通常アプリと統合レビューは固定定義と `insights-content.js` を同順に読み込んでからカタログを作成し、共通の `LabExplanations.render` でSTEPを表示。生成問題の定義・規則、保存処理とスキーマは変更対象外。
 
-| ID | 規則 | 正解 | AI事前評価 | 根拠・残件 |
-|---|---|---|---|---|
-| Q08 | 回転と反転が交互 | 3 | PASS | 検査範囲内で、独立計算・設定正解・異なる4択が一致。人による自然さ・難易度は未承認。 |
-| Q14 | 増分が１ずつ大きくなる | 2 | PASS | 検査範囲内で、独立計算・設定正解・異なる4択が一致。人による自然さ・難易度は未承認。 |
-| Q28 | 時計回り90°と反時計回り45°が交互 | 3 | PASS | 検査範囲内で、独立計算・設定正解・異なる4択が一致。人による自然さ・難易度は未承認。 |
-| Q30 | 右へ１・左へ２を交互 | 3 | PASS | 検査範囲内で、独立計算・設定正解・異なる4択が一致。人による自然さ・難易度は未承認。 |
-| Q31 | ３つ増え・１つ減る | 2 | PASS | 検査範囲内で、独立計算・設定正解・異なる4択が一致。人による自然さ・難易度は未承認。 |
-| Q32 | １つ増え・２つ減る | 4 | PASS | 検査範囲内で、独立計算・設定正解・異なる4択が一致。人による自然さ・難易度は未承認。 |
-| Q41 | 90°と180°を交互に | 2 | CONDITIONAL | 選択肢3は角度違いだが「向きを逆」と説明。180°は回転方向を逆にしても同じ結果になるため文意を要確認。 |
-| Q42 | 右135°・左90°を交互に | 3 | PASS | 検査範囲内で、独立計算・設定正解・異なる4択が一致。人による自然さ・難易度は未承認。 |
-| Q43 | 左回転と左右反転を交互に | 3 | PASS | 検査範囲内で、独立計算・設定正解・異なる4択が一致。人による自然さ・難易度は未承認。 |
-| Q46 | ３つの向きの周期 | 3 | PASS | 検査範囲内で、独立計算・設定正解・異なる4択が一致。人による自然さ・難易度は未承認。 |
-| Q47 | 右１・右２・左１の周期 | 3 | PASS | 検査範囲内で、独立計算・設定正解・異なる4択が一致。人による自然さ・難易度は未承認。 |
-| Q50 | 減る幅が１ずつ大きくなる | 4 | CONDITIONAL | 0個が空欄選択肢として表示。描画欠落と誤解しないか人の確認が必要。 |
-| Q57 | ２番目を回してから重ねる | 2 | CONDITIONAL | 上2行では先行回転後の入力が非重複のためORとXORが区別不能。下段OR=[2,3,6]、XOR=[3,6]（内部0始まり）。XORの予測は選択肢外。情報不足の優先確認。 |
-| Q58 | 集めて中央の段だけ残す | 3 | CONDITIONAL | 最小操作数ではOR→中央段抽出が同じ正解を与える。より多い回転・循環を許すと選択肢外の別予測あり。自然さは未判定。 |
-| Q62 | 印を集めて右へ送る | 2 | CONDITIONAL | 通常アプリと統合レビューで選択肢4の誤答文が不一致。 |
-| Q64 | 共通の印を回して送る | 3 | CONDITIONAL | 通常アプリと統合レビューで選択肢1・4の誤答文が不一致。旧レビューの「共通部分は合っています」は選択肢1のセル集合と一致しない。 |
+| 検証 | 結果 |
+|---|---|
+| 修正案の検証スクリプト | 756候補／盤面、6問の正解・重複・修正前データ比較、Q57のOR／XOR、Q58の全行、Q62／Q64の差分を照合。PASS |
+| 固定64問・学習保存 | `verify-v080.cjs` 1,308チェックと固定監査766件。全64問の定義・採点、旧スキーマ、保存・途中再開。PASS |
+| 生成8,000問 | `verify-v071.cjs` 単一5,000＋複合3,000、125,921アサーション。PASS。TYPE Cは既存の実験扱い |
+| Chromium／WebKit 320・375・390・430px | 本番の通常画面と統合レビューで回答前48組と、27 STEPの開始・途中・終了648組を比較。正解の非表示、誤答文、正解、図形・動き、はみ出しを照合。PASS |
+| 既存の表示回帰 | 64問の解説1,456組、回転248組、集合演算416組。文字と図形の重なり・横方向の欠け・回転の開始／中間／終了・演算表示を確認。PASS |
+| レビュー機能 | `verify-v072.cjs` 34件、`verify-v090.cjs` 276件。保存互換・JSON・競合・品質ゲート。PASS |
+| 配布資料 | 固定16問版228枚、重点26問版184枚。リンク・画像・定義を検証。対象6問の正解非表示画像と27 STEPの修正前後を収録 |
 
-## 検出問題と分類
+## 修正前後の画像
 
-1. Q57【問題品質・情報不足疑い】上2行の先行回転後の入力に共通セルがなく、ORとXORの双方が成立。下段は共通セル2があるためORは[2,3,6]、XORは[3,6]。後者は4択にないが、選択肢からの逆算なしに演算を確定できない。正解変更や改題は実施せず、人の優先判断へ残す。
-2. Q58【問題品質・複雑な代替候補】最小操作数では指定正解に一致。余分な回転・循環を含む複雑な候補は別の配置[3,5]を予測。選択肢にはない。自然さを自動的に断定せず、要検討として候補パラメータをJSONへ記録。
-3. Q41【誤答文・Low】180°の逆回りという読み方では選択肢3を説明できない。角度違いとの文意の区別を要確認。
-4. Q50【表示理解・未確定】0個の選択肢はSVG自体が空白。アクセシブル名は0個を伝えるが、視覚的な表示欠落と誤解しないかは人の確認が必要。欠陥確定とはしない。
-5. Q57/Q62/Q64【レビュー環境・Medium】統合レビューはinsights-content.jsを読み込まないため、通常アプリの改善済み誤答文と相違。Q43の反転、Q57〜Q64の一部の演出も通常アプリと差がある。新しいSTEP資料は通常アプリの実際のLabExplanations描画を使用し、旧レビューの表示を修正・上書きしていない。
+[固定16問の目次](index.html) ／ [前回の調査記録](before-fixes/REPORT.md)
 
-設定規則から独立に計算した正解は16/16一致。四択の図形重複・正解と同一の誤答0件。検査範囲内で別の選択肢に到達する候補0件。ただしQ57のような選択肢外の別解を除外して一意性を主張しない。有限の例から考えられるあらゆる規則は証明対象外。自動監査のPASSでこれらの内容判断を押し切らない。
-
-## 検査方法と記録
-
-assessment.json/manifest.jsonに各問の種別、問題文、盤面、4択の実データ、設定正解、独立計算、ruleFamily、候補規則、各STEPの文と計算、検出理由を記録。非対称な旗は8頂点を独立座標計算。個数/位置は観測差分から周期・増分等差・循環あり/なしを推論。集合は9セル真理値、先行回転/集合演算/回転/循環/抽出と処理順を別実装で評価。設定正解は候補計算後に照合。推論過程は生成器・LabShapesの変換を使わない。図の描画だけ実アプリを使用。
-
-全16問の問題画像はAIでも視認。4枚の代表STEP/誤答画像も視認。全アニメーションの自然さを人間が確認したとは扱わない。
-
-## 自動検証
-
-- 独立監査：86チェック。16問の解答と4択、観測例・STEP変換。
-- Chromium/WebKit、320/375/390/430px：52STEP×3時点×8環境=1,248件。セル結果・反転の開始/中間/終了、文字/図形の重なり、横方向の欠け・スクロール検査。問題画面は16×8=128件、正解非漏洩・4択・44pxの選択領域。
-- verify-fixed-review-v090.cjs：4,121チェック、228 PNGのCRC/展開/解像度/リンク、定義ハッシュ、16ID・52STEP、正解/図形照合。
-- 既存回帰：verify-v080.cjs 1,308＋既存監査766、固定64問と全学習ロジック/旧保存。verify-v072.cjs 34チェック、106登録/旧レビュー/JSON/競合。
-- 既存ブラウザ回帰：verify-explanation-layout.cjs 1,456段階・幅、verify-rotation-display.cjs 248回転段階・幅、verify-set-operation-labels.cjs 416段階・幅。すべてPASS。
-
-自動検査は既知の整合性を確認したもの。Q57の問題品質やQ41の文意を承認した結果ではない。実ユーザーの保存に書かず、使い捨てブラウザでは保存APIを禁止した。
-
-## 出力・利用方法
-
-[目次](index.html)を開き、最初はquestions/の16枚だけで解く。その後Bを開いてSTEP解説52枚、誤答比較16枚、アニメーション144枚と照合。PNG計228枚、原寸解像度は問題1120px、STEP/比較1048px、動き約732px（390px画面・DPR2）。12問の連続列を3×3へ改変していない。元の番号付き3列配置を維持。ZIP名はfixed-review-package-v0.9.0.zip。セルはJSON/比較画像のcells欄が0始まり、位置も内部値のまま。図そのものは既存描画を使用。
-
-## 未確認・変更ファイル
-
-Human Reviewの新規承認0件。iPhone Safari実機とVoiceOver実機は別々に未確認。実機の長押し/ピンチ/背景復帰/読み上げと、体感難易度・解説の納得感を人が確認する必要あり。
-
-追加：audit-fixed-review-v090.cjs、build-fixed-review-v090.cjs、finalize-fixed-review-v090.cjs、verify-fixed-review-v090.cjs、fixed-review-package-v0.9.0/（history.html、AI評価JSON、manifest、目次、手順、本記録、画像、検証JSON）、同ZIP。README/VALIDATIONへ導線追加。既存回帰の結果JSON・画面例更新。問題/正解/生成器/アプリ表示/保存処理/レビュー判定は変更なし。commit/push/公開なし。
+| 問題 | 正解非表示 | 解説STEP | 誤答比較 |
+|---|---|---|---|
+| Q41 | [修正前](before-fixes/questions/Q41.png) ／ [修正後](questions/Q41.png) | 1 [前](before-fixes/explanations/Q41-step-01.png) / [後](explanations/Q41-step-01.png) ・ 2 [前](before-fixes/explanations/Q41-step-02.png) / [後](explanations/Q41-step-02.png) ・ 3 [前](before-fixes/explanations/Q41-step-03.png) / [後](explanations/Q41-step-03.png) | [前](before-fixes/comparisons/Q41.png) ／ [後](comparisons/Q41.png) |
+| Q50 | [修正前](before-fixes/questions/Q50.png) ／ [修正後](questions/Q50.png) | 1 [前](before-fixes/explanations/Q50-step-01.png) / [後](explanations/Q50-step-01.png) ・ 2 [前](before-fixes/explanations/Q50-step-02.png) / [後](explanations/Q50-step-02.png) | [前](before-fixes/comparisons/Q50.png) ／ [後](comparisons/Q50.png) |
+| Q57 | [修正前](before-fixes/questions/Q57.png) ／ [修正後](questions/Q57.png) | 1 [前](before-fixes/explanations/Q57-step-01.png) / [後](explanations/Q57-step-01.png) ・ 2 [前](before-fixes/explanations/Q57-step-02.png) / [後](explanations/Q57-step-02.png) ・ 3 [前](before-fixes/explanations/Q57-step-03.png) / [後](explanations/Q57-step-03.png) ・ 4 [前](before-fixes/explanations/Q57-step-04.png) / [後](explanations/Q57-step-04.png) ・ 5 [前](before-fixes/explanations/Q57-step-05.png) / [後](explanations/Q57-step-05.png) | [前](before-fixes/comparisons/Q57.png) ／ [後](comparisons/Q57.png) |
+| Q58 | [修正前](before-fixes/questions/Q58.png) ／ [修正後](questions/Q58.png) | 1 [前](before-fixes/explanations/Q58-step-01.png) / [後](explanations/Q58-step-01.png) ・ 2 [前](before-fixes/explanations/Q58-step-02.png) / [後](explanations/Q58-step-02.png) ・ 3 [前](before-fixes/explanations/Q58-step-03.png) / [後](explanations/Q58-step-03.png) ・ 4 [前](before-fixes/explanations/Q58-step-04.png) / [後](explanations/Q58-step-04.png) ・ 5 [前](before-fixes/explanations/Q58-step-05.png) / [後](explanations/Q58-step-05.png) | [前](before-fixes/comparisons/Q58.png) ／ [後](comparisons/Q58.png) |
+| Q62 | [修正前](before-fixes/questions/Q62.png) ／ [修正後](questions/Q62.png) | 1 [前](before-fixes/explanations/Q62-step-01.png) / [後](explanations/Q62-step-01.png) ・ 2 [前](before-fixes/explanations/Q62-step-02.png) / [後](explanations/Q62-step-02.png) ・ 3 [前](before-fixes/explanations/Q62-step-03.png) / [後](explanations/Q62-step-03.png) ・ 4 [前](before-fixes/explanations/Q62-step-04.png) / [後](explanations/Q62-step-04.png) ・ 5 [前](before-fixes/explanations/Q62-step-05.png) / [後](explanations/Q62-step-05.png) | [前](before-fixes/comparisons/Q62.png) ／ [後](comparisons/Q62.png) |
+| Q64 | [修正前](before-fixes/questions/Q64.png) ／ [修正後](questions/Q64.png) | 1 [前](before-fixes/explanations/Q64-step-01.png) / [後](explanations/Q64-step-01.png) ・ 2 [前](before-fixes/explanations/Q64-step-02.png) / [後](explanations/Q64-step-02.png) ・ 3 [前](before-fixes/explanations/Q64-step-03.png) / [後](explanations/Q64-step-03.png) ・ 4 [前](before-fixes/explanations/Q64-step-04.png) / [後](explanations/Q64-step-04.png) ・ 5 [前](before-fixes/explanations/Q64-step-05.png) / [後](explanations/Q64-step-05.png) ・ 6 [前](before-fixes/explanations/Q64-step-06.png) / [後](explanations/Q64-step-06.png) ・ 7 [前](before-fixes/explanations/Q64-step-07.png) / [後](explanations/Q64-step-07.png) | [前](before-fixes/comparisons/Q64.png) ／ [後](comparisons/Q64.png) |
