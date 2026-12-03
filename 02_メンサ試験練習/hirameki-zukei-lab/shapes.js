@@ -98,5 +98,9 @@ window.LabShapes = (() => {
     const viewHeight=s.kind==='beads'&&!['line','arc'].includes(s.layout)?Math.max(100,Math.ceil((32+Math.floor((s.count-1)/4)*25+12)/10)*10):100;
     return `<svg class="shape kind-${s.kind} ${extra}" viewBox="0 0 100 ${viewHeight}" role="img" aria-label="${label(s)}">${content}</svg>`;
   }
-  return { svg, label, setResult, rotateMarks };
+  function operationLabel(operation){
+    const labels={union:{symbol:'∪',code:'OR',name:'和集合'},or:{symbol:'∪',code:'OR',name:'和集合'},intersection:{symbol:'∩',code:'AND',name:'共通部分'},and:{symbol:'∩',code:'AND',name:'共通部分'},xor:{symbol:'⊕',code:'XOR',name:'片方だけ'}};
+    return labels[operation]||{symbol:'?',code:'未設定',name:'演算を確認'};
+  }
+  return { svg, label, setResult, rotateMarks, operationLabel };
 })();

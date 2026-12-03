@@ -4,6 +4,8 @@ window.LabExplanations = (() => {
   const answer = q => q.choices.find(c => c.id === q.answerId).shape;
   const value = (q, index) => index === 'answer' ? answer(q) : q.board[index];
   const tile = (s, caption = '') => `<div class="demo-tile">${svg(s)}${caption ? `<span>${caption}</span>` : ''}</div>`;
+  const setLabel=op=>{const a=window.LabShapes.operationLabel(op);return `<p class="set-operation-label">${a.symbol} ${a.code}（${a.name}）</p>`;};
+  const setSymbol=op=>{const a=window.LabShapes.operationLabel(op);return `<b class="set-operator" aria-label="${a.code}、${a.name}">${a.symbol}</b>`;};
   const rotationDegrees={cw:90,ccw:-90,half:180,ccw45:-45,cw135:135};
   function turnTile(s,t,degrees,whole=true){
     const caption=`${degrees<0?'反時計回り':'時計回り'}${Math.abs(degrees)}°`;
@@ -44,7 +46,7 @@ window.LabExplanations = (() => {
       if(explanation.stage==='pre')return `<div class="demo recipe-demo">${tile(inputs[1],'２番目だけ')}<b>↻</b>${tile(prepared[1],'時計回り90°')}</div>`;
       if(explanation.stage==='rotate')return `<div class="demo recipe-demo">${tile(merged,'重ねた結果')}<b>↻</b>${tile(rotated,'時計回り90°')}</div>`;
       if(['post','shift'].includes(explanation.stage))return `<div class="demo recipe-demo">${tile(rotated,'変化する前')}<b>→</b>${tile(result,r.keep?'中央の段だけ':'右へ１マス')}</div>`;
-      return `<div class="demo recipe-demo">${prepared.map((s,i)=>tile(s,`入力${i+1}`)).join('<b>＋</b>')}<b>＝</b>${tile(merged,'残る印')}</div>`;
+      return `<div class="set-explanation" data-set-operation="${r.operation}">${setLabel(r.operation)}<div class="demo recipe-demo">${prepared.map((s,i)=>tile(s,`入力${i+1}`)).join(setSymbol(r.operation))}<b>＝</b>${tile(merged,'残る印')}</div></div>`;
     }
     if (explanation.demo === 'rotation') {
       const source = q.practice ? q.board.slice(0,3) : q.board.slice(0,2);
@@ -68,7 +70,7 @@ window.LabExplanations = (() => {
       const a = q.board[explanation.row*3], b = q.board[explanation.row*3+1];
       const result = setResult(a,b,explanation.operation);
       const common = a.cells.filter(i => b.cells.includes(i));
-      return `<div class="overlap-demo operation-${explanation.operation}"><div class="overlap-stage" aria-label="２つの図を重ねて印を残す動き">${svg(a,'layer layer-a',common)}${svg(b,'layer layer-b',common)}${svg(result,'layer layer-result')}</div><p class="demo-caption">${explanation.operation==='xor'?'重なった印だけが消える':explanation.operation==='intersection'?'共通の印だけが残る':'片方だけの印も、共通の印も残る'}</p><div class="demo overlap-static">${tile(a,'左の図')}<b>＋</b>${tile(b,'中央の図')}<b>＝</b>${tile(result,'重ねた結果')}</div></div>`;
+      return `<div class="overlap-demo operation-${explanation.operation}" data-set-operation="${explanation.operation}">${setLabel(explanation.operation)}<div class="overlap-stage" aria-label="２つの図を重ねて印を残す動き">${svg(a,'layer layer-a',common)}${svg(b,'layer layer-b',common)}${svg(result,'layer layer-result')}</div><p class="demo-caption">${explanation.operation==='xor'?'重なった印だけが消える':explanation.operation==='intersection'?'共通の印だけが残る':'片方だけの印も、共通の印も残る'}</p><div class="demo overlap-static">${tile(a,'左の図')}${setSymbol(explanation.operation)}${tile(b,'中央の図')}<b>＝</b>${tile(result,'重ねた結果')}</div></div>`;
     }
     if (explanation.demo === 'set-rotation') {
       const merged = setResult(q.board[6],q.board[7],q.operation||'union');

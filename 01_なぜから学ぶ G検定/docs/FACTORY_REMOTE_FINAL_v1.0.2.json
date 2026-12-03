@@ -1,0 +1,29 @@
+{
+  "checkedAt": "2026-12-03",
+  "url": "https://iwasaki00.github.io/study-content/01_%E3%81%AA%E3%81%9C%E3%81%8B%E3%82%89%E5%AD%A6%E3%81%B6%20G%E6%A4%9C%E5%AE%9A/app/",
+  "status": 200,
+  "scripts": [
+    {
+      "src": "https://iwasaki00.github.io/study-content/01_%E3%81%AA%E3%81%9C%E3%81%8B%E3%82%89%E5%AD%A6%E3%81%B6%20G%E6%A4%9C%E5%AE%9A/app/assets/index-CQYlzc0p.js",
+      "status": 200,
+      "versions": [
+        "v1.0.2"
+      ],
+      "v102Images": [
+        {
+          "name": "transport-records-v102",
+          "present": true
+        },
+        {
+          "name": "transport-routes-v102",
+          "present": true
+        },
+        {
+          "name": "shipping-complete-v102",
+          "present": true
+        }
+      ]
+    }
+  ],
+  "cacheName": "why-g-f52ce6caad8f"
+}

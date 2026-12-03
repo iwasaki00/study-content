@@ -1,0 +1,1678 @@
+{
+  "result": "PASS",
+  "results": [
+    {
+      "engine": "chromium",
+      "width": 320,
+      "fixed": [
+        {
+          "id": "Q15",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q15",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q16",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q16",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q17",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q17",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q18",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q18",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q19",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q19",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q20",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q20",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q24",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q33",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q33",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q34",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q34",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q35",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q35",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q36",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q36",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q40",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q53",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q53",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q54",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q54",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q55",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q55",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q56",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q56",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q56",
+          "step": 3,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q56",
+          "step": 4,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q57",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q57",
+          "step": 4,
+          "operation": "union"
+        },
+        {
+          "id": "Q58",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q58",
+          "step": 3,
+          "operation": "union"
+        },
+        {
+          "id": "Q62",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q62",
+          "step": 3,
+          "operation": "union"
+        },
+        {
+          "id": "Q64",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q64",
+          "step": 4,
+          "operation": "intersection"
+        }
+      ],
+      "generated": 12,
+      "failures": [],
+      "result": "PASS"
+    },
+    {
+      "engine": "chromium",
+      "width": 375,
+      "fixed": [
+        {
+          "id": "Q15",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q15",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q16",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q16",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q17",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q17",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q18",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q18",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q19",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q19",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q20",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q20",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q24",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q33",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q33",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q34",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q34",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q35",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q35",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q36",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q36",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q40",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q53",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q53",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q54",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q54",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q55",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q55",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q56",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q56",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q56",
+          "step": 3,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q56",
+          "step": 4,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q57",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q57",
+          "step": 4,
+          "operation": "union"
+        },
+        {
+          "id": "Q58",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q58",
+          "step": 3,
+          "operation": "union"
+        },
+        {
+          "id": "Q62",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q62",
+          "step": 3,
+          "operation": "union"
+        },
+        {
+          "id": "Q64",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q64",
+          "step": 4,
+          "operation": "intersection"
+        }
+      ],
+      "generated": 12,
+      "failures": [],
+      "result": "PASS"
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "fixed": [
+        {
+          "id": "Q15",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q15",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q16",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q16",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q17",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q17",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q18",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q18",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q19",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q19",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q20",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q20",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q24",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q33",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q33",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q34",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q34",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q35",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q35",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q36",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q36",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q40",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q53",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q53",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q54",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q54",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q55",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q55",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q56",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q56",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q56",
+          "step": 3,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q56",
+          "step": 4,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q57",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q57",
+          "step": 4,
+          "operation": "union"
+        },
+        {
+          "id": "Q58",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q58",
+          "step": 3,
+          "operation": "union"
+        },
+        {
+          "id": "Q62",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q62",
+          "step": 3,
+          "operation": "union"
+        },
+        {
+          "id": "Q64",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q64",
+          "step": 4,
+          "operation": "intersection"
+        }
+      ],
+      "generated": 12,
+      "failures": [],
+      "result": "PASS"
+    },
+    {
+      "engine": "chromium",
+      "width": 430,
+      "fixed": [
+        {
+          "id": "Q15",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q15",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q16",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q16",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q17",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q17",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q18",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q18",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q19",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q19",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q20",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q20",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q24",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q33",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q33",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q34",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q34",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q35",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q35",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q36",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q36",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q40",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q53",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q53",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q54",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q54",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q55",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q55",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q56",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q56",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q56",
+          "step": 3,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q56",
+          "step": 4,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q57",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q57",
+          "step": 4,
+          "operation": "union"
+        },
+        {
+          "id": "Q58",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q58",
+          "step": 3,
+          "operation": "union"
+        },
+        {
+          "id": "Q62",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q62",
+          "step": 3,
+          "operation": "union"
+        },
+        {
+          "id": "Q64",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q64",
+          "step": 4,
+          "operation": "intersection"
+        }
+      ],
+      "generated": 12,
+      "failures": [],
+      "result": "PASS"
+    },
+    {
+      "engine": "webkit",
+      "width": 320,
+      "fixed": [
+        {
+          "id": "Q15",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q15",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q16",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q16",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q17",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q17",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q18",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q18",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q19",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q19",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q20",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q20",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q24",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q33",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q33",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q34",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q34",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q35",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q35",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q36",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q36",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q40",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q53",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q53",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q54",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q54",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q55",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q55",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q56",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q56",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q56",
+          "step": 3,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q56",
+          "step": 4,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q57",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q57",
+          "step": 4,
+          "operation": "union"
+        },
+        {
+          "id": "Q58",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q58",
+          "step": 3,
+          "operation": "union"
+        },
+        {
+          "id": "Q62",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q62",
+          "step": 3,
+          "operation": "union"
+        },
+        {
+          "id": "Q64",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q64",
+          "step": 4,
+          "operation": "intersection"
+        }
+      ],
+      "generated": 12,
+      "failures": [],
+      "result": "PASS"
+    },
+    {
+      "engine": "webkit",
+      "width": 375,
+      "fixed": [
+        {
+          "id": "Q15",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q15",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q16",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q16",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q17",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q17",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q18",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q18",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q19",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q19",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q20",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q20",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q24",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q33",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q33",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q34",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q34",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q35",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q35",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q36",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q36",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q40",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q53",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q53",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q54",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q54",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q55",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q55",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q56",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q56",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q56",
+          "step": 3,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q56",
+          "step": 4,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q57",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q57",
+          "step": 4,
+          "operation": "union"
+        },
+        {
+          "id": "Q58",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q58",
+          "step": 3,
+          "operation": "union"
+        },
+        {
+          "id": "Q62",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q62",
+          "step": 3,
+          "operation": "union"
+        },
+        {
+          "id": "Q64",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q64",
+          "step": 4,
+          "operation": "intersection"
+        }
+      ],
+      "generated": 12,
+      "failures": [],
+      "result": "PASS"
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "fixed": [
+        {
+          "id": "Q15",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q15",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q16",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q16",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q17",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q17",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q18",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q18",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q19",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q19",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q20",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q20",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q24",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q33",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q33",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q34",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q34",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q35",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q35",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q36",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q36",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q40",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q53",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q53",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q54",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q54",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q55",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q55",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q56",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q56",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q56",
+          "step": 3,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q56",
+          "step": 4,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q57",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q57",
+          "step": 4,
+          "operation": "union"
+        },
+        {
+          "id": "Q58",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q58",
+          "step": 3,
+          "operation": "union"
+        },
+        {
+          "id": "Q62",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q62",
+          "step": 3,
+          "operation": "union"
+        },
+        {
+          "id": "Q64",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q64",
+          "step": 4,
+          "operation": "intersection"
+        }
+      ],
+      "generated": 12,
+      "failures": [],
+      "result": "PASS"
+    },
+    {
+      "engine": "webkit",
+      "width": 430,
+      "fixed": [
+        {
+          "id": "Q15",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q15",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q16",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q16",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q17",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q17",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q18",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q18",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q19",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q19",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q20",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q20",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q24",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q33",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q33",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q34",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q34",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q35",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q35",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q36",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q36",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q40",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q53",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q53",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q54",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q54",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q55",
+          "step": 1,
+          "operation": "xor"
+        },
+        {
+          "id": "Q55",
+          "step": 2,
+          "operation": "xor"
+        },
+        {
+          "id": "Q56",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q56",
+          "step": 2,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q56",
+          "step": 3,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q56",
+          "step": 4,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q57",
+          "step": 2,
+          "operation": "union"
+        },
+        {
+          "id": "Q57",
+          "step": 4,
+          "operation": "union"
+        },
+        {
+          "id": "Q58",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q58",
+          "step": 3,
+          "operation": "union"
+        },
+        {
+          "id": "Q62",
+          "step": 1,
+          "operation": "union"
+        },
+        {
+          "id": "Q62",
+          "step": 3,
+          "operation": "union"
+        },
+        {
+          "id": "Q64",
+          "step": 1,
+          "operation": "intersection"
+        },
+        {
+          "id": "Q64",
+          "step": 4,
+          "operation": "intersection"
+        }
+      ],
+      "generated": 12,
+      "failures": [],
+      "result": "PASS"
+    }
+  ],
+  "deviceTest": false
+}

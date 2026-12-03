@@ -32,7 +32,8 @@ window.LabGeneratorUI=(()=>{
       if(group==='overlay'||group==='compound-c'){
         const offset=step<3?0:6,result=step<3?q.board[2]:correct.shape;
         const first=group==='compound-c'&&step>=1?window.LabShapes.svg({...q.board[offset],cells:window.LabGenerator.transforms.rotateCells(q.board[offset].cells,q.parameters.rotation)}):svg(q.board[offset]);
-        demo=`<div class="generator-demo overlay-demo gen-${e.motion||e.focus}" aria-label="${group==='compound-c'?'左を回転してから中央と重ねる':'2つの図形を重ねる'}説明図">${first}<span aria-hidden="true">＋</span>${svg(q.board[offset+1])}<span aria-hidden="true">→</span>${svg(result)}</div>`;
+        const op=window.LabShapes.operationLabel(q.parameters.operation);
+        demo=`<div class="set-explanation" data-set-operation="${q.parameters.operation}"><p class="set-operation-label">${op.symbol} ${op.code}（${op.name}）</p><div class="generator-demo overlay-demo gen-${e.motion||e.focus}" aria-label="${group==='compound-c'?'左を回転してから中央と重ねる':'2つの図形を重ねる'}説明図">${first}<span class="set-operator" aria-label="${op.code}、${op.name}">${op.symbol}</span>${svg(q.board[offset+1])}<span aria-hidden="true">→</span>${svg(result)}</div></div>`;
       }else{
         const source=q.board[q.parameters.axis==='horizontal'?6:2],target=step>=3?correct.shape:q.board[q.parameters.axis==='horizontal'?7:5];
         const operation=group==='reflection'?(q.parameters.mirrorAxis==='x'?'│ 左右反転':'─ 上下反転'):group==='movement'?`→ ${q.parameters.amount}マス`:'＋ 規則';

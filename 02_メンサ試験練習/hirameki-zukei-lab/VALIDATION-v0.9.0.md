@@ -1,5 +1,7 @@
 # v0.9.0 RELEASE READINESS 検証記録
 
+追補：[Q64ほかのAND／OR／XORの記号・名称とブラウザ回帰](SET-OPERATORS-FIX-v0.9.0.md)。問題・正解・生成ルール・保存・Human Review判定は変更していません。
+
 追補：[Q41・Q42・Q28ほかの回転前後・角度・アニメーション検証](ROTATION-FIX-v0.9.0.md)。問題・正解・保存データ・Human Review判定は変更していません。
 
 追補：[Q14・Q30の表示修正と全64問の解説レイアウト検査](DISPLAY-FIX-v0.9.0.md)。問題・正解・学習記録は変更していません。

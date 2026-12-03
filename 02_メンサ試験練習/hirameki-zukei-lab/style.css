@@ -95,6 +95,8 @@
 .next-question { margin-top:26px; }
 .demo-tile { flex:1; min-width:0; text-align:center; display:flex; flex-direction:column; align-items:center; gap:8px; }
 .demo-tile .shape { margin:auto; }
+.set-operation-label { text-align:center; font-size:.8125rem; font-weight:700; margin:12px 0 4px; }
+.demo .set-operator,.generator-demo .set-operator { flex:none; font-size:1.15rem; line-height:1.2; }
 .demo div>span,.rotation-pair>span { font-size:.75rem; }
 .demo .shape { max-width:90px; }
 .only-inner .outer { opacity:0; }

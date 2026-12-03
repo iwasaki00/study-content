@@ -1,0 +1,37 @@
+{
+  "checkedAt": "2026-12-03",
+  "url": "https://iwasaki00.github.io/study-content/01_なぜから学ぶ%20G検定/app/",
+  "serviceWorkers": "blocked to inspect current public origin",
+  "scenes": [
+    {
+      "mode": "records",
+      "revision": "1.0.2",
+      "src": "./illustrations/l003/transport-records-v102.png",
+      "status": 200,
+      "sha256": "5a2240ab4a6eefb68ffb9a59546eb68e3c383f665b131a9836b20aa56cf1da47",
+      "matchesLocalFile": true,
+      "images": 1,
+      "svgOrCanvasInBackground": 0
+    },
+    {
+      "mode": "routes",
+      "revision": "1.0.2",
+      "src": "./illustrations/l003/transport-routes-v102.png",
+      "status": 200,
+      "sha256": "1a8318fadf4f49bc1765b0080cd88eed42248797b49d18c8fa9f8dcba6b0cb30",
+      "matchesLocalFile": true,
+      "images": 1,
+      "svgOrCanvasInBackground": 0
+    },
+    {
+      "mode": "ending",
+      "revision": "1.0.2",
+      "src": "./illustrations/l003/shipping-complete-v102.png",
+      "status": 200,
+      "sha256": "531df1edaab3dae8d19e59edcd17e67cdc8b76eb4eea9852adb7d7a53c4f6ccb",
+      "matchesLocalFile": true,
+      "images": 1,
+      "svgOrCanvasInBackground": 0
+    }
+  ]
+}

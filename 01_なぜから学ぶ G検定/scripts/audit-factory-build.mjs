@@ -11,6 +11,6 @@ const js=walk('dist/assets').filter(f=>f.endsWith('.js')).map(f=>readFileSync(f,
 const names=['transport-records-v102','transport-routes-v102','shipping-complete-v102'];
 const images=names.map(name=>{const file=`public/illustrations/l003/${name}.png`,bytes=readFileSync(file);return{file,width:bytes.readUInt32BE(16),height:bytes.readUInt32BE(20),bytes:bytes.length,sha256:hash(bytes),referencedInJavaScript:js.includes(name),cached:assets.includes(`./illustrations/l003/${name}.png`)}});
 const oldNames=['transport-records','transport-routes','shipping-complete'];
-const result={version:'1.0.2',checkedAt:'2026-11-30',files:a.size,identical:!mismatch.length,mismatch,cacheName:sw.match(/const CACHE="([^"]+)"/)[1],cacheAssets:assets.length,missing,images,oldRasterNamesReferenced:oldNames.filter(n=>js.includes(`"${n}"`)),legacyFactoryVectorPath:js.includes('M35 147h205l145-70h170M240 147l145 87h170')};
+const result={version:'1.0.2',checkedAt:'2026-12-03',files:a.size,identical:!mismatch.length,mismatch,cacheName:sw.match(/const CACHE="([^"]+)"/)[1],cacheAssets:assets.length,missing,images,oldRasterNamesReferenced:oldNames.filter(n=>js.includes(`"${n}"`)),legacyFactoryVectorPath:js.includes('M35 147h205l145-70h170M240 147l145 87h170')};
 writeFileSync('docs/FACTORY_BUILD_AUDIT_v1.0.2.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));
 if(mismatch.length||missing.length||images.some(i=>!i.cached||!i.referencedInJavaScript)||result.oldRasterNamesReferenced.length||result.legacyFactoryVectorPath)process.exitCode=1;

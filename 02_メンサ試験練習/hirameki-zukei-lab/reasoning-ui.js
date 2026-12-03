@@ -52,7 +52,7 @@ window.LabReasoningUI=(()=>{
     function evidence(question,checks){
       return checks.map(c=>{
         const example=c.evidence.find(e=>!e.match&&e.target>=3)||c.evidence.find(e=>!e.match)||c.evidence.at(-1);
-        return `<article class="r-evidence ${c.holds?'holds':'fails'}"><h3>${c.holds?'✓ 見本で成立':'× 一致しない組があります'}</h3><p>${c.label} · ${c.passed} / ${c.evidence.length}組で一致</p><div class="demo focus-${c.feature==='count'?'inner':c.feature==='paint'?'paint':c.feature==='cells'?'marks':'outer'}">${tile(example.expected,`仮説なら（マス${example.indices.map(i=>i+1).join('＋')}から）`)}<b>${example.match?'＝':'≠'}</b>${tile(example.actual,`実際のマス${example.target+1}`)}</div><details><summary>ほかの組も確認</summary><p>${c.evidence.map(e=>`${e.indices.map(i=>i+1).join('＋')} → ${e.target+1}：${e.match?'✓ 一致':'× 不一致'}`).join(' ／ ')}</p></details></article>`;
+        return `<article class="r-evidence ${c.holds?'holds':'fails'}"><h3>${c.holds?'✓ 見本で成立':'× 一致しない組があります'}</h3><p>${c.label} · ${c.passed} / ${c.evidence.length}組で一致</p><div class="demo focus-${c.feature==='count'?'inner':c.feature==='paint'?'paint':c.feature==='cells'?'marks':'outer'}">${tile(example.expected,`仮説なら（マス${example.indices.map(i=>i+1).join('・')}から）`)}<b>${example.match?'＝':'≠'}</b>${tile(example.actual,`実際のマス${example.target+1}`)}</div><details><summary>ほかの組も確認</summary><p>${c.evidence.map(e=>`${e.indices.map(i=>i+1).join('・')} → ${e.target+1}：${e.match?'✓ 一致':'× 不一致'}`).join(' ／ ')}</p></details></article>`;
       }).join('');
     }
     function observedMotion(question,st){

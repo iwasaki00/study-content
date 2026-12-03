@@ -7,7 +7,8 @@ window.LabIntegrationUI=(()=>{
       const rotate=s=>({...s,cells:window.LabGenerator.transforms.rotateCells(s.cells,p.rotation)});
       if(group==='compound-c'&&step===1)return pair(q.board[0],rotate(q.board[0]),`${Math.abs(p.rotation)}°${p.rotation<0?'反時計回り':'時計回り'}`);
       const offset=group==='compound-c'?(step>=4?6:step===3?3:0):(step>=3?6:step===2?3:0),left=group==='compound-c'?rotate(q.board[offset]):q.board[offset],result=offset===6?answer:q.board[offset+2];
-      return `<div class="generator-demo overlay-demo integration-demo">${svg(left)}<span>${p.operation.toUpperCase()}</span>${svg(q.board[offset+1])}<span>＝</span>${svg(result)}</div>`;
+      const op=window.LabShapes.operationLabel(p.operation);
+      return `<div class="set-explanation" data-set-operation="${p.operation}"><p class="set-operation-label">${op.symbol} ${op.code}（${op.name}）</p><div class="generator-demo overlay-demo integration-demo">${svg(left)}<span class="set-operator" aria-label="${op.code}、${op.name}">${op.symbol}</span>${svg(q.board[offset+1])}<span>＝</span>${svg(result)}</div></div>`;
     }
     const compound=group.startsWith('compound-'),final=compound?step>=4:step>=3,source=final?q.board[p.axis==='horizontal'?7:5]:q.board[!compound&&step===2?(p.axis==='horizontal'?3:1):0];let target=final?answer:q.board[!compound&&step===2?4:p.axis==='horizontal'?1:3],focus='',caption='規則を適用';
     if(group==='compound-a'&&step<4){if(step<2){target={...target,count:source.count};focus='outer';caption='向きだけ';}else{target={...target,angle:source.angle};focus='inner';caption='個数だけ';}}

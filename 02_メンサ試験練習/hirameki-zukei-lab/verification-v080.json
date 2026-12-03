@@ -47,7 +47,7 @@
     ],
     "seedPrefix": "v080-novel-risk-",
     "fixtureOnly": true,
-    "durationMs": 1486
+    "durationMs": 1239
   },
   "fixtureOnly": true
 }
