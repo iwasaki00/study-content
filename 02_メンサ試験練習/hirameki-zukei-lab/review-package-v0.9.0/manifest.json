@@ -1,7 +1,7 @@
 {
   "version": "0.9.0",
   "packageVersion": 1,
-  "createdDateJST": "2026-12-03",
+  "createdDateJST": "2026-12-04",
   "renderer": "Chromium; actual QUALITY-REVIEW-v0.7.2.html DOM, LabShapes/LabExplanations/LabIntegrationUI; DPR 2; reduced-motion",
   "humanReviewPerformed": false,
   "storageWritesBlocked": true,
@@ -20,7 +20,7 @@
     "generator-v071.js": "73cfa513b55df47871ba79b23061a9cebb746a0e3a6e1339915b861cd2cd38ed",
     "insights-content.js": "04cc900bf60b42d4cde8cf9e3e405aca44a0d21b66d3de63c535315a8f723c40",
     "review-catalog-v072.js": "10baaeb101dd75e2bacadeb9cdef7da6b54ed2ffb10ab9843db89ca5582af377",
-    "review-ui-v072.js": "75d95e7209b4e518bb9f6b0e592607f6afdc4468d593ddf4b1db63dbffdb4c15",
+    "review-ui-v072.js": "acda2b459a49aea73707b5bece31966550c8db456af53efc8d965f5eba20ecd8",
     "shapes.js": "a07c6bfa76c2802e2a3a3efd24dddd2c9e8286f4f035b95770954e42cc5c2b34",
     "explanations.js": "786c12d6f9c76c9bba6a55e1ea17d556de0ca6f3cfc51da310c2ce012226db07",
     "compound-c-explanations.js": "e12fc2cdc2c90886a079b93f0f62104dca32365a320e635b3af20b44dc01a39b",
@@ -167,7 +167,8 @@
         "seedSnapshotReplay": "not-applicable",
         "humanReview": "未確認"
       },
-      "comparisonImages": []
+      "comparisonImages": [],
+      "fixedComparisonImage": "comparisons/Q08.png"
     },
     {
       "order": 2,
@@ -267,7 +268,8 @@
         "seedSnapshotReplay": "not-applicable",
         "humanReview": "未確認"
       },
-      "comparisonImages": []
+      "comparisonImages": [],
+      "fixedComparisonImage": "comparisons/Q14.png"
     },
     {
       "order": 3,
@@ -406,7 +408,8 @@
         "seedSnapshotReplay": "not-applicable",
         "humanReview": "未確認"
       },
-      "comparisonImages": []
+      "comparisonImages": [],
+      "fixedComparisonImage": "comparisons/Q28.png"
     },
     {
       "order": 4,
@@ -530,7 +533,8 @@
         "seedSnapshotReplay": "not-applicable",
         "humanReview": "未確認"
       },
-      "comparisonImages": []
+      "comparisonImages": [],
+      "fixedComparisonImage": "comparisons/Q30.png"
     },
     {
       "order": 5,
@@ -634,7 +638,8 @@
         "seedSnapshotReplay": "not-applicable",
         "humanReview": "未確認"
       },
-      "comparisonImages": []
+      "comparisonImages": [],
+      "fixedComparisonImage": "comparisons/Q31.png"
     },
     {
       "order": 6,
@@ -738,7 +743,8 @@
         "seedSnapshotReplay": "not-applicable",
         "humanReview": "未確認"
       },
-      "comparisonImages": []
+      "comparisonImages": [],
+      "fixedComparisonImage": "comparisons/Q32.png"
     },
     {
       "order": 7,
@@ -877,7 +883,8 @@
         "seedSnapshotReplay": "not-applicable",
         "humanReview": "未確認"
       },
-      "comparisonImages": []
+      "comparisonImages": [],
+      "fixedComparisonImage": "comparisons/Q41.png"
     },
     {
       "order": 8,
@@ -1016,7 +1023,8 @@
         "seedSnapshotReplay": "not-applicable",
         "humanReview": "未確認"
       },
-      "comparisonImages": []
+      "comparisonImages": [],
+      "fixedComparisonImage": "comparisons/Q42.png"
     },
     {
       "order": 9,
@@ -1150,7 +1158,8 @@
         "seedSnapshotReplay": "not-applicable",
         "humanReview": "未確認"
       },
-      "comparisonImages": []
+      "comparisonImages": [],
+      "fixedComparisonImage": "comparisons/Q43.png"
     },
     {
       "order": 10,
@@ -1289,7 +1298,8 @@
         "seedSnapshotReplay": "not-applicable",
         "humanReview": "未確認"
       },
-      "comparisonImages": []
+      "comparisonImages": [],
+      "fixedComparisonImage": "comparisons/Q46.png"
     },
     {
       "order": 11,
@@ -1424,7 +1434,8 @@
         "seedSnapshotReplay": "not-applicable",
         "humanReview": "未確認"
       },
-      "comparisonImages": []
+      "comparisonImages": [],
+      "fixedComparisonImage": "comparisons/Q47.png"
     },
     {
       "order": 12,
@@ -1528,7 +1539,8 @@
         "seedSnapshotReplay": "not-applicable",
         "humanReview": "未確認"
       },
-      "comparisonImages": []
+      "comparisonImages": [],
+      "fixedComparisonImage": "comparisons/Q50.png"
     },
     {
       "order": 13,
@@ -1713,7 +1725,8 @@
         "seedSnapshotReplay": "not-applicable",
         "humanReview": "未確認"
       },
-      "comparisonImages": []
+      "comparisonImages": [],
+      "fixedComparisonImage": "comparisons/Q57.png"
     },
     {
       "order": 14,
@@ -1896,7 +1909,8 @@
         "seedSnapshotReplay": "not-applicable",
         "humanReview": "未確認"
       },
-      "comparisonImages": []
+      "comparisonImages": [],
+      "fixedComparisonImage": "comparisons/Q58.png"
     },
     {
       "order": 15,
@@ -2079,7 +2093,8 @@
         "seedSnapshotReplay": "not-applicable",
         "humanReview": "未確認"
       },
-      "comparisonImages": []
+      "comparisonImages": [],
+      "fixedComparisonImage": "comparisons/Q62.png"
     },
     {
       "order": 16,
@@ -2272,7 +2287,8 @@
         "seedSnapshotReplay": "not-applicable",
         "humanReview": "未確認"
       },
-      "comparisonImages": []
+      "comparisonImages": [],
+      "fixedComparisonImage": "comparisons/Q64.png"
     },
     {
       "order": 17,

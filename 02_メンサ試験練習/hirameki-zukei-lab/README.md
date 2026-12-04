@@ -1,5 +1,7 @@
 # ひらめき図形ラボ v0.9.0 — RELEASE READINESS
 
+重点26問の最終レビューは [確認手順と対象一覧](FINAL-HUMAN-REVIEW-v0.9.0.md) を参照してください。[画像資料](review-package-v0.9.0/index.html) から、通常のアプリと同じURLで開いた統合レビューへ移動できます。Q41・Q50・Q57・Q58・Q62・Q64を一覧の先頭に表示し、承認・要修正・保留をJSON／CSVへ出力できます。
+
 固定6問の指摘を修正しました。Q57・Q58の盤面を変え、Q41・Q62・Q64の誤答説明とQ50の空の枠を改善しました。[修正と検証の記録](FIXED-CONDITIONAL-FIX-v0.9.0.md) ／ [修正前後の画像を含む固定16問のレビューZIP](fixed-review-package-v0.9.0.zip)。
 
 固定16問の次回Human Review用に、独立再計算・別解候補・問題画像16枚・STEP解説52枚・誤答比較16枚・動き144枚をまとめました。[判定表と検出事項](fixed-review-package-v0.9.0/REPORT.md)、[正解を隠した目次](fixed-review-package-v0.9.0/index.html)、[共有ZIP](fixed-review-package-v0.9.0.zip)。AI事前評価はPASS10／CONDITIONAL6。Q57のOR/XOR情報不足を優先確認し、問題やHuman Review判定は変更していません。
