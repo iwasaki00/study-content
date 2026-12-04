@@ -1,4 +1,10 @@
-# ひらめき図形ラボ v0.9.0 — RELEASE READINESS
+# ひらめき図形ラボ v1.0.0
+
+ローカル正式版は **v1.0.0（LOCAL COMPLETE）** です。外部公開は **CONDITIONAL** です。2026-12-04に、iPhone Safari実機の9項目についてユーザーからPASSの報告を受けました。重点26問の正式な個別承認件数は未確認です。[実装済み機能と最終検証](RELEASE-v1.0.0.md) ／ [実機チェックリスト](IPHONE-CHECKLIST-v0.9.0.md) ／ [変更履歴](CHANGELOG.md)
+
+このフォルダで `node serve.cjs` を実行し、PCのブラウザで [ひらめき図形ラボ](http://127.0.0.1:8043/) を開きます。
+
+以下はv0.9.0までの作業記録です。[RC時点の検証記録](RELEASE-v1.0.0-rc.1.md) も参照できます。
 
 重点26問の最終レビューは [確認手順と対象一覧](FINAL-HUMAN-REVIEW-v0.9.0.md) を参照してください。[画像資料](review-package-v0.9.0/index.html) から、通常のアプリと同じURLで開いた統合レビューへ移動できます。Q41・Q50・Q57・Q58・Q62・Q64を一覧の先頭に表示し、承認・要修正・保留をJSON／CSVへ出力できます。
 
@@ -25,6 +31,8 @@ Q14 STEP 2の点と説明文の重なり、Q30の位置の丸の視認性を修�
 人のレビュー106問、重点26問、iPhone実機Safari・VoiceOverは実施していません。進捗は実際の端末保存を統合レビューが表示します。新規の空環境ではHuman Review PASS 0／FAIL 0／未確認106です。[実機チェックリスト](IPHONE-CHECKLIST-v0.9.0.md) は全18項目未確認。[検証記録](VALIDATION-v0.9.0.md) に実施範囲・結果・不具合・変更ファイルを記載しています。
 
 ### WindowsからiPhone実機で確認する手順
+
+2026-12-04に確認したPCのWi-Fi IPv4は `192.168.3.17` です。iPhone Safariで開くURLと接続診断は [実機検証の準備手順](IPHONE-SAFARI-PREP-v0.9.0.md)、操作と判定の記録は [実機チェックリスト](IPHONE-CHECKLIST-v0.9.0.md) にあります。
 
 1. 同じ信頼できるWi-FiへWindowsとiPhoneを接続します。Windowsの対象フォルダで通常は `node serve.cjs` を実行し、PCの `http://127.0.0.1:8043/` で確認します。通常起動はlocalhostだけです。
 2. iPhoneで確認するときだけ通常サーバーをCtrl+Cで止め、`node serve.cjs --lan` を明示実行します。`ipconfig` でWi-FiアダプターのIPv4を調べます。
